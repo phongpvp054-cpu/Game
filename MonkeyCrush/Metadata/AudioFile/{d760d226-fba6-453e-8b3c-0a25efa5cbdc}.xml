@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{d760d226-fba6-453e-8b3c-0a25efa5cbdc}">
+		<property name="assetPath">
+			<value>Music_Stems/Music_Layer_Flute_Bell.wav</value>
+		</property>
+	</object>
+</objects>

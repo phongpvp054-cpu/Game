@@ -1,0 +1,233 @@
+{
+  "level": 2,
+  "levelName": "Level 02",
+  "phase": "Core",
+  "boardWidth": 5,
+  "boardHeight": 5,
+  "moves": 14,
+  "targetRockets": 2,
+  "rocketsVisibleAtOnce": 2,
+  "availableColorCount": 3,
+  "useAuthoredGrid": true,
+  "useAuthoredSpawnLayers": true,
+  "loopAuthoredSpawnLayers": false,
+  "useDeterministicRefill": true,
+  "rocketColumns0Based": [
+    1,
+    3
+  ],
+  "obstacles": [],
+  "gridRowsTopToBottomActiveWidth": [
+    [
+      2,
+      9,
+      3,
+      9,
+      1
+    ],
+    [
+      2,
+      2,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      2,
+      1,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      2,
+      1,
+      3
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      2
+    ]
+  ],
+  "gridCodes56BottomUp": [
+    2,
+    1,
+    1,
+    2,
+    2,
+    0,
+    0,
+    2,
+    1,
+    2,
+    1,
+    3,
+    0,
+    0,
+    1,
+    2,
+    1,
+    2,
+    2,
+    0,
+    0,
+    2,
+    2,
+    1,
+    1,
+    3,
+    0,
+    0,
+    2,
+    9,
+    3,
+    9,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "spawnLayersActiveWidth": [
+    [
+      3,
+      1,
+      2,
+      3,
+      1
+    ],
+    [
+      2,
+      3,
+      1,
+      2,
+      3
+    ],
+    [
+      0,
+      3,
+      1,
+      2,
+      3
+    ],
+    [
+      1,
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      0,
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      3,
+      1,
+      0,
+      3,
+      1
+    ]
+  ],
+  "spawnLayersBlockCodes7": [
+    [
+      3,
+      1,
+      2,
+      3,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      3,
+      1,
+      2,
+      3,
+      0,
+      0
+    ],
+    [
+      0,
+      3,
+      1,
+      2,
+      3,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      3,
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      3,
+      1,
+      0,
+      3,
+      1,
+      0,
+      0
+    ]
+  ],
+  "formulaDesign": {
+    "T": 2,
+    "H_route_hits": 0,
+    "S_forced_spread_assumption": 0,
+    "F": 0,
+    "W": 2,
+    "Gspace": 1.0,
+    "Groute": 1.0,
+    "Gmove_initial": 0.3824,
+    "Gmap": 0.7941,
+    "Gspawn_design_target": 0.815,
+    "Reff_est": 3.09,
+    "D_est": 18.1,
+    "validInitialSwaps": 34,
+    "matchProducingInitialSwaps": 13,
+    "note": "Gspawn is a design target, not an engine-measured value. Exact Ml/Cl/Rl requires runtime simulation after each per-column refill."
+  },
+  "authoredSpawnPercent": 90.0
+}

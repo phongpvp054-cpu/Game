@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{284b40eb-a18c-48e9-a37c-0f1bbe7bd861}">
+		<property name="assetPath">
+			<value>Music_Stems/Music_Layer_SteelDrum.wav</value>
+		</property>
+	</object>
+</objects>

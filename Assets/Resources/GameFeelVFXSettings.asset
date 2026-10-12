@@ -1,0 +1,93 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f3c28e266d43fc852ac66b40e537cb, type: 3}
+  m_Name: GameFeelVFXSettings
+  m_EditorClassIdentifier: 
+  rocketIgnite:
+    text: "S\u1EB4N S\xC0NG!"
+    color: {r: 1, g: 0.84, b: 0.2, a: 1}
+    lifetime: 0.75
+    fontSize: 23
+    verticalTravel: 0.55
+  rocketLaunch:
+    text: "PH\xD3NG!"
+    color: {r: 1, g: 0.9, b: 0.3, a: 1}
+    lifetime: 0.9
+    fontSize: 60
+    verticalTravel: 0.55
+  greatMatch:
+    text: "TUY\u1EC6T V\u1EDCI!"
+    color: {r: 1, g: 0.83, b: 0.24, a: 1}
+    lifetime: 0.8
+    fontSize: 29
+    verticalTravel: 0.55
+  combo:
+    text: COMBO x{0}
+    color: {r: 0.45, g: 1, b: 0.72, a: 1}
+    lifetime: 0.9
+    fontSize: 28
+    verticalTravel: 0.55
+  superCombo:
+    text: "SI\xCAU COMBO x{0}!"
+    color: {r: 1, g: 0.78, b: 0.15, a: 1}
+    lifetime: 0.9
+    fontSize: 28
+    verticalTravel: 0.55
+  comboFontSizePerLevel: 2
+  extraMoves:
+    text: "+5 L\u01AF\u1EE2T"
+    color: {r: 0.4, g: 1, b: 0.55, a: 1}
+    lifetime: 1
+    fontSize: 34
+    verticalTravel: 55
+  shuffle:
+    text: "X\xC1O B\xC0N!"
+    color: {r: 0.8, g: 0.55, b: 1, a: 1}
+    lifetime: 0.9
+    fontSize: 32
+    verticalTravel: 55
+  win:
+    text: "HO\xC0N TH\xC0NH!"
+    color: {r: 1, g: 0.86, b: 0.22, a: 1}
+    lifetime: 1.25
+    fontSize: 42
+    verticalTravel: 55
+  lose:
+    text: "TH\u1EEC L\u1EA0I NH\xC9!"
+    color: {r: 1, g: 0.62, b: 0.35, a: 1}
+    lifetime: 1
+    fontSize: 34
+    verticalTravel: 55
+  rocketCollected:
+    text: "+1 T\xCAN L\u1EECA"
+    color: {r: 1, g: 0.8, b: 0.18, a: 1}
+    lifetime: 0.9
+    fontSize: 30
+    verticalTravel: 55
+  scoreGained:
+    text: +{0:N0}
+    color: {r: 0.48, g: 1, b: 0.68, a: 1}
+    lifetime: 0.65
+    fontSize: 25
+    verticalTravel: 55
+  finalMove:
+    text: "L\u01AF\u1EE2T CU\u1ED0I!"
+    color: {r: 1, g: 0.42, b: 0.2, a: 1}
+    lifetime: 0.75
+    fontSize: 28
+    verticalTravel: 55
+  lowMoves:
+    text: "C\xD2N {0} L\u01AF\u1EE2T"
+    color: {r: 1, g: 0.42, b: 0.2, a: 1}
+    lifetime: 0.75
+    fontSize: 28
+    verticalTravel: 55

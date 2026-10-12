@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{50b5bf0d-965d-40e8-8994-cc4b5d2db1e3}">
+		<property name="assetPath">
+			<value>Music_Stems/Music_Layer_Marimba.wav</value>
+		</property>
+	</object>
+</objects>

@@ -1,0 +1,2436 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &-9142967374134071448
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_3
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_3
+  Guid:
+    Data1: 70025833
+    Data2: 1111856610
+    Data3: 1483351453
+    Data4: 145629214
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-8877398572467587237
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Vine_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Vine_Break
+  Guid:
+    Data1: -703104602
+    Data2: 1153745228
+    Data3: 2024952715
+    Data4: -1879198889
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-8836694950180415157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Bird_03
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Bird_03
+  Guid:
+    Data1: -792082266
+    Data2: 1301398841
+    Data3: -1941073010
+    Data4: -1178108724
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-8760653393201746966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_Land
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_Land
+  Guid:
+    Data1: -1441929541
+    Data2: 1317889350
+    Data3: -286416208
+    Data4: -1068485736
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-8624568315968357212
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Select_02
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Select_02
+  Guid:
+    Data1: -243576960
+    Data2: 1259540586
+    Data3: 136687254
+    Data4: -1615721768
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-8577713549840724603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_Pop_02
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_Pop_02
+  Guid:
+    Data1: 1335062086
+    Data2: 1142868521
+    Data3: -1374332493
+    Data4: -39033440
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-7922454844359513638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_2
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_2
+  Guid:
+    Data1: 2036508702
+    Data2: 1096892046
+    Data3: -26335841
+    Data4: -1021795552
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-7582209441474215800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Crate_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Crate_Break
+  Guid:
+    Data1: -343368909
+    Data2: 1194605684
+    Data3: -1077972551
+    Data4: -1313590984
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-7427225579602111316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_0
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_0
+  Guid:
+    Data1: -1496949399
+    Data2: 1203910900
+    Data3: -1888676202
+    Data4: 465788376
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-7365673845387457616
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Ocean_Loop
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Ocean_Loop
+  Guid:
+    Data1: 97859135
+    Data2: 1152730202
+    Data3: -2055169654
+    Data4: 251540644
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-7356803892512332441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_Drop
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_Drop
+  Guid:
+    Data1: 2056678990
+    Data2: 1303508254
+    Data3: -1584766299
+    Data4: 1595565893
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-6289795716580808548
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/UI_Click_01
+  m_EditorClassIdentifier: 
+  Path: event:/UI/UI_Click_01
+  Guid:
+    Data1: 2056881406
+    Data2: 1269624263
+    Data3: 291444370
+    Data4: 2089278483
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-6258083899554846518
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Select_01
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Select_01
+  Guid:
+    Data1: -83980418
+    Data2: 1248057175
+    Data3: 821474977
+    Data4: 2031587239
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-6125775129237634004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Bomb_Explosion
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Bomb_Explosion
+  Guid:
+    Data1: -126446084
+    Data2: 1152009843
+    Data3: 494859967
+    Data4: 203439953
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-5887340261817429933
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Shuffle_Start
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Shuffle_Start
+  Guid:
+    Data1: 1435791207
+    Data2: 1326442403
+    Data3: -1683722348
+    Data4: -771271965
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-5694518022919205975
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Swap_02
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Swap_02
+  Guid:
+    Data1: -1830645519
+    Data2: 1109973530
+    Data3: 310211245
+    Data4: 394065
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-5575401033560133229
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_Pop_05
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_Pop_05
+  Guid:
+    Data1: 1427223017
+    Data2: 1125400670
+    Data3: 600733829
+    Data4: -321055993
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-5491736199443484348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Moss_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Moss_Hit
+  Guid:
+    Data1: -105272730
+    Data2: 1319044465
+    Data3: -1869726031
+    Data4: 401896108
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-5081891266053124743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Shuffle_Finish
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Shuffle_Finish
+  Guid:
+    Data1: 1264095890
+    Data2: 1167536407
+    Data3: 1270084020
+    Data4: 1350205454
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-4852508646975805394
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Swap_01
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Swap_01
+  Guid:
+    Data1: 1014454858
+    Data2: 1195270512
+    Data3: 994434487
+    Data4: -1011061362
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-4706347849534813179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_Launch
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_Launch
+  Guid:
+    Data1: 1946979728
+    Data2: 1265125694
+    Data3: 1987325852
+    Data4: -263126427
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-4543649845070705934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_Pop_03
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_Pop_03
+  Guid:
+    Data1: 1785553780
+    Data2: 1271528872
+    Data3: -1712236890
+    Data4: -687417871
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-3794470970162952094
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Monkey_Happy
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Monkey_Happy
+  Guid:
+    Data1: 1623186929
+    Data2: 1124698033
+    Data3: -1484718454
+    Data4: 438159043
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-3339108282716970183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Music_Layer_SteelDrum
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Music_Layer_SteelDrum
+  Guid:
+    Data1: 648221687
+    Data2: 1220184824
+    Data3: -1239914607
+    Data4: -894236806
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-3253138606423506081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Hammer_Swing
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Hammer_Swing
+  Guid:
+    Data1: -1747202449
+    Data2: 1136494435
+    Data3: 1054110130
+    Data4: -914470873
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-2997343791202127870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Bird_01
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Bird_01
+  Guid:
+    Data1: 1612722590
+    Data2: 1123547324
+    Data3: 186101134
+    Data4: 964823735
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-2574775390585947145
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Resume
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Resume
+  Guid:
+    Data1: 1420714067
+    Data2: 1226807012
+    Data3: 193646744
+    Data4: -973147058
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-2338390158342384318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_Pop_04
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_Pop_04
+  Guid:
+    Data1: 356573982
+    Data2: 1173019722
+    Data3: -711101554
+    Data4: 1403803017
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-2184049153650247409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Licorice_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Licorice_Hit
+  Guid:
+    Data1: -781077496
+    Data2: 1268083921
+    Data3: -1859054410
+    Data4: -1346932098
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-2168707644894379318
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Jelly_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Jelly_Hit
+  Guid:
+    Data1: 247785671
+    Data2: 1178496326
+    Data3: -786393686
+    Data4: -1527152747
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-1836591068880792451
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Honey_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Honey_Hit
+  Guid:
+    Data1: -1303323450
+    Data2: 1274207487
+    Data3: 2095859098
+    Data4: 874668882
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-1642699014077707322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Music_Layer_Marimba
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Music_Layer_Marimba
+  Guid:
+    Data1: 847014627
+    Data2: 1172596607
+    Data3: 191763076
+    Data4: 1516521382
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-1560455368238741752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Defeat_Jingle
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Defeat_Jingle
+  Guid:
+    Data1: -306239393
+    Data2: 1095373790
+    Data3: -754141255
+    Data4: -1203489667
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-1479154274745387456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_1
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_1
+  Guid:
+    Data1: 1075832646
+    Data2: 1285223503
+    Data3: 882571410
+    Data4: -213352576
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-1128160578780262343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Booster_Select
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Booster_Select
+  Guid:
+    Data1: 331011960
+    Data2: 1248662482
+    Data3: 1093517230
+    Data4: -891297184
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-781394208068006524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.strings.bank
+  m_EditorClassIdentifier: 
+  Path: D:/UnityProject/Game/MonkeyCrush/Build/Desktop/Master.strings.bank
+  Name: Master.strings
+  StudioPath: bank:/Master.strings
+  lastModified: 639272144446439885
+  FileSizes:
+  - Name: Desktop
+    Value: 4198
+  Exists: 1
+--- !u!114 &-523543782908890806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_5
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_5
+  Guid:
+    Data1: -1653162470
+    Data2: 1282618323
+    Data3: -1048147274
+    Data4: 625878806
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &-408574844846461214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Invalid_Swap_01
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Invalid_Swap_01
+  Guid:
+    Data1: 1019493788
+    Data2: 1322803797
+    Data3: 1993358498
+    Data4: 1710979491
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32cf7c32a3ed8347bac48ef5ed56d82, type: 3}
+  m_Name: FMODStudioCache
+  m_EditorClassIdentifier: 
+  EditorBanks:
+  - {fileID: -781394208068006524}
+  - {fileID: 3024485462772260290}
+  EditorEvents:
+  - {fileID: 6855690423733406151}
+  - {fileID: -2184049153650247409}
+  - {fileID: 5582802362100092858}
+  - {fileID: 7140500806382283188}
+  - {fileID: -523543782908890806}
+  - {fileID: -7922454844359513638}
+  - {fileID: -2338390158342384318}
+  - {fileID: 1478763493407871028}
+  - {fileID: 8318521071502955582}
+  - {fileID: 4555074133145501879}
+  - {fileID: 3567680544919744605}
+  - {fileID: -7582209441474215800}
+  - {fileID: 7522100848840467081}
+  - {fileID: 6358675276952474939}
+  - {fileID: 5253917375770430445}
+  - {fileID: -7365673845387457616}
+  - {fileID: 6905738459112895987}
+  - {fileID: 9136208260185073180}
+  - {fileID: -8577713549840724603}
+  - {fileID: -1479154274745387456}
+  - {fileID: -4852508646975805394}
+  - {fileID: -7356803892512332441}
+  - {fileID: -2574775390585947145}
+  - {fileID: 5547787776142368780}
+  - {fileID: 5626965105220921586}
+  - {fileID: -1560455368238741752}
+  - {fileID: 1311780699324776662}
+  - {fileID: 6334762034098699519}
+  - {fileID: -5491736199443484348}
+  - {fileID: -5887340261817429933}
+  - {fileID: -7427225579602111316}
+  - {fileID: -9142967374134071448}
+  - {fileID: 6839910433160193715}
+  - {fileID: -3253138606423506081}
+  - {fileID: 510371580120261689}
+  - {fileID: 7780909888052474355}
+  - {fileID: -4543649845070705934}
+  - {fileID: 5673991710234551741}
+  - {fileID: -1128160578780262343}
+  - {fileID: 138302713752148220}
+  - {fileID: -6258083899554846518}
+  - {fileID: 8325570542164396311}
+  - {fileID: 6338880645912477476}
+  - {fileID: -8624568315968357212}
+  - {fileID: -4706347849534813179}
+  - {fileID: -5081891266053124743}
+  - {fileID: 6602407016049749072}
+  - {fileID: 6030876388389099613}
+  - {fileID: 6103103994931932555}
+  - {fileID: -408574844846461214}
+  - {fileID: -2997343791202127870}
+  - {fileID: 7364016953586891961}
+  - {fileID: 990517166047506068}
+  - {fileID: 130747341724004809}
+  - {fileID: -8877398572467587237}
+  - {fileID: -8836694950180415157}
+  - {fileID: 4067943028150966225}
+  - {fileID: 1736838875001146915}
+  - {fileID: 5523613217164173705}
+  - {fileID: 118207803685529630}
+  - {fileID: 4651979844868405651}
+  - {fileID: 4527480826991654858}
+  - {fileID: -8760653393201746966}
+  - {fileID: 4195812547642878035}
+  - {fileID: 2156278567516846098}
+  - {fileID: -1836591068880792451}
+  - {fileID: 2718782026501833940}
+  - {fileID: -2168707644894379318}
+  - {fileID: 1922298263997841393}
+  - {fileID: 3949178529877194151}
+  - {fileID: -1642699014077707322}
+  - {fileID: -5575401033560133229}
+  - {fileID: -5694518022919205975}
+  - {fileID: -3794470970162952094}
+  - {fileID: 7733249045860372847}
+  - {fileID: -3339108282716970183}
+  - {fileID: 2865408497038033673}
+  - {fileID: -6125775129237634004}
+  - {fileID: -6289795716580808548}
+  EditorParameters: []
+  MasterBanks:
+  - {fileID: 3024485462772260290}
+  StringsBanks:
+  - {fileID: -781394208068006524}
+  cacheVersion: 131860
+  cacheTime: 639272144446439885
+  SerializableEventsDict:
+  - key: event:/Boosters/Hammer_Impact
+    index: 0
+  - key: event:/Obstacles/Licorice_Hit
+    index: 1
+  - key: event:/Ambience/Wind_Loop
+    index: 2
+  - key: event:/Rocket/Rocket_Ignition
+    index: 3
+  - key: event:/Gameplay/Combo_5
+    index: 4
+  - key: event:/Gameplay/Combo_2
+    index: 5
+  - key: event:/Gameplay/Match_Pop_04
+    index: 6
+  - key: event:/Gameplay/Match_Pop_01
+    index: 7
+  - key: event:/Gameplay/Fruit_Land_02
+    index: 8
+  - key: event:/UI/UI_Click_03
+    index: 9
+  - key: event:/Music/Music_Layer_Percussion
+    index: 10
+  - key: event:/Obstacles/Crate_Break
+    index: 11
+  - key: event:/Boosters/ExtraMoves_Activate
+    index: 12
+  - key: event:/Gameplay/Fruit_Land_04
+    index: 13
+  - key: event:/Boosters/Shuffle_Move
+    index: 14
+  - key: event:/Ambience/Ocean_Loop
+    index: 15
+  - key: event:/Gameplay/Big_Cascade
+    index: 16
+  - key: event:/Music/Music_Layer_Flute_Bell
+    index: 17
+  - key: event:/Gameplay/Match_Pop_02
+    index: 18
+  - key: event:/Gameplay/Combo_1
+    index: 19
+  - key: event:/Gameplay/Fruit_Swap_01
+    index: 20
+  - key: event:/Rocket/Rocket_Drop
+    index: 21
+  - key: event:/UI/Resume
+    index: 22
+  - key: event:/UI/Score_Coin
+    index: 23
+  - key: event:/Obstacles/Ice_Hit
+    index: 24
+  - key: event:/UI/Defeat_Jingle
+    index: 25
+  - key: event:/Boosters/Bomb_Fuse
+    index: 26
+  - key: event:/Obstacles/Jelly_Break
+    index: 27
+  - key: event:/Obstacles/Moss_Hit
+    index: 28
+  - key: event:/Boosters/Shuffle_Start
+    index: 29
+  - key: event:/Gameplay/Combo_0
+    index: 30
+  - key: event:/Gameplay/Combo_3
+    index: 31
+  - key: event:/Obstacles/Moss_Break
+    index: 32
+  - key: event:/Boosters/Hammer_Swing
+    index: 33
+  - key: event:/Gameplay/Fruit_Land_03
+    index: 34
+  - key: event:/Ambience/Bird_02
+    index: 35
+  - key: event:/Gameplay/Match_Pop_03
+    index: 36
+  - key: event:/Gameplay/Combo_4
+    index: 37
+  - key: event:/Boosters/Booster_Select
+    index: 38
+  - key: event:/Obstacles/Ice_Break
+    index: 39
+  - key: event:/Gameplay/Fruit_Select_01
+    index: 40
+  - key: event:/Rocket/Rocket_FlyAway
+    index: 41
+  - key: event:/Obstacles/Crate_Hit_Crack
+    index: 42
+  - key: event:/Gameplay/Fruit_Select_02
+    index: 43
+  - key: event:/Rocket/Rocket_Launch
+    index: 44
+  - key: event:/Boosters/Shuffle_Finish
+    index: 45
+  - key: event:/Gameplay/Invalid_Swap_02
+    index: 46
+  - key: event:/Obstacles/Vine_Hit
+    index: 47
+  - key: event:/Obstacles/Honey_Break
+    index: 48
+  - key: event:/Gameplay/Invalid_Swap_01
+    index: 49
+  - key: event:/Ambience/Bird_01
+    index: 50
+  - key: event:/Ambience/Leaves_Loop
+    index: 51
+  - key: event:/Boosters/ExtraMoves_Plus5
+    index: 52
+  - key: event:/Music/Music_Base_Guitar_Uke
+    index: 53
+  - key: event:/Obstacles/Vine_Break
+    index: 54
+  - key: event:/Ambience/Bird_03
+    index: 55
+  - key: event:/Gameplay/Fruit_Land_01
+    index: 56
+  - key: event:/Obstacles/Vine_Grow
+    index: 57
+  - key: event:/Obstacles/Crate_Hit_Heavy
+    index: 58
+  - key: event:/UI/Level_Start
+    index: 59
+  - key: event:/UI/Pause
+    index: 60
+  - key: event:/Rocket/Rocket_Reward
+    index: 61
+  - key: event:/Rocket/Rocket_Land
+    index: 62
+  - key: event:/UI/UI_Click_02
+    index: 63
+  - key: event:/Obstacles/Licorice_Break
+    index: 64
+  - key: event:/Obstacles/Honey_Hit
+    index: 65
+  - key: event:/Gameplay/Fruit_Swap_03
+    index: 66
+  - key: event:/Obstacles/Jelly_Hit
+    index: 67
+  - key: event:/Music/LowMoves_Tension_Loop
+    index: 68
+  - key: event:/UI/Victory_Jingle
+    index: 69
+  - key: event:/Music/Music_Layer_Marimba
+    index: 70
+  - key: event:/Gameplay/Match_Pop_05
+    index: 71
+  - key: event:/Gameplay/Fruit_Swap_02
+    index: 72
+  - key: event:/Rocket/Monkey_Happy
+    index: 73
+  - key: event:/Ambience/Bird_04
+    index: 74
+  - key: event:/Music/Music_Layer_SteelDrum
+    index: 75
+  - key: event:/Gameplay/Fruit_Select_03
+    index: 76
+  - key: event:/Boosters/Bomb_Explosion
+    index: 77
+  - key: event:/UI/UI_Click_01
+    index: 78
+--- !u!114 &118207803685529630
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Level_Start
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Level_Start
+  Guid:
+    Data1: -1329619273
+    Data2: 1110747970
+    Data3: 1215849860
+    Data4: 1342343323
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &130747341724004809
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Music_Base_Guitar_Uke
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Music_Base_Guitar_Uke
+  Guid:
+    Data1: 818721954
+    Data2: 1256665224
+    Data3: 1624467647
+    Data4: -834452131
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &138302713752148220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Ice_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Ice_Break
+  Guid:
+    Data1: -402992260
+    Data2: 1289754236
+    Data3: 1792294071
+    Data4: 102711415
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &510371580120261689
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Land_03
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Land_03
+  Guid:
+    Data1: 1989543793
+    Data2: 1133483575
+    Data3: -1092095312
+    Data4: 1564572246
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &990517166047506068
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/ExtraMoves_Plus5
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/ExtraMoves_Plus5
+  Guid:
+    Data1: 2018666402
+    Data2: 1153699866
+    Data3: -828174697
+    Data4: 1791276207
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &1311780699324776662
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Bomb_Fuse
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Bomb_Fuse
+  Guid:
+    Data1: -1793301665
+    Data2: 1248805548
+    Data3: -1245767789
+    Data4: 631016635
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &1478763493407871028
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Match_Pop_01
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Match_Pop_01
+  Guid:
+    Data1: 69128226
+    Data2: 1154699411
+    Data3: 1259121567
+    Data4: -752068288
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &1736838875001146915
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Vine_Grow
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Vine_Grow
+  Guid:
+    Data1: -834495825
+    Data2: 1081642764
+    Data3: 508359553
+    Data4: 421516307
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &1922298263997841393
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/LowMoves_Tension_Loop
+  m_EditorClassIdentifier: 
+  Path: event:/Music/LowMoves_Tension_Loop
+  Guid:
+    Data1: -166789420
+    Data2: 1098870901
+    Data3: 1226812328
+    Data4: -2126056809
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &2156278567516846098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Licorice_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Licorice_Break
+  Guid:
+    Data1: -1583251004
+    Data2: 1309386203
+    Data3: 725004446
+    Data4: 1785216429
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &2718782026501833940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Swap_03
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Swap_03
+  Guid:
+    Data1: -79211065
+    Data2: 1329555602
+    Data3: -1586415725
+    Data4: -1696173425
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &2865408497038033673
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Select_03
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Select_03
+  Guid:
+    Data1: -1167621895
+    Data2: 1321829366
+    Data3: -1902068091
+    Data4: -1882385740
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &3024485462772260290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c18180ecb35941f4682ae60107b85b7c, type: 3}
+  m_Name: bank:/Master.bank
+  m_EditorClassIdentifier: 
+  Path: D:/UnityProject/Game/MonkeyCrush/Build/Desktop/Master.bank
+  Name: Master
+  StudioPath: bank:/Master
+  lastModified: 639272144446419766
+  FileSizes:
+  - Name: Desktop
+    Value: 1008032
+  Exists: 1
+--- !u!114 &3567680544919744605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Music_Layer_Percussion
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Music_Layer_Percussion
+  Guid:
+    Data1: 1448489011
+    Data2: 1182924669
+    Data3: -1091445587
+    Data4: 1897129956
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &3949178529877194151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Victory_Jingle
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Victory_Jingle
+  Guid:
+    Data1: -596617256
+    Data2: 1196960229
+    Data3: 702788008
+    Data4: 1214483601
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &4067943028150966225
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Land_01
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Land_01
+  Guid:
+    Data1: -250126936
+    Data2: 1258183038
+    Data3: -1570581839
+    Data4: 1668433562
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &4195812547642878035
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/UI_Click_02
+  m_EditorClassIdentifier: 
+  Path: event:/UI/UI_Click_02
+  Guid:
+    Data1: 1573809340
+    Data2: 1186872517
+    Data3: 1656207238
+    Data4: -849182030
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &4527480826991654858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_Reward
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_Reward
+  Guid:
+    Data1: 1143281339
+    Data2: 1329899690
+    Data3: 565154691
+    Data4: -735590645
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &4555074133145501879
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/UI_Click_03
+  m_EditorClassIdentifier: 
+  Path: event:/UI/UI_Click_03
+  Guid:
+    Data1: 955524902
+    Data2: 1321944726
+    Data3: -1268151875
+    Data4: -1485002159
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &4651979844868405651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Pause
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Pause
+  Guid:
+    Data1: 282499770
+    Data2: 1112526204
+    Data3: 2067017139
+    Data4: 391837094
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5253917375770430445
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Shuffle_Move
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Shuffle_Move
+  Guid:
+    Data1: -1418335685
+    Data2: 1101577956
+    Data3: 777975694
+    Data4: 124737340
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5523613217164173705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Crate_Hit_Heavy
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Crate_Hit_Heavy
+  Guid:
+    Data1: 1494033585
+    Data2: 1264501359
+    Data3: 1689282977
+    Data4: 420116468
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5547787776142368780
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/UI/Score_Coin
+  m_EditorClassIdentifier: 
+  Path: event:/UI/Score_Coin
+  Guid:
+    Data1: 1834438228
+    Data2: 1087027048
+    Data3: 918549128
+    Data4: 1947151338
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5582802362100092858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Wind_Loop
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Wind_Loop
+  Guid:
+    Data1: 1943265812
+    Data2: 1245816566
+    Data3: 59594419
+    Data4: 125514573
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5626965105220921586
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Ice_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Ice_Hit
+  Guid:
+    Data1: 55927901
+    Data2: 1173298195
+    Data3: -1344134745
+    Data4: -100582801
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &5673991710234551741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Combo_4
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Combo_4
+  Guid:
+    Data1: 1658702967
+    Data2: 1277940537
+    Data3: -1253972576
+    Data4: 907313748
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6030876388389099613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Vine_Hit
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Vine_Hit
+  Guid:
+    Data1: -139091817
+    Data2: 1148951089
+    Data3: -794772316
+    Data4: 665471283
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6103103994931932555
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Honey_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Honey_Break
+  Guid:
+    Data1: 1366360985
+    Data2: 1086294829
+    Data3: 163514248
+    Data4: -327796225
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6334762034098699519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Jelly_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Jelly_Break
+  Guid:
+    Data1: -500828061
+    Data2: 1289336798
+    Data3: 849785230
+    Data4: 2059953465
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6338880645912477476
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Crate_Hit_Crack
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Crate_Hit_Crack
+  Guid:
+    Data1: 2000049279
+    Data2: 1257222213
+    Data3: -1000514392
+    Data4: -1980261024
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6358675276952474939
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Land_04
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Land_04
+  Guid:
+    Data1: -1495828165
+    Data2: 1270945679
+    Data3: 1665717124
+    Data4: 864191645
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6602407016049749072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Invalid_Swap_02
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Invalid_Swap_02
+  Guid:
+    Data1: 1718024339
+    Data2: 1208362326
+    Data3: 1006634134
+    Data4: 1710974397
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6839910433160193715
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Obstacles/Moss_Break
+  m_EditorClassIdentifier: 
+  Path: event:/Obstacles/Moss_Break
+  Guid:
+    Data1: -1041986195
+    Data2: 1257347869
+    Data3: 1903322242
+    Data4: 1932271425
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6855690423733406151
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/Hammer_Impact
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/Hammer_Impact
+  Guid:
+    Data1: -1588218617
+    Data2: 1270531138
+    Data3: -522510920
+    Data4: -1049894741
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &6905738459112895987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Big_Cascade
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Big_Cascade
+  Guid:
+    Data1: 125425986
+    Data2: 1165484254
+    Data3: -498171727
+    Data4: -538058043
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &7140500806382283188
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_Ignition
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_Ignition
+  Guid:
+    Data1: -1050490090
+    Data2: 1154425554
+    Data3: 369091983
+    Data4: 63721311
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &7364016953586891961
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Leaves_Loop
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Leaves_Loop
+  Guid:
+    Data1: 2111819937
+    Data2: 1116642217
+    Data3: 213741449
+    Data4: -1239071107
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &7522100848840467081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Boosters/ExtraMoves_Activate
+  m_EditorClassIdentifier: 
+  Path: event:/Boosters/ExtraMoves_Activate
+  Guid:
+    Data1: 1412654651
+    Data2: 1112244271
+    Data3: 2145488538
+    Data4: -1172844663
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &7733249045860372847
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Bird_04
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Bird_04
+  Guid:
+    Data1: 1691491317
+    Data2: 1317717728
+    Data3: -676098408
+    Data4: 1051986430
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &7780909888052474355
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Ambience/Bird_02
+  m_EditorClassIdentifier: 
+  Path: event:/Ambience/Bird_02
+  Guid:
+    Data1: -1991444622
+    Data2: 1288723015
+    Data3: 226665392
+    Data4: -1894249219
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &8318521071502955582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Gameplay/Fruit_Land_02
+  m_EditorClassIdentifier: 
+  Path: event:/Gameplay/Fruit_Land_02
+  Guid:
+    Data1: -1123301851
+    Data2: 1329354512
+    Data3: -1434152286
+    Data4: 1978816956
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &8325570542164396311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Rocket/Rocket_FlyAway
+  m_EditorClassIdentifier: 
+  Path: event:/Rocket/Rocket_FlyAway
+  Guid:
+    Data1: 1951990911
+    Data2: 1196779520
+    Data3: -1768951680
+    Data4: -1031975301
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 0
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000
+--- !u!114 &9136208260185073180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ceb653cd98e289a4e8697a1af55201f2, type: 3}
+  m_Name: event:/Music/Music_Layer_Flute_Bell
+  m_EditorClassIdentifier: 
+  Path: event:/Music/Music_Layer_Flute_Bell
+  Guid:
+    Data1: 1207828034
+    Data2: 1083642018
+    Data3: 1715956924
+    Data4: 809545771
+  Banks:
+  - {fileID: 3024485462772260290}
+  IsStream: 1
+  Is3D: 0
+  IsOneShot: 1
+  Parameters: []
+  MinDistance: 1
+  MaxDistance: 20
+  Length: 1000

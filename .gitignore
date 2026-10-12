@@ -1,0 +1,43 @@
+# Unity generated folders
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Bb]uild/
+/[Bb]uilds/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# IDE generated files
+/.vs/
+/.idea/
+*.csproj
+*.sln
+*.suo
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Local logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# FMOD Studio local caches; keep source assets and bank files
+**/.cache/
+**/.unsaved/
+**/.user/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+*.keystore
+*.pfx

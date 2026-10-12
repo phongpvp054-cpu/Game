@@ -1,0 +1,415 @@
+{
+  "level": 46,
+  "levelName": "Level 46",
+  "phase": "Final Recovery",
+  "boardWidth": 7,
+  "boardHeight": 8,
+  "moves": 25,
+  "targetRockets": 7,
+  "rocketsVisibleAtOnce": 5,
+  "availableColorCount": 6,
+  "useAuthoredGrid": true,
+  "useAuthoredSpawnLayers": true,
+  "loopAuthoredSpawnLayers": false,
+  "useDeterministicRefill": true,
+  "rocketColumns0Based": [
+    0,
+    1,
+    3,
+    5,
+    6
+  ],
+  "obstacles": [
+    {
+      "x": 3,
+      "y": 3,
+      "code": 14,
+      "name": "Thorn",
+      "hits": 2
+    },
+    {
+      "x": 1,
+      "y": 4,
+      "code": 15,
+      "name": "Jelly",
+      "hits": 2
+    },
+    {
+      "x": 5,
+      "y": 4,
+      "code": 13,
+      "name": "Ice",
+      "hits": 1
+    }
+  ],
+  "gridRowsTopToBottomActiveWidth": [
+    [
+      9,
+      9,
+      6,
+      9,
+      5,
+      9,
+      9
+    ],
+    [
+      6,
+      6,
+      3,
+      1,
+      1,
+      4,
+      1
+    ],
+    [
+      5,
+      5,
+      1,
+      5,
+      5,
+      4,
+      3
+    ],
+    [
+      4,
+      15,
+      4,
+      6,
+      6,
+      13,
+      3
+    ],
+    [
+      5,
+      4,
+      6,
+      14,
+      4,
+      3,
+      2
+    ],
+    [
+      5,
+      1,
+      6,
+      1,
+      2,
+      1,
+      4
+    ],
+    [
+      2,
+      6,
+      1,
+      5,
+      1,
+      1,
+      3
+    ],
+    [
+      2,
+      3,
+      1,
+      1,
+      3,
+      4,
+      3
+    ]
+  ],
+  "gridCodes56BottomUp": [
+    2,
+    3,
+    1,
+    1,
+    3,
+    4,
+    3,
+    2,
+    6,
+    1,
+    5,
+    1,
+    1,
+    3,
+    5,
+    1,
+    6,
+    1,
+    2,
+    1,
+    4,
+    5,
+    4,
+    6,
+    14,
+    4,
+    3,
+    2,
+    4,
+    15,
+    4,
+    6,
+    6,
+    13,
+    3,
+    5,
+    5,
+    1,
+    5,
+    5,
+    4,
+    3,
+    6,
+    6,
+    3,
+    1,
+    1,
+    4,
+    1,
+    9,
+    9,
+    6,
+    9,
+    5,
+    9,
+    9
+  ],
+  "spawnLayersActiveWidth": [
+    [
+      5,
+      6,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1
+    ],
+    [
+      4,
+      5,
+      0,
+      1,
+      2,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      0,
+      4,
+      5,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      6,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      6,
+      1,
+      0,
+      3,
+      4,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      5,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      5,
+      6,
+      0,
+      2,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      4,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      3,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "spawnLayersBlockCodes7": [
+    [
+      5,
+      6,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      1
+    ],
+    [
+      4,
+      5,
+      0,
+      1,
+      2,
+      0,
+      4
+    ],
+    [
+      0,
+      1,
+      2,
+      0,
+      4,
+      5,
+      0
+    ],
+    [
+      3,
+      0,
+      0,
+      6,
+      1,
+      0,
+      3
+    ],
+    [
+      0,
+      6,
+      1,
+      0,
+      3,
+      4,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      5,
+      0,
+      0,
+      2
+    ],
+    [
+      0,
+      5,
+      6,
+      0,
+      2,
+      3,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      4,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      4,
+      0,
+      0,
+      1,
+      2,
+      0
+    ],
+    [
+      6,
+      0,
+      0,
+      3,
+      0,
+      0,
+      6
+    ],
+    [
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "formulaDesign": {
+    "T": 7,
+    "H_route_hits": 5,
+    "S_forced_spread_assumption": 1,
+    "F": 0,
+    "W": 13,
+    "Gspace": 0.9464,
+    "Groute": 0.925,
+    "Gmove_initial": 0.2568,
+    "Gmap": 0.7094,
+    "Gspawn_design_target": 0.615,
+    "Reff_est": 29.798,
+    "D_est": 54.4,
+    "validInitialSwaps": 74,
+    "matchProducingInitialSwaps": 19,
+    "note": "Gspawn is a design target, not an engine-measured value. Exact Ml/Cl/Rl requires runtime simulation after each per-column refill."
+  },
+  "authoredSpawnPercent": 57.1
+}

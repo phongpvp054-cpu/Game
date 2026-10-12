@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{02138a5d-dd4e-4128-82c0-58f97cc678dc}">
+		<property name="assetPath">
+			<value>Gameplay/Match_Pop_05.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>0.14999999999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{45ea570f-5d99-4df7-86d0-1063b8d81791}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{7ab30ad0-0b03-41a6-9ad4-8bfd05c341ac}">
+		<property name="assetPath">
+			<value>Music_Stems/LowMoves_Tension_Loop.wav</value>
+		</property>
+	</object>
+</objects>

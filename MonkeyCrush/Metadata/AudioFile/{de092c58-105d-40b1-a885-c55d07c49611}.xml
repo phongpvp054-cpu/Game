@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{de092c58-105d-40b1-a885-c55d07c49611}">
+		<property name="assetPath">
+			<value>Boosters/Hammer_Swing.wav</value>
+		</property>
+	</object>
+</objects>

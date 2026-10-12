@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{8535afe2-b577-4292-953c-39c6e8a96e8a}">
+		<property name="assetPath">
+			<value>Boosters/Booster_Select.wav</value>
+		</property>
+	</object>
+</objects>

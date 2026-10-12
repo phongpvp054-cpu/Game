@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="EncodableAsset" id="{e6456e8a-175c-411b-b6a4-34b4e30ed94a}">
+		<property name="assetPath">
+			<value>UI/</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{45ea570f-5d99-4df7-86d0-1063b8d81791}</destination>
+		</relationship>
+	</object>
+</objects>

@@ -1,0 +1,357 @@
+{
+  "level": 20,
+  "levelName": "Level 20",
+  "phase": "Jelly Peak",
+  "boardWidth": 7,
+  "boardHeight": 8,
+  "moves": 22,
+  "targetRockets": 6,
+  "rocketsVisibleAtOnce": 5,
+  "availableColorCount": 5,
+  "useAuthoredGrid": true,
+  "useAuthoredSpawnLayers": true,
+  "loopAuthoredSpawnLayers": false,
+  "useDeterministicRefill": true,
+  "rocketColumns0Based": [
+    0,
+    1,
+    3,
+    5,
+    6
+  ],
+  "obstacles": [
+    {
+      "x": 1,
+      "y": 3,
+      "code": 15,
+      "name": "Jelly",
+      "hits": 2
+    },
+    {
+      "x": 5,
+      "y": 3,
+      "code": 15,
+      "name": "Jelly",
+      "hits": 2
+    },
+    {
+      "x": 3,
+      "y": 4,
+      "code": 10,
+      "name": "Crate",
+      "hits": 3
+    },
+    {
+      "x": 0,
+      "y": 4,
+      "code": 13,
+      "name": "Ice",
+      "hits": 1
+    },
+    {
+      "x": 6,
+      "y": 4,
+      "code": 13,
+      "name": "Ice",
+      "hits": 1
+    }
+  ],
+  "gridRowsTopToBottomActiveWidth": [
+    [
+      9,
+      9,
+      3,
+      9,
+      1,
+      9,
+      9
+    ],
+    [
+      1,
+      5,
+      3,
+      4,
+      5,
+      3,
+      4
+    ],
+    [
+      4,
+      4,
+      5,
+      4,
+      4,
+      3,
+      3
+    ],
+    [
+      13,
+      3,
+      4,
+      10,
+      2,
+      1,
+      13
+    ],
+    [
+      2,
+      15,
+      1,
+      1,
+      2,
+      15,
+      3
+    ],
+    [
+      2,
+      5,
+      4,
+      4,
+      5,
+      1,
+      5
+    ],
+    [
+      1,
+      4,
+      4,
+      2,
+      2,
+      5,
+      1
+    ],
+    [
+      1,
+      4,
+      1,
+      1,
+      2,
+      1,
+      1
+    ]
+  ],
+  "gridCodes56BottomUp": [
+    1,
+    4,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    4,
+    4,
+    2,
+    2,
+    5,
+    1,
+    2,
+    5,
+    4,
+    4,
+    5,
+    1,
+    5,
+    2,
+    15,
+    1,
+    1,
+    2,
+    15,
+    3,
+    13,
+    3,
+    4,
+    10,
+    2,
+    1,
+    13,
+    4,
+    4,
+    5,
+    4,
+    4,
+    3,
+    3,
+    1,
+    5,
+    3,
+    4,
+    5,
+    3,
+    4,
+    9,
+    9,
+    3,
+    9,
+    1,
+    9,
+    9
+  ],
+  "spawnLayersActiveWidth": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      1,
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      5,
+      1,
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      3,
+      4
+    ]
+  ],
+  "spawnLayersBlockCodes7": [
+    [
+      1,
+      2,
+      3,
+      4,
+      5,
+      1,
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      1,
+      2,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      2
+    ],
+    [
+      3,
+      4,
+      5,
+      1,
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      2
+    ],
+    [
+      0,
+      0,
+      5,
+      1,
+      0,
+      3,
+      4
+    ],
+    [
+      1,
+      2,
+      0,
+      4,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      5,
+      0,
+      0,
+      3,
+      4
+    ]
+  ],
+  "formulaDesign": {
+    "T": 6,
+    "H_route_hits": 9,
+    "S_forced_spread_assumption": 0,
+    "F": 0,
+    "W": 15,
+    "Gspace": 0.9107,
+    "Groute": 0.875,
+    "Gmove_initial": 0.2353,
+    "Gmap": 0.6737,
+    "Gspawn_design_target": 0.665,
+    "Reff_est": 33.483,
+    "D_est": 60.3,
+    "validInitialSwaps": 68,
+    "matchProducingInitialSwaps": 16,
+    "note": "Gspawn is a design target, not an engine-measured value. Exact Ml/Cl/Rl requires runtime simulation after each per-column refill."
+  },
+  "authoredSpawnPercent": 73.2
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{ebeeab7b-cdac-4f69-896b-daa82c87b445}">
+		<property name="assetPath">
+			<value>Music_Stems/Music_Layer_Percussion.wav</value>
+		</property>
+	</object>
+</objects>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{a3d8989d-fd4c-41b7-93ed-0dbe529f3886}">
+		<property name="assetPath">
+			<value>Boosters/Shuffle_Finish.wav</value>
+		</property>
+	</object>
+</objects>

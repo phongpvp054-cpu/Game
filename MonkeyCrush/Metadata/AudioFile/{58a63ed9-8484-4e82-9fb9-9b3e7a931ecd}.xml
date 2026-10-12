@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{58a63ed9-8484-4e82-9fb9-9b3e7a931ecd}">
+		<property name="assetPath">
+			<value>Music_Stems/Music_Base_Guitar_Uke.wav</value>
+		</property>
+	</object>
+</objects>

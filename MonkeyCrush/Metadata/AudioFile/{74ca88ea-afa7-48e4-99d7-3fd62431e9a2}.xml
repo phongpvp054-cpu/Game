@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{74ca88ea-afa7-48e4-99d7-3fd62431e9a2}">
+		<property name="assetPath">
+			<value>Boosters/Bomb_Fuse.wav</value>
+		</property>
+	</object>
+</objects>
