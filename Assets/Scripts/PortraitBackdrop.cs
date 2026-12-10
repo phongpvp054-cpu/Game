@@ -2,10 +2,10 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// References the scene-authored backdrop. Artists edit sprites, colours,
-    /// sorting and transforms on the two SpriteRenderers in the Hierarchy.
-    /// </summary>
+                 
+                                                                              
+                                                                           
+                  
     public sealed class PortraitBackdrop : MonoBehaviour
     {
         [Header("Scene Visual References")]

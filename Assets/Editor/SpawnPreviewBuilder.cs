@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>Creates per-column refill queues; layer index is the next item consumed by that column.</summary>
+                                                                                                                  
     public static class SpawnPreviewBuilder
     {
         public static void Build(LevelDefinition level, GridManager grid, Transform parent,

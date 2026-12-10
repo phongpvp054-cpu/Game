@@ -4,29 +4,29 @@ using UnityEngine.Serialization;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// Block: Đại diện cho một ô trên lưới.
-    /// - Nhận diện cử chỉ Swipe (Vuốt) từ người chơi và báo lại cho GridManager.
-    /// - Animate di chuyển mượt mà khi bị kéo/rơi do trọng lực.
-    /// - Quản lý trạng thái RocketState (nếu là Rocket Block).
-    /// </summary>
+                 
+                                            
+                                                                                 
+                                                                
+                                                               
+                  
     [RequireComponent(typeof(Collider2D))]
     public class Block : MonoBehaviour
     {
-        // ─── Thuộc tính Lưới ───────────────────────────────────────────
+                                                                          
         public int gridX { get; private set; }
         public int gridY { get; private set; }
         public BlockColor colorType { get; private set; }
         public AmmoType ammoType { get; private set; }
+        public SpecialBlockType specialType { get; private set; }
 
-        // ─── Thuộc tính Rocket State Machine ───────────────────────────
+                                                                          
         public RocketState rocketState { get; private set; } = RocketState.Idle;
         public int ignitedOnMoveId { get; private set; } = -1;
-        public int ignitedAtY { get; private set; } = -1; // Y lúc chuyển sang Ignited
+        public int ignitedAtY { get; private set; } = -1;                             
 
-        // ─── Serialized Fields ──────────────────────────────────────────
+                                                                           
         [SerializeField] private SpriteRenderer spriteRenderer;
-        [SerializeField] private Texture2D monkeyAtlas;
         [Header("Monkey Visual")]
         [Tooltip("Tỷ lệ gốc của con khỉ Rocket. Chỉnh trực tiếp trên Block/Square trong Inspector.")]
         [SerializeField, Range(0.05f, 0.5f)] private float monkeyVisualScale = 0.16f;
@@ -34,7 +34,7 @@ namespace BlockBlast
         [SerializeField, Range(0.1f, 1f)] private float monkeyCellVisualSize = 0.64f;
         [SerializeField] private float moveSpeed = 14f;
         [Tooltip("Kích thước tối đa của hình hoa quả trong ô (world units).")]
-        [SerializeField, Range(0.1f, 1f)] private float normalBlockScale = 0.52f;
+        [SerializeField, Range(0.1f, 1f)] private float normalBlockScale = 0.84f;
         [Tooltip("Kích thước ô vuông nền phía sau hoa quả (world units).")]
         [FormerlySerializedAs("borderScale")]
         [SerializeField, Range(0.1f, 1f)] private float blockBackgroundScale = 0.68f;
@@ -45,31 +45,32 @@ namespace BlockBlast
         [Tooltip("-1 makes the background darker; +1 makes it lighter.")]
         [SerializeField, Range(-1f, 1f)] private float blockBackgroundBrightness = 0f;
         [SerializeField, Range(0f, 1f)] private float blockBackgroundOpacity = 1f;
-        [SerializeField] private GameObject igniteVFX;  // Hiệu ứng lửa khi Ignited
-        [SerializeField] private GameObject launchVFX;  // Hiệu ứng khi Launched
+        [SerializeField] private GameObject igniteVFX;                             
+        [SerializeField] private GameObject launchVFX;                          
 
-        // ─── Swipe Detection ────────────────────────────────────────────
+                                                                           
         private Vector2 swipeDragStart;
         private bool isDragging = false;
-        private const float SWIPE_MIN_DISTANCE = 15f; // pixel ngưỡng nhận swipe
+        private const float SWIPE_MIN_DISTANCE = 15f;                           
 
-        // ─── Animation ──────────────────────────────────────────────────
+                                                                           
         private Vector3 targetPosition;
-        // Scene-authored previews use the Block root scale to match the
-        // runtime fruit size. Keep that authored base when movement animation
-        // applies its temporary stretch/bounce.
+                                                                        
+                                                                              
+                                                
         private Vector3 visualRootScale = Vector3.one;
         private bool isMoving = false;
         private Coroutine moveCoroutine;
         private SpriteRenderer backgroundRenderer;
         private SpriteRenderer fruitRenderer;
+        private SpriteRenderer specialRenderer;
         private static Sprite fallbackSprite;
         private static Sprite fallbackRocketSprite;
         private static Sprite plainBlockBackgroundSprite;
 
-        // ═══════════════════════════════════════════════════════════════
-        // Khởi tạo Block
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                         
+                                                                          
         public void Initialize(int x, int y, BlockColor color, Sprite sprite, Color tint, AmmoType ammo = AmmoType.ArmorPiercing)
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
@@ -77,6 +78,7 @@ namespace BlockBlast
             gridX = x;
             gridY = y;
             colorType = color;
+            SetSpecialBlock(SpecialBlockType.None, null);
             ammoType = ammo;
             rocketState = RocketState.Idle;
             ignitedOnMoveId = -1;
@@ -87,14 +89,14 @@ namespace BlockBlast
                 spriteRenderer.sortingOrder = color == BlockColor.Rocket ? 5 : 0;
                 if (color == BlockColor.Rocket)
                 {
-                    // The rocket objective uses the animated monkey visual, now
-                    // placed over the same tropical tile used by every block.
+                                                                                
+                                                                              
                     if (fruitRenderer != null) fruitRenderer.enabled = false;
                     spriteRenderer.enabled = false;
                     MonkeyRocketAnimation monkey = GetComponentInChildren<MonkeyRocketAnimation>();
                     if (monkey == null) monkey = new GameObject("Monkey Rocket Visual").AddComponent<MonkeyRocketAnimation>();
                     monkey.transform.SetParent(transform, false);
-                    bool monkeyVisible = monkey.Configure(monkeyAtlas, monkeyVisualScale, monkeyCellVisualSize);
+                    bool monkeyVisible = monkey.Configure(monkeyVisualScale, monkeyCellVisualSize);
                     spriteRenderer.color = Color.white;
                     transform.localScale = Vector3.one;
                     SetColliderSize(blockBackgroundScale);
@@ -108,9 +110,9 @@ namespace BlockBlast
                 }
                 else
                 {
-                    // Keep the root at cell size. The fruit and its square
-                    // background are separate visuals so they can be sized
-                    // independently, like the reference design.
+                                                                           
+                                                                           
+                                                                
                     spriteRenderer.enabled = false;
                     SpriteRenderer fruit = GetFruitRenderer();
                     if (sprite != null)
@@ -132,29 +134,40 @@ namespace BlockBlast
             targetPosition = transform.position;
         }
 
-        /// <summary>
-        /// Binds a pre-authored scene visual to gameplay without touching its
-        /// Transform, SpriteRenderer, sorting, scale, or prefab overrides.
-        /// </summary>
+                     
+                                                                              
+                                                                           
+                      
         public void InitializeSceneMetadata(int x, int y, BlockColor color, AmmoType ammo = AmmoType.ArmorPiercing)
         {
             if (spriteRenderer == null) spriteRenderer = GetComponent<SpriteRenderer>();
-            visualRootScale = transform.localScale;
             gridX = x;
             gridY = y;
             colorType = color;
+            SetSpecialBlock(SpecialBlockType.None, null);
             ammoType = ammo;
             rocketState = RocketState.Idle;
             ignitedOnMoveId = -1;
             ignitedAtY = -1;
-            // Authored LevelBoard blocks already contain their fruit sprite,
-            // but the background tile is runtime-owned and must be restored
-            // when the scene board is registered at Play.
+                                                                             
+                                                                            
+                                                          
+            if (color != BlockColor.Rocket && spriteRenderer != null && spriteRenderer.sprite != null)
+            {
+                Sprite sceneSprite = spriteRenderer.sprite;
+                SpriteRenderer fruit = GetFruitRenderer();
+                fruit.sprite = sceneSprite;
+                fruit.color = Color.white;
+                fruit.transform.localScale = Vector3.one * GetFruitScale(sceneSprite);
+                spriteRenderer.enabled = false;
+                transform.localScale = Vector3.one;
+            }
             if (color != BlockColor.Rocket)
             {
                 SetColliderSize(blockBackgroundScale);
                 SetBackgroundVisible(true);
             }
+            visualRootScale = transform.localScale;
             targetPosition = transform.position;
         }
 
@@ -184,10 +197,49 @@ namespace BlockBlast
             return spriteSize > 0f ? normalBlockScale / spriteSize : normalBlockScale;
         }
 
-        /// <summary>
-        /// Returns the same sprite scale used by runtime fruit visuals without
-        /// initializing the Block or creating any runtime-only child objects.
-        /// </summary>
+        public void SetSpecialBlock(SpecialBlockType type, SpecialBlockAppearance appearance)
+        {
+            specialType = type;
+            if (type == SpecialBlockType.None || appearance == null || appearance.sprite == null)
+            {
+                if (specialRenderer != null) specialRenderer.enabled = false;
+                if (type == SpecialBlockType.None && fruitRenderer != null) fruitRenderer.enabled = true;
+                return;
+            }
+
+            if (specialRenderer == null)
+            {
+                Transform existing = transform.Find("Special Block Visual");
+                GameObject visual = existing != null ? existing.gameObject : new GameObject("Special Block Visual");
+                if (existing == null) visual.transform.SetParent(transform, false);
+                specialRenderer = visual.GetComponent<SpriteRenderer>();
+                if (specialRenderer == null) specialRenderer = visual.AddComponent<SpriteRenderer>();
+            }
+
+            if (fruitRenderer == null && spriteRenderer != null)
+                fruitRenderer = GetFruitRenderer();
+            if (appearance.replaceFruitSprite && fruitRenderer != null)
+                fruitRenderer.enabled = false;
+            else if (fruitRenderer != null)
+                fruitRenderer.enabled = true;
+
+            specialRenderer.enabled = true;
+            specialRenderer.sprite = appearance.sprite;
+            specialRenderer.color = appearance.tint;
+            specialRenderer.sortingLayerID = spriteRenderer != null ? spriteRenderer.sortingLayerID : 0;
+            specialRenderer.sortingOrder = appearance.sortingOrder;
+            specialRenderer.transform.localPosition = new Vector3(appearance.localOffset.x, appearance.localOffset.y, -0.01f);
+            specialRenderer.transform.localRotation = Quaternion.Euler(0f, 0f, appearance.rotation);
+            // The generated special sprites are much larger than a board cell in world units.
+            // Match their visible size to a normal fruit first; Inspector scale remains a multiplier.
+            specialRenderer.transform.localScale = Vector3.one *
+                (GetFruitScale(appearance.sprite) * Mathf.Max(0.1f, appearance.scale));
+        }
+
+                     
+                                                                               
+                                                                              
+                      
         public float GetVisualScaleForSprite(Sprite sprite)
         {
             return GetFruitScale(sprite);
@@ -211,16 +263,16 @@ namespace BlockBlast
             return fallbackSprite;
         }
 
-        /// <summary>
-        /// Adds the one shared, borderless cream tile behind every block.
-        /// The fruit and rocket visuals remain separate so their colours stay vivid.
-        /// </summary>
+                     
+                                                                          
+                                                                                     
+                      
         private void SetBackgroundVisible(bool visible)
         {
             if (backgroundRenderer == null)
             {
-                // Reuse the old runtime child name too, so hot-reloaded blocks
-                // do not keep an extra framed tile behind the new background.
+                                                                               
+                                                                              
                 Transform existing = transform.Find("Block Background") ?? transform.Find("Block Border");
                 if (existing != null)
                 {
@@ -246,9 +298,9 @@ namespace BlockBlast
             backgroundRenderer.color = GetBackgroundColor();
             backgroundRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
             backgroundRenderer.sortingOrder = spriteRenderer.sortingOrder - 1;
-            // Authored scene blocks can have a smaller root scale than blocks
-            // instantiated during play. Compensate for the root scale so both
-            // paths render the background at the same world-space size.
+                                                                              
+                                                                              
+                                                                        
             Vector3 lossyScale = transform.lossyScale;
             float parentScaleX = Mathf.Max(0.0001f, Mathf.Abs(lossyScale.x));
             float parentScaleY = Mathf.Max(0.0001f, Mathf.Abs(lossyScale.y));
@@ -307,7 +359,7 @@ namespace BlockBlast
             Color[] pixels = new Color[size * size];
             for (int i = 0; i < pixels.Length; i++) pixels[i] = clear;
 
-            // Huy hiệu tròn giúp icon nổi bật, thay vì trông như một block màu.
+                                                                                
             PaintCircle(pixels, size, 16, 16, 15, new Color(0.07f, 0.13f, 0.25f));
             PaintCircle(pixels, size, 16, 16, 13, new Color(0.12f, 0.22f, 0.4f));
 
@@ -345,9 +397,9 @@ namespace BlockBlast
                         pixels[y * size + x] = color;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Di chuyển đến vị trí Grid mới (gọi bởi GridManager)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                              
+                                                                          
         public void SetGridPosition(int newX, int newY, Vector3 worldPos)
         {
             gridX = newX;
@@ -393,13 +445,13 @@ namespace BlockBlast
 
         public bool IsMoving() => isMoving;
 
-        // ═══════════════════════════════════════════════════════════════
-        // Rocket State Machine
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                               
+                                                                          
 
-        /// <summary>
-        /// Gọi bởi GridManager khi Rocket chạm hoặc vượt qua Vạch Đỏ.
-        /// </summary>
+                     
+                                                                      
+                      
         public void SetIgnited(int moveId)
         {
             if (rocketState != RocketState.Idle) return;
@@ -407,16 +459,16 @@ namespace BlockBlast
             ignitedOnMoveId = moveId;
             ignitedAtY = gridY;
 
-            // Bật hiệu ứng lửa châm ngòi
+                                         
             if (igniteVFX != null) igniteVFX.SetActive(true);
             GameAudio.Instance?.PlayRocketIgnition();
             GameFeelVFX.Instance?.PlayRocketIgnite(transform.position);
         }
 
-        /// <summary>
-        /// Gọi bởi GridManager khi Rocket đã rơi đủ điều kiện để cất cánh.
-        /// Trả về Coroutine animation phóng tên lửa.
-        /// </summary>
+                     
+                                                                           
+                                                     
+                      
         public bool CanLaunchFromMove(int moveId, bool swipeWasBelowIgnitionLine)
         {
             return rocketState == RocketState.Ignited
@@ -439,11 +491,11 @@ namespace BlockBlast
             GameAudio.Instance?.PlayRocketLaunch();
             GameFeelVFX.Instance?.PlayRocketLaunch(transform.position);
 
-            // Tắt collider để không cản sự kiện
+                                                
             var col = GetComponent<Collider2D>();
             if (col != null) col.enabled = false;
 
-            // Animation bay vút lên màn hình
+                                             
             float elapsed = 0f;
             float duration = 0.55f;
             Vector3 startPos = transform.position;
@@ -453,7 +505,7 @@ namespace BlockBlast
             while (elapsed < duration)
             {
                 float t = elapsed / duration;
-                // Ease-in: tăng tốc dần
+                                        
                 transform.position = Vector3.Lerp(startPos, endPos, t * t);
                 trailTimer -= Time.deltaTime;
                 if (trailTimer <= 0f)
@@ -468,9 +520,9 @@ namespace BlockBlast
             Destroy(gameObject);
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Phá hủy Block thường
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                               
+                                                                          
         public void DestroyBlock(GameObject fxPrefab = null)
         {
             if (fxPrefab != null)
@@ -483,9 +535,9 @@ namespace BlockBlast
             GameAudio.Instance?.StopMonkeyOnLineLoop(this);
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Input: Nhận diện Swipe (Vuốt) qua Unity Mouse/Touch Events
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                                     
+                                                                          
         private void OnMouseDown()
         {
             if (GridManager.Instance != null && GridManager.Instance.IsProcessing()) return;
@@ -502,22 +554,22 @@ namespace BlockBlast
 
             if (GridManager.Instance == null || GridManager.Instance.IsProcessing()) return;
 
-            // A selected targeted booster consumes a tap, not a swipe.
+                                                                       
             if (GridManager.Instance.TryUseSelectedBooster(gridX, gridY)) return;
 
             Vector2 dragEnd = GetInputPosition();
             Vector2 delta = dragEnd - swipeDragStart;
 
-            if (delta.magnitude < SWIPE_MIN_DISTANCE) return; // Quá ngắn, bỏ qua
+            if (delta.magnitude < SWIPE_MIN_DISTANCE) return;                    
 
-            // Xác định hướng vuốt: Ưu tiên trục có magnitude lớn hơn
+                                                                     
             Vector2Int direction;
             if (Mathf.Abs(delta.x) >= Mathf.Abs(delta.y))
                 direction = delta.x > 0 ? Vector2Int.right : Vector2Int.left;
             else
                 direction = delta.y > 0 ? Vector2Int.up : Vector2Int.down;
 
-            // Báo lại GridManager để xử lý swap
+                                                
             GridManager.Instance.TrySwapBlocks(gridX, gridY, direction);
         }
 

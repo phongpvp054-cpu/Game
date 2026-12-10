@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>Combat layer: 3 enemy lanes, station resources, ammo identities and HUD.</summary>
+                                                                                                   
     public class BattleSystem : MonoBehaviour
     {
         [Serializable] private class Enemy { public string name; public int hp, maxHp, countdown; public int damage; public bool armor; }

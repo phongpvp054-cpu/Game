@@ -25,7 +25,7 @@ public class Match3ResolutionTests
     public void Setup()
     {
         var gameObject = new GameObject("TestGameManager");
-        gameObject.SetActive(false); // Avoid HUD, audio, preferences and scene startup.
+        gameObject.SetActive(false);                                                    
         owned.Add(gameObject);
         game = gameObject.AddComponent<GameManager>();
         typeof(GameManager).GetProperty("Instance").SetValue(null, game);
@@ -36,7 +36,7 @@ public class Match3ResolutionTests
         var gridObject = new GameObject("TestGrid");
         owned.Add(gridObject);
         board = gridObject.AddComponent<GridManager>();
-        board.enabled = false; // Coroutines run; Start must not generate a second board.
+        board.enabled = false;                                                           
         prefab = new GameObject("TestBlockPrefab", typeof(SpriteRenderer), typeof(BoxCollider2D), typeof(GameBlock));
         owned.Add(prefab);
         prefab.transform.position = new Vector3(100,100,0);

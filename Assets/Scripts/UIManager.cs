@@ -4,31 +4,32 @@ using TMPro;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// UIManager: Cập nhật toàn bộ giao diện theo dữ liệu từ GameManager.
-    /// - Hiển thị Điểm, Lượt đi, Tiến độ Rocket (CollectedRockets / TargetRockets).
-    /// - Hiện popup Thắng / Thua.
-    /// - Xử lý sự kiện nút Restart, Next Round.
-    /// </summary>
+                 
+                                                                          
+                                                                                    
+                                  
+                                                
+                  
     public class UIManager : MonoBehaviour
     {
         public static UIManager Instance { get; private set; }
+        private PortraitGameHUD tropicalHud;
 
-        // Chỉ sự tồn tại của UIManager không đồng nghĩa UI thắng đã sẵn sàng.
+                                                                              
         public bool HasConfiguredWinModal => winModal != null;
 
-        // ─── Header ──────────────────────────────────────────────────
+                                                                        
         [Header("Header Elements")]
         [SerializeField] private TextMeshProUGUI scoreText;
         [SerializeField] private TextMeshProUGUI highScoreText;
         [SerializeField] private TextMeshProUGUI roundText;
 
-        // ─── Rocket Goal Progress ─────────────────────────────────────
+                                                                         
         [Header("Rocket Goal")]
         [Tooltip("Hiển thị tiến độ như: 🚀 1 / 3")]
         [SerializeField] private TextMeshProUGUI rocketGoalText;
 
-        // ─── Footer ───────────────────────────────────────────────────
+                                                                         
         [Header("Footer Elements")]
         [SerializeField] private TextMeshProUGUI movesText;
         [SerializeField] private Button restartButton;
@@ -48,7 +49,7 @@ namespace BlockBlast
         [SerializeField] private TextMeshProUGUI shuffleCountText;
         [SerializeField] private TextMeshProUGUI extraMovesCountText;
 
-        // ─── Win / Lose Modal ─────────────────────────────────────────
+                                                                         
         [Header("Game Over Modals")]
         [SerializeField] private GameObject winModal;
         [SerializeField] private GameObject loseModal;
@@ -58,11 +59,11 @@ namespace BlockBlast
         [SerializeField] private Button btnNextRound;
         [SerializeField] private Button btnRetryFromWin;
 
-        [SerializeField] private TextMeshProUGUI loseMovesText; // Thông báo "Đã dùng hết N lượt"
+        [SerializeField] private TextMeshProUGUI loseMovesText;                                  
         [SerializeField] private Button btnRetry;
 
-        // Settings is created under the existing Canvas at runtime so the
-        // authored board, level data and existing HUD hierarchy stay intact.
+                                                                          
+                                                                             
         [Header("Settings Panel")]
         [SerializeField] private GameObject settingsPanel;
         [SerializeField] private Slider settingsVfxVolumeSlider;
@@ -70,7 +71,7 @@ namespace BlockBlast
         [SerializeField] private Button settingsContinueButton;
         [SerializeField] private Button settingsRestartButton;
 
-        // ─── Unity Lifecycle ──────────────────────────────────────────
+                                                                         
         private void Awake()
         {
             if (Instance == null) Instance = this;
@@ -79,7 +80,8 @@ namespace BlockBlast
 
         private void Start()
         {
-            // Đăng ký lắng nghe sự kiện từ GameManager
+            tropicalHud = PortraitGameHUD.Install(transform, pauseButton);
+                                                       
             if (GameManager.Instance != null)
             {
                 GameManager.Instance.OnGameStateChanged += RefreshUI;
@@ -88,7 +90,7 @@ namespace BlockBlast
                 RefreshUI();
             }
 
-            // Gán nút Restart
+                              
             if (restartButton != null)
                 restartButton.onClick.AddListener(OnRestartClicked);
             if (pauseButton != null)
@@ -102,19 +104,19 @@ namespace BlockBlast
             if (extraMovesButton != null)
                 extraMovesButton.onClick.AddListener(() => OnInstantBoosterClicked(BoosterType.ExtraMoves));
 
-            // Gán nút Next Round (từ Win Modal)
+                                                
             if (btnNextRound != null)
                 btnNextRound.onClick.AddListener(OnNextRoundClicked);
 
-            // Gán nút Retry từ Win Modal (optional)
+                                                    
             if (btnRetryFromWin != null)
                 btnRetryFromWin.onClick.AddListener(OnRetryCurrentLevelClicked);
 
-            // Gán nút Retry từ Lose Modal
+                                          
             if (btnRetry != null)
                 btnRetry.onClick.AddListener(OnRetryCurrentLevelClicked);
 
-            // Đảm bảo modal ẩn lúc bắt đầu
+                                           
             HideAllModals();
             BuildSettingsPanelIfNeeded();
         }
@@ -129,26 +131,27 @@ namespace BlockBlast
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Cập nhật UI chính (lắng nghe OnGameStateChanged)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                           
+                                                                          
         public void RefreshUI()
         {
             if (GameManager.Instance == null) return;
             var gm = GameManager.Instance;
+            if (tropicalHud != null) tropicalHud.Refresh(gm);
 
             if (scoreText    != null) scoreText.text    = gm.Score.ToString("N0");
             if (highScoreText != null) highScoreText.text = gm.HighScore.ToString("N0");
             if (roundText    != null) roundText.text    = $"MÀN {gm.CurrentRound}/{gm.TotalLevels}";
 
-            // Lượt đi: tô đỏ khi còn <= 3 lượt
+                                               
             if (movesText != null)
             {
                 movesText.text  = $"LƯỢT: {gm.MovesRemaining}";
                 movesText.color = gm.MovesRemaining <= 3 ? new Color(1f, 0.3f, 0.2f) : Color.white;
             }
 
-            // Tiến độ Rocket
+                             
             if (rocketGoalText != null)
                 rocketGoalText.text = $"🚀 {gm.CollectedRockets} / {gm.TargetRockets}";
 
@@ -182,9 +185,9 @@ namespace BlockBlast
             if (countText != null) countText.text = count.ToString();
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Modal Thắng
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                      
+                                                                          
         private void ShowWinModal()
         {
             HideAllModals();
@@ -203,9 +206,9 @@ namespace BlockBlast
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Modal Thua
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                     
+                                                                          
         private void ShowLoseModal()
         {
             HideAllModals();
@@ -223,9 +226,9 @@ namespace BlockBlast
             if (loseModal != null) loseModal.SetActive(false);
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Sự kiện Nút
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                      
+                                                                          
         private void OnRestartClicked()
         {
             HideAllModals();
@@ -307,8 +310,8 @@ namespace BlockBlast
             if (existing != null)
             {
                 settingsPanel = existing.gameObject;
-                // Resolve by authored object name so hierarchy order can be
-                // changed freely without swapping Restart and Continue.
+                                                                            
+                                                                        
                 settingsVfxVolumeSlider = existing.Find("VfxVolumeSlider")?.GetComponent<Slider>();
                 settingsMusicVolumeSlider = existing.Find("MusicVolumeSlider")?.GetComponent<Slider>();
                 settingsRestartButton = existing.Find("RestartButton")?.GetComponent<Button>();

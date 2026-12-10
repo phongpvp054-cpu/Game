@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>Imports the supplied 50-level campaign without altering its authored layout or spawn queues.</summary>
+                                                                                                                       
     public static class Campaign50LevelImporter
     {
         private const string SourcePath = "D:/level_data_50_detailed.json";
@@ -130,10 +130,10 @@ namespace BlockBlast.Editor
             return database;
         }
 
-        // Unity's JsonUtility does not reliably deserialize jagged arrays.
-        // The supplied data uses a matrix for spawnLayersBlockCodes7, so parse
-        // it with the project's bundled MiniJSON reader before mapping it to
-        // the existing serializable runtime types.
+                                                                           
+                                                                               
+                                                                             
+                                                   
         private static CampaignFile ParseCampaign(string json)
         {
             Dictionary<string, object> root = Json.Deserialize(json) as Dictionary<string, object>;

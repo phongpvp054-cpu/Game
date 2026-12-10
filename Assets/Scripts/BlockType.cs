@@ -4,7 +4,58 @@ namespace BlockBlast
 {
     public enum AmmoType { ArmorPiercing, Incendiary, Frost, Recovery, Emp, Acid, Cluster, BlackHole }
 
-    // Màu sắc của block thông thường
+    public enum SpecialBlockType
+    {
+        None = 0,
+        StripedHorizontal = 1,
+        StripedVertical = 2,
+        Wrapped = 3,
+        ColorBomb = 4
+    }
+
+    [System.Serializable]
+    public sealed class SpecialBlockAppearance
+    {
+        public SpecialBlockType type;
+        public Sprite sprite;
+        public bool replaceFruitSprite;
+        [Min(0.1f)] public float scale = 1f;
+        public Vector2 localOffset;
+        public float rotation;
+        public int sortingOrder = 3;
+        public Color tint = Color.white;
+    }
+
+    public static class SpecialBlockCode
+    {
+        public const int FirstCode = 18;
+        public const int FruitColorCount = 8;
+
+        public static int Encode(SpecialBlockType type, BlockColor fruitColor)
+        {
+            if (type == SpecialBlockType.None || (int)fruitColor < (int)BlockColor.Yellow ||
+                (int)fruitColor > (int)BlockColor.Pink)
+                return 0;
+            return FirstCode + ((int)type - 1) * FruitColorCount + ((int)fruitColor - 1);
+        }
+
+        public static bool TryDecode(int code, out SpecialBlockType type, out BlockColor fruitColor)
+        {
+            int offset = code - FirstCode;
+            if (offset < 0 || offset >= 4 * FruitColorCount)
+            {
+                type = SpecialBlockType.None;
+                fruitColor = default;
+                return false;
+            }
+
+            type = (SpecialBlockType)(offset / FruitColorCount + 1);
+            fruitColor = (BlockColor)(offset % FruitColorCount + 1);
+            return true;
+        }
+    }
+
+                                     
     public enum BlockColor
     {
         Yellow = 1,
@@ -15,18 +66,18 @@ namespace BlockBlast
         Green = 6,
         Orange = 7,
         Pink = 8,
-        Rocket = 9 // Block Rocket đặc biệt - không thể phá bằng Match thường
+        Rocket = 9                                                           
     }
 
-    // Trạng thái State Machine của Rocket Block (Cơ chế 2-Step)
+                                                                
     public enum RocketState
     {
-        Idle,    // State 1: Đang nằm phía TRÊN Vạch Đỏ, chưa chạm Ignition Line
-        Ignited, // State 2: Đã chạm/vượt Vạch Đỏ, đang chờ rơi thêm 1 ô
-        Launched // State 3: Đã rơi đủ điều kiện, phóng lên và tính là thu thập thành công
+        Idle,                                                                   
+        Ignited,                                                        
+        Launched                                                                          
     }
 
-    // Dữ liệu cấu hình cho mỗi loại block (được gán qua Inspector)
+                                                                   
     [System.Serializable]
     public class BlockData
     {
@@ -36,6 +87,5 @@ namespace BlockBlast
         public int EditorCode => (int)colorType;
         public Sprite blockSprite;
         public Color glowColor;
-        public GameObject destroyFX; // Particle FX khi bị phá hủy
     }
 }

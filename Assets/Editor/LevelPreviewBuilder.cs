@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>Builds an editable, serialized scene representation of one LevelDefinition.</summary>
+                                                                                                      
     public static class LevelPreviewBuilder
     {
         private const string PreviewRootName = "LevelBoard";
@@ -36,17 +36,17 @@ namespace BlockBlast.Editor
 
             BuildBoard(level, grid, rootObject.transform);
 
-            // A previous editor preview could have started the DragonBones
-            // runtime clock. It is not authoring content and must not remain
-            // serialized in SampleScene.
+                                                                           
+                                                                             
+                                         
             RemoveEditorDragonBonesClock();
 
             GameObject spawnPreview = CreateGameObject("SpawnPreview", null);
             LevelPreviewRoot spawnRoot = spawnPreview.AddComponent<LevelPreviewRoot>();
             spawnRoot.Configure(database, levelIndex);
             SpawnPreviewBuilder.Build(level, grid, spawnPreview.transform, CreateSpawnLayerVisual);
-            // SpawnPreview is editor metadata only. Keep it in the hierarchy
-            // for level editing, but never render it over the playable board.
+                                                                             
+                                                                              
             spawnPreview.SetActive(false);
 
             UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(rootObject.scene);
@@ -173,6 +173,8 @@ namespace BlockBlast.Editor
             if (grid.TryGetPreviewBlockData(code, out BlockData data))
             {
                 ApplyStaticPreviewSprite(fruit, data, 0, true);
+                if (SpecialBlockCode.TryDecode(code, out SpecialBlockType specialType, out _))
+                    grid.ApplyPreviewSpecialVisual(fruit, specialType);
             }
             else if (renderer != null)
             {
@@ -208,7 +210,9 @@ namespace BlockBlast.Editor
 
             if (grid.TryGetPreviewBlockData(code, out BlockData data))
             {
-                ApplyStaticPreviewSprite(visual, data, 0);
+                ApplyStaticPreviewSprite(visual, data, 0, true);
+                if (SpecialBlockCode.TryDecode(code, out SpecialBlockType specialType, out _))
+                    grid.ApplyPreviewSpecialVisual(visual, specialType);
             }
             return visual;
         }
@@ -231,7 +235,30 @@ namespace BlockBlast.Editor
         {
             Block block = visual.GetComponent<Block>();
             float scale = block != null ? block.GetVisualScaleForSprite(sprite) : 1f;
-            visual.transform.localScale = Vector3.one * scale;
+            SpriteRenderer rootRenderer = visual.GetComponent<SpriteRenderer>();
+            if (rootRenderer == null || sprite == null)
+            {
+                visual.transform.localScale = Vector3.one;
+                return;
+            }
+
+            Transform fruitTransform = visual.transform.Find("Fruit Visual");
+            if (fruitTransform == null)
+            {
+                GameObject fruitObject = new GameObject("Fruit Visual");
+                fruitTransform = fruitObject.transform;
+                fruitTransform.SetParent(visual.transform, false);
+            }
+
+            SpriteRenderer fruitRenderer = fruitTransform.GetComponent<SpriteRenderer>();
+            if (fruitRenderer == null) fruitRenderer = fruitTransform.gameObject.AddComponent<SpriteRenderer>();
+            fruitRenderer.sprite = sprite;
+            fruitRenderer.color = Color.white;
+            fruitRenderer.sortingLayerID = rootRenderer.sortingLayerID;
+            fruitRenderer.sortingOrder = rootRenderer.sortingOrder + 1;
+            fruitTransform.localScale = Vector3.one * scale;
+            rootRenderer.enabled = false;
+            visual.transform.localScale = Vector3.one;
         }
 
         private static void RemoveEditorDragonBonesClock()

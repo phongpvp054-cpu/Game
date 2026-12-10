@@ -7,11 +7,11 @@ using UnityEngine.UI;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>
-    /// Builds the scene-owned presentation hierarchy once, in Edit Mode. The
-    /// resulting objects are ordinary uGUI/SpriteRenderer objects and remain
-    /// fully editable in the Hierarchy and Inspector afterwards.
-    /// </summary>
+                 
+                                                                             
+                                                                             
+                                                                 
+                  
     public static class SceneVisualBuilder
     {
         private static readonly Color PanelColor = new Color(0.035f, 0.16f, 0.20f, 0.94f);
@@ -52,8 +52,8 @@ namespace BlockBlast.Editor
             {
                 if (board.parent != systems)
                     Undo.SetTransformParent(board, systems, "Organize Game Systems");
-                // Game Board is also GridManager.gridOrigin. A stale authored
-                // rotation here flips the entire runtime board in Simulator.
+                                                                              
+                                                                             
                 board.localRotation = Quaternion.identity;
                 board.localScale = Vector3.one;
             }
@@ -66,8 +66,8 @@ namespace BlockBlast.Editor
             Sprite tileSprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Resources/UI/block_tile_tropical.png");
 
             SpriteRenderer background = GetOrCreateSpriteRenderer("Jungle Background", environment, jungleSprite, -100);
-            // Fill the portrait camera with the authored jungle art instead
-            // of leaving the background as a tiny patch behind the board.
+                                                                            
+                                                                          
             background.transform.localScale = new Vector3(0.78f, 0.78f, 1f);
 
             SpriteRenderer dimmer = GetOrCreateSpriteRenderer("Background Dimmer", environment, tileSprite, -90);
@@ -108,7 +108,7 @@ namespace BlockBlast.Editor
             if (ui == null) ui = canvasTransform.gameObject.AddComponent<UIManager>();
 
             Transform topHud = GetOrCreate("TopHUD", canvasTransform);
-            // Keep the portrait HUD compact so the board remains the visual focus.
+                                                                                   
             SetAnchors(topHud, new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, -200f), Vector2.zero);
             Image topImage = GetOrAdd<Image>(topHud.gameObject);
             topImage.color = new Color(0.015f, 0.07f, 0.11f, 0.84f);
@@ -162,8 +162,8 @@ namespace BlockBlast.Editor
 
         private static void BuildSettingsPanel(Transform canvas)
         {
-            // Once the panel exists it is an authored scene object. Preserve
-            // all positions/sizes changed by the designer in the Inspector.
+                                                                             
+                                                                            
             if (canvas == null || canvas.Find("SettingsPanel") != null)
                 return;
 
@@ -192,11 +192,11 @@ namespace BlockBlast.Editor
             panel.gameObject.SetActive(false);
         }
 
-        /// <summary>
-        /// Creates only the serialized settings hierarchy when an older scene
-        /// is missing it. This is intentionally idempotent and never rebuilds
-        /// the board, level data, or other visual layout.
-        /// </summary>
+                     
+                                                                              
+                                                                              
+                                                          
+                      
         public static void BuildSettingsPanelOnly()
         {
             if (Application.isPlaying) return;
@@ -213,7 +213,7 @@ namespace BlockBlast.Editor
             EditorSceneManager.SaveScene(scene);
         }
 
-        /// <summary>Materializes the persistent High Score HUD element only.</summary>
+                                                                                       
         public static void BuildHighScorePanelOnly()
         {
             if (Application.isPlaying) return;
@@ -314,9 +314,9 @@ namespace BlockBlast.Editor
             Button retryLose = CreateButton("RetryButton", loseCard, "CHƠI LẠI", AccentColor);
             SetAnchors(retryLose.transform, new Vector2(0.12f, 0.08f), new Vector2(0.88f, 0.25f), Vector2.zero, Vector2.zero);
 
-            // These objects remain authored in the hierarchy but are owned by
-            // UIManager at runtime; an edit-mode scene must open without either
-            // result overlay covering the board.
+                                                                              
+                                                                                
+                                                 
             win.gameObject.SetActive(false);
             lose.gameObject.SetActive(false);
         }
@@ -416,10 +416,10 @@ namespace BlockBlast.Editor
 
         private static GameObject Create(string name, Transform parent)
         {
-            // RectTransform is required only for the Canvas and its descendants.
-            // World-space objects such as Environment and GameSystems must retain
-            // ordinary Transforms, otherwise their screen/layout state can leak
-            // into the game view when a previous build was incomplete.
+                                                                                 
+                                                                                  
+                                                                                
+                                                                       
             bool isUiObject = name == "Canvas" ||
                               (parent != null && parent.GetComponentInParent<Canvas>() != null);
             GameObject result = isUiObject

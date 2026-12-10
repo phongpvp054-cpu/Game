@@ -47,14 +47,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   spriteRenderer: {fileID: 1529284327623560329}
-  monkeyAtlas: {fileID: 2800000, guid: 2c178590ad6d4a788b454556d703e330, type: 3}
   monkeyVisualScale: 0.16
   monkeyCellVisualSize: 0.64
   moveSpeed: 14
-  normalBlockScale: 0.724
+  normalBlockScale: 0.84
   blockBackgroundScale: 0.68
   blockBackgroundVisualScale: 0.7
-  blockBackgroundColor: {r: 1, g: 0.9977608, b: 0.745283, a: 1}
+  blockBackgroundColor: {r: 0.9924528, g: 0.99098355, b: 0.8969526, a: 0}
   blockBackgroundBrightness: 0.24
   blockBackgroundOpacity: 0.67
   igniteVFX: {fileID: 0}

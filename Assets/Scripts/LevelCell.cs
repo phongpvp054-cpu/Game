@@ -2,11 +2,11 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// Serialized gameplay identity for an authored scene cell. Coordinates are
-    /// deliberately independent from the Transform so artists can move visual
-    /// children without changing gameplay data.
-    /// </summary>
+                 
+                                                                                
+                                                                              
+                                                
+                  
     [DisallowMultipleComponent]
     public sealed class LevelCell : MonoBehaviour
     {

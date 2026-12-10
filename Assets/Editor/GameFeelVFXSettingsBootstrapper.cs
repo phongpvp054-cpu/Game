@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>Creates the default editable VFX text settings asset once after compilation.</summary>
+                                                                                                       
     [InitializeOnLoad]
     internal static class GameFeelVFXSettingsBootstrapper
     {
@@ -16,6 +16,7 @@ namespace BlockBlast.Editor
         }
 
         [MenuItem("Block Blast/Select Game Feel Text Settings")]
+        [MenuItem("Block Blast/Select Special Block VFX Settings")]
         private static void SelectSettings()
         {
             EnsureAssetExists();

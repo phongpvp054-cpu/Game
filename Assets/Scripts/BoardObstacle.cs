@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>Level-authored blocker that sits on a board cell until it has absorbed enough adjacent matches.</summary>
+                                                                                                                          
     public enum ObstacleType
     {
         None = 0,
@@ -19,10 +19,10 @@ namespace BlockBlast
         LicoriceSwirl = 17
     }
 
-    /// <summary>
-    /// Inspector-facing presentation settings. Gameplay rules (hit counts,
-    /// blocking and spreading) deliberately remain on BoardObstacle.
-    /// </summary>
+                 
+                                                                           
+                                                                     
+                  
     [Serializable]
     public sealed class ObstacleVisualProfile
     {
@@ -90,16 +90,16 @@ namespace BlockBlast
     {
         public ObstacleType Type { get; private set; }
         public int HitsRemaining { get; private set; }
-        /// <summary>
-        /// Every obstacle owns the block beneath it until its final hit. The
-        /// block cannot be swapped, matched, or displaced by gravity.
-        /// </summary>
+                     
+                                                                             
+                                                                      
+                      
         public bool LocksUnderlyingBlock => true;
         public bool BlocksSwap => LocksUnderlyingBlock;
         public bool BlocksMatch => LocksUnderlyingBlock;
-        /// <summary>A locked board cell is a solid ledge for falling monkey rockets.</summary>
+                                                                                               
         public bool BlocksRocketFall => LocksUnderlyingBlock;
-        /// <summary>Both vine variants claim one neighbouring ordinary block per completed player move.</summary>
+                                                                                                                  
         public bool SpreadsToNeighbour => Type == ObstacleType.VineLock || Type == ObstacleType.CorrosiveThornVine;
         public ObstacleVisualProfile VisualProfile => visualProfile;
 
@@ -139,7 +139,7 @@ namespace BlockBlast
             RefreshVisual();
         }
 
-        /// <summary>Initializes gameplay state for a scene-authored obstacle while preserving visual overrides.</summary>
+                                                                                                                          
         public void InitializeSceneMetadata(ObstacleType type, Sprite[] sprites, ObstacleVisualProfile profile)
         {
             Type = type;
@@ -157,7 +157,7 @@ namespace BlockBlast
             overlayRenderer = GetComponent<SpriteRenderer>();
         }
 
-        /// <returns>True when this hit removes the obstacle.</returns>
+                                                                       
         public bool AbsorbHit()
         {
             if (HitsRemaining <= 0) return true;

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>Serialized identity used to register an editor-built board or hide its spawn preview at runtime.</summary>
+                                                                                                                           
     [DisallowMultipleComponent]
     public sealed class LevelPreviewRoot : MonoBehaviour
     {

@@ -3,12 +3,12 @@ using System;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// GameManager: Quản lý toàn bộ trạng thái vĩ mô của game.
-    /// - Điểm số, Xu, Lượt đi, Mục tiêu Rocket của màn.
-    /// - Điều kiện Thắng / Thua.
-    /// - Phát sự kiện OnGameStateChanged để UI cập nhật.
-    /// </summary>
+                 
+                                                               
+                                                        
+                                 
+                                                         
+                  
     public class GameManager : MonoBehaviour
     {
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
@@ -19,11 +19,11 @@ namespace BlockBlast
 
         private const int TotalLevelCount = 50;
 
-        // Campaign cố định 50 màn. Mỗi hàng được viết tay, không dùng công thức
-        // tăng độ khó hoặc generator để tạo tham số level.
+                                                                                
+                                                           
         private static readonly LevelSettings[] BuiltInCampaignSettings =
         {
-            // 01-18: Normal — dạy từng obstacle, tăng dần nhưng vẫn dư lượt.
+                                                                             
             new LevelSettings(22, 2, 3, 5, 5), new LevelSettings(22, 2, 3, 5, 5),
             new LevelSettings(21, 2, 3, 5, 5), new LevelSettings(21, 2, 3, 5, 5),
             new LevelSettings(21, 2, 3, 5, 5), new LevelSettings(21, 2, 3, 5, 6),
@@ -33,38 +33,38 @@ namespace BlockBlast
             new LevelSettings(20, 3, 4, 6, 7), new LevelSettings(19, 3, 4, 6, 7),
             new LevelSettings(19, 3, 5, 6, 7), new LevelSettings(19, 3, 5, 6, 7),
             new LevelSettings(19, 4, 5, 7, 7), new LevelSettings(19, 4, 5, 7, 7),
-            // 19: Hard.
+                        
             new LevelSettings(16, 5, 5, 7, 8),
-            // 20-24: Normal.
+                             
             new LevelSettings(20, 3, 5, 7, 7), new LevelSettings(20, 4, 5, 7, 7),
             new LevelSettings(19, 4, 5, 7, 7), new LevelSettings(19, 4, 5, 7, 8),
             new LevelSettings(19, 4, 5, 7, 8),
-            // 25: Hard.
+                        
             new LevelSettings(16, 5, 5, 7, 8),
-            // 26-28: Normal.
+                             
             new LevelSettings(19, 4, 5, 7, 8), new LevelSettings(18, 4, 5, 7, 8),
             new LevelSettings(18, 4, 5, 7, 8),
-            // 29: Hard.
+                        
             new LevelSettings(16, 5, 6, 7, 8),
-            // 30-33: Normal.
+                             
             new LevelSettings(19, 4, 5, 7, 8), new LevelSettings(18, 4, 5, 7, 8),
             new LevelSettings(18, 5, 5, 7, 8), new LevelSettings(18, 5, 5, 7, 8),
-            // 34: Hard.
+                        
             new LevelSettings(16, 6, 6, 7, 8),
-            // 35-38: Normal.
+                             
             new LevelSettings(18, 4, 5, 7, 8), new LevelSettings(18, 5, 5, 7, 8),
             new LevelSettings(18, 5, 5, 7, 8), new LevelSettings(17, 5, 5, 7, 8),
-            // 39: Hard.
+                        
             new LevelSettings(15, 6, 6, 7, 8),
-            // 40-43: Normal.
+                             
             new LevelSettings(18, 5, 5, 7, 8), new LevelSettings(17, 5, 5, 7, 8),
             new LevelSettings(17, 5, 5, 7, 8), new LevelSettings(17, 5, 6, 7, 8),
-            // 44: Hard.
+                        
             new LevelSettings(15, 6, 6, 7, 8),
-            // 45-48: Normal.
+                             
             new LevelSettings(17, 5, 5, 7, 8), new LevelSettings(17, 5, 6, 7, 8),
             new LevelSettings(17, 5, 6, 7, 8), new LevelSettings(17, 5, 6, 7, 8),
-            // 49: Super hard. 50: normal khó để trở lại nhịp campaign.
+                                                                       
             new LevelSettings(14, 7, 6, 7, 8), new LevelSettings(16, 5, 6, 7, 8)
         };
 
@@ -102,7 +102,7 @@ namespace BlockBlast
 
         private static readonly ObstaclePlacement[][] BuiltInCampaignObstacles =
         {
-            // 01-18: Normal.
+                             
             new ObstaclePlacement[0],
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate) },
             new[] { new ObstaclePlacement(2, 2, ObstacleType.VineLock) },
@@ -121,51 +121,51 @@ namespace BlockBlast
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 4, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.FrozenIce), new ObstaclePlacement(3, 5, ObstacleType.VineLock) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.Moss) },
-            // 19: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 2, ObstacleType.FrozenIce), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(5, 5, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 1, ObstacleType.PinkJelly), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(2, 5, ObstacleType.Moss), new ObstaclePlacement(4, 5, ObstacleType.LicoriceSwirl), new ObstaclePlacement(3, 6, ObstacleType.VineLock) },
-            // 20-24: Normal.
+                             
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.Honey) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.PinkJelly), new ObstaclePlacement(3, 4, ObstacleType.Moss), new ObstaclePlacement(2, 5, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 3, ObstacleType.VineLock), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce) },
             new[] { new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.PinkJelly), new ObstaclePlacement(3, 5, ObstacleType.Moss), new ObstaclePlacement(2, 4, ObstacleType.FrozenIce), new ObstaclePlacement(4, 4, ObstacleType.VineLock) },
-            // 25: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 3, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(5, 5, ObstacleType.FrozenIce), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(2, 5, ObstacleType.Moss), new ObstaclePlacement(4, 5, ObstacleType.LicoriceSwirl), new ObstaclePlacement(3, 6, ObstacleType.VineLock) },
-            // 26-28: Normal.
+                             
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 3, ObstacleType.FrozenIce), new ObstaclePlacement(1, 5, ObstacleType.Moss) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.LicoriceSwirl), new ObstaclePlacement(4, 5, ObstacleType.VineLock) },
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 4, ObstacleType.PinkJelly), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.Moss) },
-            // 29: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 2, ObstacleType.FrozenIce), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.Moss), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(1, 6, ObstacleType.VineLock) },
-            // 30-33: Normal.
+                             
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 3, ObstacleType.FrozenIce), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.PinkJelly), new ObstaclePlacement(4, 5, ObstacleType.VineLock) },
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 4, ObstacleType.Moss), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 3, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.Moss), new ObstaclePlacement(4, 5, ObstacleType.FrozenIce), new ObstaclePlacement(3, 6, ObstacleType.VineLock) },
-            // 34: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.FrozenIce), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.Moss), new ObstaclePlacement(1, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(5, 6, ObstacleType.VineLock) },
-            // 35-38: Normal.
+                             
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.PinkJelly), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 3, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.PinkJelly), new ObstaclePlacement(4, 5, ObstacleType.VineLock), new ObstaclePlacement(3, 6, ObstacleType.Moss) },
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 5, ObstacleType.FrozenIce), new ObstaclePlacement(2, 6, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.FrozenIce), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly) },
-            // 39: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.Moss), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.FrozenIce), new ObstaclePlacement(1, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(5, 6, ObstacleType.VineLock), new ObstaclePlacement(3, 7, ObstacleType.CorrosiveThornVine) },
-            // 40-43: Normal.
+                             
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.FrozenIce), new ObstaclePlacement(3, 4, ObstacleType.PinkJelly), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.LicoriceSwirl), new ObstaclePlacement(3, 6, ObstacleType.VineLock) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 3, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.PinkJelly), new ObstaclePlacement(4, 5, ObstacleType.FrozenIce), new ObstaclePlacement(3, 6, ObstacleType.Moss) },
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 5, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 6, ObstacleType.Moss), new ObstaclePlacement(4, 6, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.VineLock) },
-            // 44: Hard.
+                        
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.Moss), new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.FrozenIce), new ObstaclePlacement(1, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(5, 6, ObstacleType.VineLock), new ObstaclePlacement(3, 7, ObstacleType.CorrosiveThornVine) },
-            // 45-48: Normal.
+                             
             new[] { new ObstaclePlacement(2, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(4, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 4, ObstacleType.PinkJelly), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.Moss), new ObstaclePlacement(3, 6, ObstacleType.LicoriceSwirl) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 3, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.PinkJelly), new ObstaclePlacement(4, 5, ObstacleType.FrozenIce), new ObstaclePlacement(3, 6, ObstacleType.Moss), new ObstaclePlacement(1, 6, ObstacleType.VineLock) },
             new[] { new ObstaclePlacement(2, 1, ObstacleType.Honey), new ObstaclePlacement(4, 1, ObstacleType.PinkJelly), new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 5, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 6, ObstacleType.Moss), new ObstaclePlacement(4, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(3, 7, ObstacleType.FrozenIce) },
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.FrozenIce), new ObstaclePlacement(5, 5, ObstacleType.PinkJelly), new ObstaclePlacement(3, 6, ObstacleType.Moss), new ObstaclePlacement(3, 7, ObstacleType.VineLock) },
-            // 49: Super hard.
+                              
             new[] { new ObstaclePlacement(1, 1, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 1, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 1, ObstacleType.WoodenCrate), new ObstaclePlacement(1, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 3, ObstacleType.WoodenCrate), new ObstaclePlacement(2, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(4, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(3, 5, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(1, 5, ObstacleType.Moss), new ObstaclePlacement(5, 5, ObstacleType.Moss), new ObstaclePlacement(2, 2, ObstacleType.Honey), new ObstaclePlacement(4, 2, ObstacleType.PinkJelly), new ObstaclePlacement(1, 6, ObstacleType.FrozenIce), new ObstaclePlacement(5, 6, ObstacleType.FrozenIce), new ObstaclePlacement(2, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(4, 6, ObstacleType.VineLock), new ObstaclePlacement(3, 7, ObstacleType.CorrosiveThornVine) },
-            // 50: Normal khó.
+                              
             new[] { new ObstaclePlacement(1, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(5, 2, ObstacleType.WoodenCrate), new ObstaclePlacement(3, 4, ObstacleType.CorrosiveThornVine), new ObstaclePlacement(2, 5, ObstacleType.PinkJelly), new ObstaclePlacement(4, 5, ObstacleType.FrozenIce), new ObstaclePlacement(1, 6, ObstacleType.Moss), new ObstaclePlacement(5, 6, ObstacleType.LicoriceSwirl), new ObstaclePlacement(3, 7, ObstacleType.VineLock) }
         };
 
@@ -175,7 +175,11 @@ namespace BlockBlast
         [SerializeField] private LevelDatabase levelDatabase;
         private BattleSystem battleSystem;
 
-        // ─── Chỉ số đọc ngoài (readonly Properties) ──────────────────
+        [Header("Startup")]
+        [SerializeField] private bool showMainMenuOnLaunch = true;
+        public bool IsAtMainMenu { get; private set; }
+
+                                                                        
         public int Score              { get; private set; }
         public int HighScore          { get; private set; }
         public int Coins              { get; private set; }
@@ -191,10 +195,10 @@ namespace BlockBlast
         public int RemainingRockets   => Mathf.Max(0, TargetRockets - CollectedRockets);
         public bool IsFinalLevel       => CurrentRound >= TotalLevels;
 
-        /// <summary>Số Rocket cần thu thập trong màn chơi hiện tại.</summary>
+                                                                              
         public int TargetRockets      { get; private set; }
 
-        /// <summary>Số Rocket đã thu thập được trong màn hiện tại.</summary>
+                                                                             
         public int CollectedRockets   { get; private set; }
         public bool IsGameOver         { get; private set; }
         public bool DidWin             { get; private set; }
@@ -205,17 +209,17 @@ namespace BlockBlast
             : IsBuiltInCampaignRound;
         private bool IsBuiltInCampaignRound => CurrentRound > 0 && CurrentRound <= BuiltInCampaignSettings.Length;
 
-        // ─── Events ───────────────────────────────────────────────────
-        /// <summary>Phát khi bất kỳ chỉ số nào thay đổi → UI lắng nghe để refresh.</summary>
+                                                                         
+                                                                                             
         public event Action OnGameStateChanged;
 
-        /// <summary>Phát khi người chơi Thắng màn (đủ Rocket).</summary>
+                                                                         
         public event Action OnWin;
 
-        /// <summary>Phát khi người chơi Thua (hết lượt, chưa đủ Rocket).</summary>
+                                                                                   
         public event Action OnLose;
 
-        // ─── Unity Lifecycle ──────────────────────────────────────────
+                                                                         
         private void Awake()
         {
             ForceUprightPortrait();
@@ -227,19 +231,29 @@ namespace BlockBlast
                 if (GetComponent<GameAudio>() == null)
                     gameObject.AddComponent<GameAudio>();
                 battleSystem = gameObject.AddComponent<BattleSystem>();
-                // Battle is a visual/secondary layer. Its AP and station HP
-                // must not end a Rocket Fun level: the authoritative loss
-                // condition is running out of board moves in FinalizePlayerMove.
-                StartNewGame();
+                                                                            
+                                                                          
+                                                                                 
+                if (showMainMenuOnLaunch)
+                {
+                    Coins = PlayerPrefs.GetInt("Coins",0);
+                    HighScore = PlayerPrefs.GetInt("HighScore",0);
+                    IsAtMainMenu = true;
+                    SetPaused(true);
+                    MainMenuController.Open(this);
+                }
+                else StartNewGame();
+                if (GetComponent<DebugCheatMenu>() == null)
+                    gameObject.AddComponent<DebugCheatMenu>();
             }
             else Destroy(gameObject);
         }
 
         private static void ForceUprightPortrait()
         {
-            // The game is authored exclusively for upright portrait. The Device
-            // Simulator can retain an upside-down orientation between runs, so
-            // set it explicitly when a session starts.
+                                                                                
+                                                                               
+                                                       
             Screen.autorotateToPortrait = false;
             Screen.autorotateToPortraitUpsideDown = false;
             Screen.autorotateToLandscapeLeft = false;
@@ -261,13 +275,14 @@ namespace BlockBlast
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Khởi tạo / Reset game
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                
+                                                                          
 
-        /// <summary>Bắt đầu phiên chơi mới (hoặc restart).</summary>
+                                                                     
         public void StartNewGame()
         {
+            IsAtMainMenu = false;
             SetPaused(false);
             Score             = 0;
             Coins             = PlayerPrefs.GetInt("Coins", 0);
@@ -281,7 +296,7 @@ namespace BlockBlast
             GameAudio.Instance?.PlayLevelStart();
         }
 
-        /// <summary>Áp dụng một entry đã được thiết kế trong campaign cố định.</summary>
+                                                                                         
         private void SetupRound(int round)
         {
             if (levelDatabase != null && levelDatabase.TryGetLevel(round - 1, out LevelDefinition authoredLevel))
@@ -312,7 +327,7 @@ namespace BlockBlast
             BoardHeight = settings.boardHeight;
         }
 
-        /// <summary>Applies the exact authored data when the LevelDatabase has an entry for this round.</summary>
+                                                                                                                  
         private void ApplySettings(LevelDefinition settings)
         {
             MovesRemaining = settings.moves;
@@ -323,9 +338,9 @@ namespace BlockBlast
             BoardHeight = settings.boardHeight;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Cập nhật điểm số & Xu
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                
+                                                                          
 
         public void AddScore(int points)
         {
@@ -346,13 +361,13 @@ namespace BlockBlast
             OnGameStateChanged?.Invoke();
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Quản lý Lượt đi (Move Economy)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                         
+                                                                          
 
-        /// <summary>
-        /// Trừ 1 lượt đi. Chỉ gọi khi Swap tạo ra Match-3 hợp lệ.
-        /// </summary>
+                     
+                                                                  
+                      
         public void UseMove()
         {
             if (MovesRemaining <= 0) return;
@@ -362,7 +377,7 @@ namespace BlockBlast
             OnGameStateChanged?.Invoke();
         }
 
-        /// <summary>Granted by a booster and deliberately does not spend an action.</summary>
+                                                                                              
         public void AddMoves(int amount)
         {
             if (amount <= 0 || IsGameOver) return;
@@ -376,13 +391,13 @@ namespace BlockBlast
             EvaluateGameEnd();
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Quản lý Rocket Target Goal
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                     
+                                                                          
 
-        /// <summary>
-        /// Gọi bởi GridManager khi 1 Rocket đã Launched thành công.
-        /// </summary>
+                     
+                                                                    
+                      
         public AmmoType GetNextAmmoType() => battleSystem != null ? battleSystem.NextAmmo() : AmmoType.ArmorPiercing;
 
         public void OnRocketCollected(AmmoType ammo = AmmoType.ArmorPiercing)
@@ -390,24 +405,24 @@ namespace BlockBlast
             GameAudio.Instance?.PlayRocketReward();
             GameAudio.Instance?.PlayMonkeyHappy();
             CollectedRockets++;
-            AddScore(500); // Thưởng điểm cho mỗi Rocket thu thập
+            AddScore(500);                                       
             AddCoins(1);
             OnGameStateChanged?.Invoke();
 
-            // Combat is a side effect of launching a rocket. It must never
-            // determine level completion: the rocket objective is authoritative.
+                                                                           
+                                                                                 
             battleSystem?.Fire(ammo);
 
-            // Kiểm tra thắng ngay khi đủ Rocket (kể cả khi vẫn còn lượt).
+                                                                          
             if (CollectedRockets >= TargetRockets)
             {
                 Win();
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Điều kiện Thắng / Thua
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                 
+                                                                          
 
         private void EvaluateGameEnd()
         {
@@ -419,17 +434,18 @@ namespace BlockBlast
 
         private void Win()
         {
-            // BattleSystem may finish its own encounter before the match-3
-            // objective. Never allow that to end the level prematurely.
+                                                                           
+                                                                        
             if (IsGameOver || CollectedRockets < TargetRockets) return;
             IsGameOver = true;
             DidWin = true;
-            AddCoins(50); // Thưởng xu khi hoàn thành màn
+            CampaignProgress.RecordWin(CurrentRound,TotalLevels);
+            AddCoins(50);                                
 
-            // A rocket can complete the objective while a cascade is still
-            // resolving. Pause before notifying presentation so that cascade
-            // coroutines cannot refill the board, spawn another rocket, or
-            // create additional matches behind the win UI.
+                                                                           
+                                                                             
+                                                                           
+                                                           
             SetPaused(true);
             OnWin?.Invoke();
         }
@@ -442,9 +458,9 @@ namespace BlockBlast
             OnLose?.Invoke();
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Chuyển sang màn tiếp theo
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                    
+                                                                          
 
         public bool AdvanceToNextRound()
         {
@@ -456,14 +472,14 @@ namespace BlockBlast
             SetupRound(CurrentRound);
             battleSystem?.Begin(CurrentRound);
 
-            // Tái tạo lưới cho màn mới
+                                       
             if (GridManager.Instance != null)
                 GridManager.Instance.GenerateGrid();
 
             return true;
         }
 
-        /// <summary>Chơi lại màn hiện tại mà không quay về level 1.</summary>
+                                                                              
         public void RestartCurrentLevel()
         {
             SetPaused(false);
@@ -473,12 +489,52 @@ namespace BlockBlast
                 GridManager.Instance.GenerateGrid();
         }
 
-        /// <summary>Trả về mã block được tool level đặt tại ô, hoặc 0 để sinh ngẫu nhiên.</summary>
+        /// <summary>Starts a one-based campaign level. Used by the in-game debug menu.</summary>
+        public bool StartLevel(int levelNumber)
+        {
+            if (levelNumber < 1 || levelNumber > TotalLevels)
+                return false;
+
+            SetPaused(false);
+            Score = 0;
+            Coins = PlayerPrefs.GetInt("Coins", 0);
+            HighScore = PlayerPrefs.GetInt("HighScore", 0);
+            CurrentRound = levelNumber;
+            SetupRound(CurrentRound);
+            battleSystem?.Begin(CurrentRound);
+            GridManager.Instance?.GenerateGrid();
+            GameAudio.Instance?.PlayLevelStart();
+            return true;
+        }
+
+        public void BeginFromMainMenu(int levelNumber)
+        {
+            if (levelNumber < 1 || levelNumber > TotalLevels) return;
+            IsAtMainMenu = false;
+            StartLevel(levelNumber);
+        }
+
+        /// <summary>Ends the current level as a win for debug testing.</summary>
+        public void DebugForceWin()
+        {
+            if (IsGameOver) return;
+            CollectedRockets = TargetRockets;
+            OnGameStateChanged?.Invoke();
+            Win();
+        }
+
+        /// <summary>Ends the current level as a loss for debug testing.</summary>
+        public void DebugForceLose()
+        {
+            Lose();
+        }
+
+                                                                                                    
         public int GetInitialGridCode(int x, int y)
         {
-            // Authored database data owns the active campaign whenever it is
-            // available. The older hard-coded placements remain as a fallback
-            // for projects without a populated LevelDatabase.
+                                                                             
+                                                                              
+                                                              
             if (CurrentLevel != null && CurrentLevel.useAuthoredGrid)
                 return CurrentLevel.GetGridCode(x, y);
 
@@ -494,7 +550,7 @@ namespace BlockBlast
             return 0;
         }
 
-        /// <summary>Returns an explicitly authored fruit under an obstacle, or 0 for the legacy generator behaviour.</summary>
+                                                                                                                               
         public int GetUnderlyingFruitCode(int x, int y)
         {
             return CurrentLevel != null && CurrentLevel.useAuthoredGrid
@@ -502,7 +558,7 @@ namespace BlockBlast
                 : 0;
         }
 
-        /// <summary>Pauses only the board simulation; the UI keeps using unscaled time.</summary>
+                                                                                                  
         public void SetPaused(bool paused)
         {
             if (IsPaused == paused)

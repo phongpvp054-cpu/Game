@@ -1,0 +1,1 @@
+PASS: sprites, initial pause, hidden HUD, settings open/close, progress list, persisted unlock, start button, level setup, HUD restore, grid settles, menu destroyed.

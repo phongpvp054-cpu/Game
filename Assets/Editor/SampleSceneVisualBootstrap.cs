@@ -5,11 +5,11 @@ using UnityEngine.SceneManagement;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>
-    /// One-time safety net for projects upgraded from the runtime-only layout.
-    /// When SampleScene is opened in Edit Mode without its serialized visual
-    /// hierarchy, build Level 1 and save the actual scene asset immediately.
-    /// </summary>
+                 
+                                                                               
+                                                                             
+                                                                             
+                  
     [InitializeOnLoad]
     internal static class SampleSceneVisualBootstrap
     {
@@ -18,8 +18,8 @@ namespace BlockBlast.Editor
 
         static SampleSceneVisualBootstrap()
         {
-            // Run once after a script reload/open. This only materializes the
-            // missing SettingsPanel; it does not regenerate gameplay objects.
+                                                                              
+                                                                              
             EditorApplication.delayCall += EnsureSettingsHierarchy;
         }
 

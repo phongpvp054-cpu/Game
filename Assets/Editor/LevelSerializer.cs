@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>Writes the editable preview hierarchy back into the runtime LevelDefinition and its campaign JSON mirror.</summary>
+                                                                                                                                    
     public static class LevelSerializer
     {
         public static bool Save(LevelDatabase database, int levelIndex)
@@ -220,6 +220,7 @@ namespace BlockBlast.Editor
             _ => 1
         };
 
-        private static bool IsFruitCode(int code) => code >= 1 && code <= 8;
+        private static bool IsFruitCode(int code) => (code >= 1 && code <= 8) ||
+            SpecialBlockCode.TryDecode(code, out _, out _);
     }
 }

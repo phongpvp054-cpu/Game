@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>Keeps preview hierarchy editable while retaining the authored grid identity for saving.</summary>
+                                                                                                                  
     [DisallowMultipleComponent]
     public sealed class LevelPreviewNode : MonoBehaviour
     {

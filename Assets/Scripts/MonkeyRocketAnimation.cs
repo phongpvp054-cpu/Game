@@ -3,24 +3,24 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>Plays the original DragonBones armature, preserving every skew and flip in the source pose.</summary>
+                                                                                                                      
     public sealed class MonkeyRocketAnimation : MonoBehaviour
     {
         private const string DataName = "loongbones-web_ske";
         private const string ResourcesPath = "Monkey/loongbones-web";
         private const string AnimationName = "newAnimation";
         private const string ClockObjectName = "DragonBones Object";
-        // The monkey is deliberately kept inside the square tile behind it.
-        // Use most of the cell while keeping a narrow safety margin.
-        // Grid spacing is 0.74, so keep the armature below that width to
-        // prevent adjacent rocket monkeys from overlapping each other.
+                                                                            
+                                                                     
+                                                                         
+                                                                       
         private const float DefaultCellVisualSize = 0.64f;
         private bool configured;
         private UnityArmatureComponent armatureComponent;
         private float visualScale = 0.16f;
         private float cellVisualSize = DefaultCellVisualSize;
 
-        public bool Configure(Texture2D unusedAtlas, float configuredScale = 0.16f, float configuredCellSize = DefaultCellVisualSize)
+        public bool Configure(float configuredScale = 0.16f, float configuredCellSize = DefaultCellVisualSize)
         {
             if (configured && armatureComponent != null) return true;
 
@@ -29,11 +29,11 @@ namespace BlockBlast
 
             EnsureAnimationClock();
 
-            // DragonBones applies the source's non-Unity skew and reflected
-            // transforms, which is necessary for this exact sleeping pose.
-            // Load skeleton and atlas independently. Also repair an incomplete
-            // cached atlas, which can happen after restarting/reloading a level
-            // while the global DragonBones factory is still alive.
+                                                                            
+                                                                           
+                                                                               
+                                                                                
+                                                                   
             if (UnityFactory.factory.GetDragonBonesData(DataName) == null ||
                 UnityFactory.factory.GetArmatureData("armature1", DataName) == null)
             {
@@ -72,8 +72,8 @@ namespace BlockBlast
                 return false;
             }
 
-            // Start at the tile centre, then fit the actual DragonBones bounds
-            // below. Different export poses have different source bounds.
+                                                                               
+                                                                          
             transform.localPosition = Vector3.zero;
             transform.localScale = Vector3.one * visualScale;
             armatureComponent.sortingOrder = 5;
@@ -90,8 +90,8 @@ namespace BlockBlast
                 return false;
             }
 
-            // Apply the initial animation pose immediately rather than waiting
-            // for the next clock tick.
+                                                                               
+                                       
             armatureComponent.armature.AdvanceTime(0f);
             FitVisualInsideCell();
             configured = true;
@@ -103,9 +103,9 @@ namespace BlockBlast
             Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
             if (!TryGetRendererBounds(renderers, out Bounds bounds)) return;
 
-            // Preserve the animation's aspect ratio while fitting its widest
-            // side into the block. This prevents the monkey crossing into an
-            // empty neighbouring cell and appearing to float outside the grid.
+                                                                             
+                                                                             
+                                                                               
             float widestSide = Mathf.Max(bounds.size.x, bounds.size.y);
             if (widestSide > cellVisualSize)
                 transform.localScale *= cellVisualSize / widestSide;
@@ -141,8 +141,8 @@ namespace BlockBlast
         {
             if (!configured || armatureComponent == null || armatureComponent.animation == null) return;
 
-            // The source clip is intended to loop forever. Restart it if an
-            // interrupted global clock or a level reload left it stopped.
+                                                                            
+                                                                          
             if (!armatureComponent.animation.isPlaying)
                 armatureComponent.animation.Play(AnimationName, 0);
         }

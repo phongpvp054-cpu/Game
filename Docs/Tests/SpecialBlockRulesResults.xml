@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="30" result="Passed" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-10-21 03:46:25Z" end-time="2026-10-21 03:46:32Z" duration="7,3414839">
+  <test-suite type="TestSuite" id="1000" name="codex-special-validation" fullname="codex-special-validation" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-21 03:46:25Z" end-time="2026-10-21 03:46:32Z" duration="7.341484" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties />
+    <test-suite type="Assembly" id="1039" name="SpecialBlockRules.Tests.dll" fullname="D:/UnityProject/Game/Temp/codex-special-validation/Library/ScriptAssemblies/SpecialBlockRules.Tests.dll" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-21 03:46:25Z" end-time="2026-10-21 03:46:32Z" duration="7.328185" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="19368" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="PlayMode" />
+      </properties>
+      <test-suite type="TestFixture" id="1001" name="SpecialBlockRulesTests" fullname="SpecialBlockRulesTests" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="30" result="Passed" start-time="2026-10-21 03:46:25Z" end-time="2026-10-21 03:46:32Z" duration="7.327109" total="30" passed="30" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-case id="1038" name="ActualComboConsumesOneMoveAndReleasesInput" fullname="SpecialBlockRulesTests.ActualComboConsumesOneMoveAndReleasesInput" methodname="ActualComboConsumesOneMoveAndReleasesInput" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1830890843" result="Passed" start-time="2026-10-21 03:46:25Z" end-time="2026-10-21 03:46:26Z" duration="1.393771" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-case id="1036" name="ActualHorizontalSwipeCreatesHorizontalStripeFromVerticalFour" fullname="SpecialBlockRulesTests.ActualHorizontalSwipeCreatesHorizontalStripeFromVerticalFour" methodname="ActualHorizontalSwipeCreatesHorizontalStripeFromVerticalFour" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1298163722" result="Passed" start-time="2026-10-21 03:46:26Z" end-time="2026-10-21 03:46:28Z" duration="1.337128" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="ActualUnmatchedStripeSwapDoesNotExplode" fullname="SpecialBlockRulesTests.ActualUnmatchedStripeSwapDoesNotExplode" methodname="ActualUnmatchedStripeSwapDoesNotExplode" classname="SpecialBlockRulesTests" runstate="Runnable" seed="689008410" result="Passed" start-time="2026-10-21 03:46:28Z" end-time="2026-10-21 03:46:28Z" duration="0.202154" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-case id="1031" name="AuthoredRefillKeepsSpecialTypeAndBaseColor" fullname="SpecialBlockRulesTests.AuthoredRefillKeepsSpecialTypeAndBaseColor" methodname="AuthoredRefillKeepsSpecialTypeAndBaseColor" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1184878182" result="Passed" start-time="2026-10-21 03:46:28Z" end-time="2026-10-21 03:46:28Z" duration="0.003818" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1011" name="BombDoesNotMatchItsStoredFruitColor" fullname="SpecialBlockRulesTests.BombDoesNotMatchItsStoredFruitColor" methodname="BombDoesNotMatchItsStoredFruitColor" classname="SpecialBlockRulesTests" runstate="Runnable" seed="59477580" result="Passed" start-time="2026-10-21 03:46:28Z" end-time="2026-10-21 03:46:28Z" duration="0.001357" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1034" name="BombWithOrdinaryFruitConsumesPairAndOnlyTargetsPartnersColor" fullname="SpecialBlockRulesTests.BombWithOrdinaryFruitConsumesPairAndOnlyTargetsPartnersColor" methodname="BombWithOrdinaryFruitConsumesPairAndOnlyTargetsPartnersColor" classname="SpecialBlockRulesTests" runstate="Runnable" seed="2091621249" result="Passed" start-time="2026-10-21 03:46:28Z" end-time="2026-10-21 03:46:29Z" duration="1.109435" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="ChainExplosionsExcludeMonkeyAndDoNotFireConsumedPairAgain" fullname="SpecialBlockRulesTests.ChainExplosionsExcludeMonkeyAndDoNotFireConsumedPairAgain" methodname="ChainExplosionsExcludeMonkeyAndDoNotFireConsumedPairAgain" classname="SpecialBlockRulesTests" runstate="Runnable" seed="907543715" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.009208" asserts="0">
+          <properties />
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1009" name="FiveStraightCreatesBomb" fullname="SpecialBlockRulesTests.FiveStraightCreatesBomb" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.003523" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1007" name="FiveStraightCreatesBomb(False)" fullname="SpecialBlockRulesTests.FiveStraightCreatesBomb(False)" methodname="FiveStraightCreatesBomb" classname="SpecialBlockRulesTests" runstate="Runnable" seed="379295965" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.001615" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1008" name="FiveStraightCreatesBomb(True)" fullname="SpecialBlockRulesTests.FiveStraightCreatesBomb(True)" methodname="FiveStraightCreatesBomb" classname="SpecialBlockRulesTests" runstate="Runnable" seed="420755645" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.000747" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-case id="1002" name="HorizontalSwipeCreatesHorizontalStripeEvenForVerticalFour" fullname="SpecialBlockRulesTests.HorizontalSwipeCreatesHorizontalStripeEvenForVerticalFour" methodname="HorizontalSwipeCreatesHorizontalStripeEvenForVerticalFour" classname="SpecialBlockRulesTests" runstate="Runnable" seed="889850856" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.001023" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1010" name="IndependentMatchesEachCreateTheirOwnSpecial" fullname="SpecialBlockRulesTests.IndependentMatchesEachCreateTheirOwnSpecial" methodname="IndependentMatchesEachCreateTheirOwnSpecial" classname="SpecialBlockRulesTests" runstate="Runnable" seed="897733543" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.001266" asserts="0">
+          <properties />
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1006" name="LAndTCreateWrapped" fullname="SpecialBlockRulesTests.LAndTCreateWrapped" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.002332" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1004" name="LAndTCreateWrapped(False)" fullname="SpecialBlockRulesTests.LAndTCreateWrapped(False)" methodname="LAndTCreateWrapped" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1543391849" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.001266" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1005" name="LAndTCreateWrapped(True)" fullname="SpecialBlockRulesTests.LAndTCreateWrapped(True)" methodname="LAndTCreateWrapped" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1025134761" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.000745" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1030" name="MatchedSpecialUsesItsOwnBlastShape" fullname="SpecialBlockRulesTests.MatchedSpecialUsesItsOwnBlastShape" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.010167" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1027" name="MatchedSpecialUsesItsOwnBlastShape(StripedHorizontal,7)" fullname="SpecialBlockRulesTests.MatchedSpecialUsesItsOwnBlastShape(StripedHorizontal,7)" methodname="MatchedSpecialUsesItsOwnBlastShape" classname="SpecialBlockRulesTests" runstate="Runnable" seed="66132911" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.003522" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1028" name="MatchedSpecialUsesItsOwnBlastShape(StripedVertical,7)" fullname="SpecialBlockRulesTests.MatchedSpecialUsesItsOwnBlastShape(StripedVertical,7)" methodname="MatchedSpecialUsesItsOwnBlastShape" classname="SpecialBlockRulesTests" runstate="Runnable" seed="930064716" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.003228" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1029" name="MatchedSpecialUsesItsOwnBlastShape(Wrapped,9)" fullname="SpecialBlockRulesTests.MatchedSpecialUsesItsOwnBlastShape(Wrapped,9)" methodname="MatchedSpecialUsesItsOwnBlastShape" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1303833212" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.002951" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1015" name="SpecialWithOrdinaryFruitRequiresAMatch" fullname="SpecialBlockRulesTests.SpecialWithOrdinaryFruitRequiresAMatch" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.001980" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1012" name="SpecialWithOrdinaryFruitRequiresAMatch(StripedHorizontal)" fullname="SpecialBlockRulesTests.SpecialWithOrdinaryFruitRequiresAMatch(StripedHorizontal)" methodname="SpecialWithOrdinaryFruitRequiresAMatch" classname="SpecialBlockRulesTests" runstate="Runnable" seed="2143108345" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.000827" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1013" name="SpecialWithOrdinaryFruitRequiresAMatch(StripedVertical)" fullname="SpecialBlockRulesTests.SpecialWithOrdinaryFruitRequiresAMatch(StripedVertical)" methodname="SpecialWithOrdinaryFruitRequiresAMatch" classname="SpecialBlockRulesTests" runstate="Runnable" seed="128465696" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.000409" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1014" name="SpecialWithOrdinaryFruitRequiresAMatch(Wrapped)" fullname="SpecialBlockRulesTests.SpecialWithOrdinaryFruitRequiresAMatch(Wrapped)" methodname="SpecialWithOrdinaryFruitRequiresAMatch" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1677847049" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:29Z" duration="0.000350" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-case id="1033" name="StripeBombConvertsWithoutImmediatelyFiringConvertedFruit" fullname="SpecialBlockRulesTests.StripeBombConvertsWithoutImmediatelyFiringConvertedFruit" methodname="StripeBombConvertsWithoutImmediatelyFiringConvertedFruit" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1102784592" result="Passed" start-time="2026-10-21 03:46:29Z" end-time="2026-10-21 03:46:30Z" duration="0.971187" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1019" name="StripePairAlwaysClearsCrossAtDestination" fullname="SpecialBlockRulesTests.StripePairAlwaysClearsCrossAtDestination" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.009924" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1016" name="StripePairAlwaysClearsCrossAtDestination(StripedHorizontal,StripedHorizontal)" fullname="SpecialBlockRulesTests.StripePairAlwaysClearsCrossAtDestination(StripedHorizontal,StripedHorizontal)" methodname="StripePairAlwaysClearsCrossAtDestination" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1489041486" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.003608" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1017" name="StripePairAlwaysClearsCrossAtDestination(StripedHorizontal,StripedVertical)" fullname="SpecialBlockRulesTests.StripePairAlwaysClearsCrossAtDestination(StripedHorizontal,StripedVertical)" methodname="StripePairAlwaysClearsCrossAtDestination" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1671357658" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.002973" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1018" name="StripePairAlwaysClearsCrossAtDestination(StripedVertical,StripedVertical)" fullname="SpecialBlockRulesTests.StripePairAlwaysClearsCrossAtDestination(StripedVertical,StripedVertical)" methodname="StripePairAlwaysClearsCrossAtDestination" classname="SpecialBlockRulesTests" runstate="Runnable" seed="389364207" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.002885" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-suite type="ParameterizedMethod" id="1022" name="StripeWrappedClearsThreeRowsAndThreeColumns" fullname="SpecialBlockRulesTests.StripeWrappedClearsThreeRowsAndThreeColumns" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.007808" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1020" name="StripeWrappedClearsThreeRowsAndThreeColumns(StripedHorizontal)" fullname="SpecialBlockRulesTests.StripeWrappedClearsThreeRowsAndThreeColumns(StripedHorizontal)" methodname="StripeWrappedClearsThreeRowsAndThreeColumns" classname="SpecialBlockRulesTests" runstate="Runnable" seed="526351584" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.003737" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1021" name="StripeWrappedClearsThreeRowsAndThreeColumns(StripedVertical)" fullname="SpecialBlockRulesTests.StripeWrappedClearsThreeRowsAndThreeColumns(StripedVertical)" methodname="StripeWrappedClearsThreeRowsAndThreeColumns" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1511828038" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.003713" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+        <test-case id="1026" name="TwoBombsClearWholeBoardExceptMonkey" fullname="SpecialBlockRulesTests.TwoBombsClearWholeBoardExceptMonkey" methodname="TwoBombsClearWholeBoardExceptMonkey" classname="SpecialBlockRulesTests" runstate="Runnable" seed="804730465" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.003478" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1003" name="VerticalSwipeCreatesVerticalStripeEvenForHorizontalFour" fullname="SpecialBlockRulesTests.VerticalSwipeCreatesVerticalStripeEvenForHorizontalFour" methodname="VerticalSwipeCreatesVerticalStripeEvenForHorizontalFour" classname="SpecialBlockRulesTests" runstate="Runnable" seed="2135805161" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:30Z" duration="0.001219" asserts="0">
+          <properties />
+        </test-case>
+        <test-case id="1035" name="WrappedBombChoosesDifferentColorAfterRefill" fullname="SpecialBlockRulesTests.WrappedBombChoosesDifferentColorAfterRefill" methodname="WrappedBombChoosesDifferentColorAfterRefill" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1158552853" result="Passed" start-time="2026-10-21 03:46:30Z" end-time="2026-10-21 03:46:32Z" duration="2.235731" asserts="0">
+          <properties>
+            <property name="_JOINTYPE" value="UnityCombinatorial" />
+          </properties>
+        </test-case>
+        <test-suite type="ParameterizedMethod" id="1025" name="WrappedPairClearsFiveSquareAndClipsAtBoardEdge" fullname="SpecialBlockRulesTests.WrappedPairClearsFiveSquareAndClipsAtBoardEdge" classname="SpecialBlockRulesTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-10-21 03:46:32Z" end-time="2026-10-21 03:46:32Z" duration="0.006561" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-case id="1023" name="WrappedPairClearsFiveSquareAndClipsAtBoardEdge(3,25)" fullname="SpecialBlockRulesTests.WrappedPairClearsFiveSquareAndClipsAtBoardEdge(3,25)" methodname="WrappedPairClearsFiveSquareAndClipsAtBoardEdge" classname="SpecialBlockRulesTests" runstate="Runnable" seed="1401313578" result="Passed" start-time="2026-10-21 03:46:32Z" end-time="2026-10-21 03:46:32Z" duration="0.003308" asserts="0">
+            <properties />
+          </test-case>
+          <test-case id="1024" name="WrappedPairClearsFiveSquareAndClipsAtBoardEdge(0,9)" fullname="SpecialBlockRulesTests.WrappedPairClearsFiveSquareAndClipsAtBoardEdge(0,9)" methodname="WrappedPairClearsFiveSquareAndClipsAtBoardEdge" classname="SpecialBlockRulesTests" runstate="Runnable" seed="640727789" result="Passed" start-time="2026-10-21 03:46:32Z" end-time="2026-10-21 03:46:32Z" duration="0.002924" asserts="0">
+            <properties />
+          </test-case>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

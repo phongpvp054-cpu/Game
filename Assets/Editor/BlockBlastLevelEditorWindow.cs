@@ -6,10 +6,10 @@ using UnityEngine;
 
 namespace BlockBlast.Editor
 {
-    /// <summary>
-    /// Authoring UI for the exact LevelDefinition fields consumed by
-    /// GameManager and GridManager. It deliberately does not alter generation.
-    /// </summary>
+                 
+                                                                     
+                                                                               
+                  
     public sealed class BlockBlastLevelEditorWindow : EditorWindow
     {
         private const float SidebarWidth = 230f;
@@ -47,6 +47,7 @@ namespace BlockBlast.Editor
         private int selectedLevelIndex;
         private int selectedCode = 1;
         private int selectedSpawnCode = 1;
+        private int selectedSpecialColorCode = (int)BlockColor.Yellow;
         private int selectedSpawnLayerIndex;
         private Vector2 levelListScroll;
         private Vector2 contentScroll;
@@ -219,7 +220,9 @@ namespace BlockBlast.Editor
 
         private void DrawPalette(LevelDefinition level)
         {
-            if (selectedCode != 0 && selectedCode != RocketCode && !BoardObstacle.TryGetType(selectedCode, out _) && selectedCode > level.availableColorCount)
+            bool selectedSpecial = SpecialBlockCode.TryDecode(selectedCode, out _, out BlockColor selectedFruitColor);
+            if (selectedCode != 0 && selectedCode != RocketCode && !BoardObstacle.TryGetType(selectedCode, out _) &&
+                (selectedSpecial ? (int)selectedFruitColor > level.availableColorCount : selectedCode > level.availableColorCount))
                 selectedCode = 1;
 
             EditorGUILayout.LabelField("PALETTE", EditorStyles.boldLabel);
@@ -237,6 +240,16 @@ namespace BlockBlast.Editor
             DrawPaletteButton(PinkJellyCode, "Jelly\n2 hit", PinkJellyColor);
             DrawPaletteButton(MossCode, "Rêu\n2 hit", MossColor);
             DrawPaletteButton(LicoriceSwirlCode, "Licorice\n1 hit", LicoriceSwirlColor);
+            EditorGUILayout.EndHorizontal();
+
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("Màu block đặc biệt", GUILayout.Width(145f));
+            selectedSpecialColorCode = EditorGUILayout.IntSlider(selectedSpecialColorCode, 1, level.availableColorCount, GUILayout.Width(260f));
+            BlockColor specialColor = (BlockColor)Mathf.Clamp(selectedSpecialColorCode, 1, level.availableColorCount);
+            DrawPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.StripedHorizontal, specialColor), "Sọc ngang", new Color(1f, 0.84f, 0.35f));
+            DrawPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.StripedVertical, specialColor), "Sọc dọc", new Color(1f, 0.69f, 0.24f));
+            DrawPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.Wrapped, specialColor), "Kẹo bọc", new Color(0.13f, 0.76f, 0.82f));
+            DrawPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.ColorBomb, specialColor), "Bom màu", new Color(0.40f, 0.20f, 0.12f));
             EditorGUILayout.EndHorizontal();
         }
 
@@ -274,7 +287,10 @@ namespace BlockBlast.Editor
         {
             Color previous = GUI.backgroundColor;
             GUI.backgroundColor = GetColor(code);
-            string label = code == 0 ? "Auto" : code == RocketCode ? "Rocket" : BoardObstacle.TryGetType(code, out ObstacleType obstacle) ? obstacle.ToString() : ((BlockColor)code).ToString();
+            string label = code == 0 ? "Auto" : code == RocketCode ? "Rocket" :
+                BoardObstacle.TryGetType(code, out ObstacleType obstacle) ? obstacle.ToString() :
+                SpecialBlockCode.TryDecode(code, out SpecialBlockType special, out BlockColor color)
+                    ? $"{ShortSpecialName(special)}\n{color}" : ((BlockColor)code).ToString();
             if (GUI.Button(rect, label)) PaintCell(level, x, y);
             GUI.backgroundColor = previous;
         }
@@ -326,13 +342,24 @@ namespace BlockBlast.Editor
 
         private void DrawSpawnPalette(LevelDefinition level)
         {
-            if (selectedSpawnCode < 0 || selectedSpawnCode > level.availableColorCount)
+            bool specialSelected = SpecialBlockCode.TryDecode(selectedSpawnCode, out _, out BlockColor selectedFruit);
+            if (selectedSpawnCode < 0 || (!specialSelected && selectedSpawnCode > level.availableColorCount) ||
+                (specialSelected && (int)selectedFruit > level.availableColorCount))
                 selectedSpawnCode = 1;
 
             EditorGUILayout.BeginHorizontal();
             DrawSpawnPaletteButton(0, "Auto\nGenerator", AutoColor);
             for (int code = 1; code <= level.availableColorCount; code++)
                 DrawSpawnPaletteButton(code, $"{code}\n{(BlockColor)code}", GetColor(code));
+            EditorGUILayout.EndHorizontal();
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField("Block đặc biệt", GUILayout.Width(100f));
+            selectedSpecialColorCode = EditorGUILayout.IntSlider(selectedSpecialColorCode, 1, level.availableColorCount, GUILayout.Width(220f));
+            BlockColor color = (BlockColor)Mathf.Clamp(selectedSpecialColorCode, 1, level.availableColorCount);
+            DrawSpawnPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.StripedHorizontal, color), "Sọc ngang", new Color(1f,.84f,.35f));
+            DrawSpawnPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.StripedVertical, color), "Sọc dọc", new Color(1f,.69f,.24f));
+            DrawSpawnPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.Wrapped, color), "Kẹo bọc", new Color(.13f,.76f,.82f));
+            DrawSpawnPaletteButton(SpecialBlockCode.Encode(SpecialBlockType.ColorBomb, color), "Bom màu", new Color(.4f,.2f,.12f));
             EditorGUILayout.EndHorizontal();
         }
 
@@ -360,7 +387,9 @@ namespace BlockBlast.Editor
                 Rect cell = new Rect(container.x + x * CellSize, container.y + 40f, CellSize - 3f, CellSize - 3f);
                 Color previous = GUI.backgroundColor;
                 GUI.backgroundColor = GetColor(code);
-                string label = code == 0 ? "Auto" : ((BlockColor)code).ToString();
+                string label = code == 0 ? "Auto" :
+                    SpecialBlockCode.TryDecode(code, out SpecialBlockType specialType, out BlockColor fruitColor)
+                        ? $"{ShortSpecialName(specialType)}\n{fruitColor}" : ((BlockColor)code).ToString();
                 if (GUI.Button(cell, label)) PaintSpawnLayerCell(level, layer, x);
                 GUI.backgroundColor = previous;
             }
@@ -403,7 +432,9 @@ namespace BlockBlast.Editor
             Record("Xếp block trong level");
             level.EnsureGridSize();
             level.useAuthoredGrid = true;
-            if (selectedCode != 0 && selectedCode != RocketCode && !BoardObstacle.TryGetType(selectedCode, out _) && selectedCode > level.availableColorCount)
+            bool selectedSpecial = SpecialBlockCode.TryDecode(selectedCode, out _, out BlockColor selectedFruitColor);
+            if (selectedCode != 0 && selectedCode != RocketCode && !BoardObstacle.TryGetType(selectedCode, out _) &&
+                (selectedSpecial ? (int)selectedFruitColor > level.availableColorCount : selectedCode > level.availableColorCount))
                 selectedCode = 1;
             if (selectedCode == RocketCode)
             {
@@ -423,7 +454,10 @@ namespace BlockBlast.Editor
         {
             Record("Xếp block spawn kế tiếp");
             level.useAuthoredSpawnLayers = true;
-            if (selectedSpawnCode < 0 || selectedSpawnCode > level.availableColorCount)
+            if (selectedSpawnCode < 0 ||
+                (SpecialBlockCode.TryDecode(selectedSpawnCode, out _, out BlockColor spawnFruitColor)
+                    ? (int)spawnFruitColor > level.availableColorCount
+                    : selectedSpawnCode > level.availableColorCount))
                 selectedSpawnCode = 1;
             layer.SetCode(column, selectedSpawnCode);
             MarkDatabaseDirty();
@@ -529,8 +563,12 @@ namespace BlockBlast.Editor
             for (int x = 0; x < LevelDatabase.GridWidth; x++)
             {
                 int code = level.GetGridCode(x, y);
-                if (code != RocketCode && !BoardObstacle.TryGetType(code, out _) && (code < 0 || code > level.availableColorCount))
-                    level.SetGridCode(x, y, 0);
+                if (SpecialBlockCode.TryDecode(code, out _, out BlockColor specialColor))
+                {
+                    if ((int)specialColor > level.availableColorCount) level.SetGridCode(x, y, 0);
+                }
+                else if (code != RocketCode && !BoardObstacle.TryGetType(code, out _) &&
+                         (code < 0 || code > level.availableColorCount)) level.SetGridCode(x, y, 0);
             }
 
             for (int x = 0; x < level.boardWidth; x++)
@@ -555,7 +593,8 @@ namespace BlockBlast.Editor
                 for (int column = 0; column < LevelDatabase.GridWidth; column++)
                 {
                     int code = layer.GetCode(column);
-                    if (code < 0 || code > level.availableColorCount)
+                    bool special = SpecialBlockCode.TryDecode(code, out _, out BlockColor specialColor);
+                    if (special ? (int)specialColor > level.availableColorCount : code < 0 || code > level.availableColorCount)
                         layer.SetCode(column, 0);
                 }
             }
@@ -594,6 +633,16 @@ namespace BlockBlast.Editor
         private static Color GetColor(int code)
         {
             if (code == 0) return AutoColor;
+            if (SpecialBlockCode.TryDecode(code, out SpecialBlockType specialType, out _))
+            {
+                switch (specialType)
+                {
+                    case SpecialBlockType.StripedHorizontal: return new Color(1f, 0.84f, 0.35f);
+                    case SpecialBlockType.StripedVertical: return new Color(1f, 0.69f, 0.24f);
+                    case SpecialBlockType.Wrapped: return new Color(0.13f, 0.76f, 0.82f);
+                    case SpecialBlockType.ColorBomb: return new Color(0.40f, 0.20f, 0.12f);
+                }
+            }
             if (code == RocketCode) return RocketColor;
             if (code == WoodenCrateCode) return WoodenCrateColor;
             if (code == VineLockCode) return VineLockColor;
@@ -604,6 +653,18 @@ namespace BlockBlast.Editor
             if (code == MossCode) return MossColor;
             if (code == LicoriceSwirlCode) return LicoriceSwirlColor;
             return code > 0 && code < BlockColors.Length ? BlockColors[code] : Color.magenta;
+        }
+
+        private static string ShortSpecialName(SpecialBlockType type)
+        {
+            switch (type)
+            {
+                case SpecialBlockType.StripedHorizontal: return "Sọc ngang";
+                case SpecialBlockType.StripedVertical: return "Sọc dọc";
+                case SpecialBlockType.Wrapped: return "Kẹo bọc";
+                case SpecialBlockType.ColorBomb: return "Bom màu";
+                default: return type.ToString();
+            }
         }
 
         private static LevelDatabase FindDatabase()

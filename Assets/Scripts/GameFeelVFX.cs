@@ -1,14 +1,15 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// Lightweight, pooled visual feedback for the whole game. Everything is
-    /// generated at runtime so the effects always match the fruit palette and
-    /// do not require scene wiring or additional packages.
-    /// </summary>
+                 
+                                                                             
+                                                                              
+                                                           
+                  
     [DefaultExecutionOrder(-40)]
     public sealed class GameFeelVFX : MonoBehaviour
     {
@@ -52,6 +53,7 @@ namespace BlockBlast
         private Sprite softSprite;
         private Sprite sparkleSprite;
         private Sprite ringSprite;
+        private Sprite beamSprite;
         private Texture2D whiteTexture;
         private Camera targetCamera;
         private Vector3 cameraRestPosition;
@@ -112,6 +114,7 @@ namespace BlockBlast
             if (softSprite != null) Destroy(softSprite.texture);
             if (sparkleSprite != null) Destroy(sparkleSprite.texture);
             if (ringSprite != null) Destroy(ringSprite.texture);
+            if (beamSprite != null) Destroy(beamSprite);
         }
 
         private void Subscribe()
@@ -176,7 +179,102 @@ namespace BlockBlast
                 0f, 0f, 0f, ringSprite, 30);
         }
 
-        /// <summary>Obstacle-specific break feedback driven by its Inspector visual profile.</summary>
+        public float SpecialBlockImpactDelay => SpecialStyle.enabled ? SpecialStyle.impactDelay : 0f;
+
+        private SpecialBlockVfxStyle SpecialStyle => TextSettings.specialBlocks ??
+            (TextSettings.specialBlocks = new SpecialBlockVfxStyle());
+
+        // Targets are supplied by the board, so highlights always match the actual affected fruit.
+        public void PlaySpecialBlockBlast(SpecialBlockType type, Vector3 origin,
+            List<Vector3> targets, float cellSize)
+        {
+            SpecialBlockVfxStyle style = SpecialStyle;
+            if (!style.enabled || targets == null || targets.Count == 0) return;
+            Color color = type == SpecialBlockType.Wrapped ? style.wrappedColor :
+                type == SpecialBlockType.ColorBomb ? style.colorBombColor : style.stripeColor;
+            float duration = Mathf.Max(0.05f, style.duration);
+            int order = style.sortingOrder;
+            foreach (Vector3 target in targets)
+            {
+                Color highlight = color;
+                highlight.a *= style.cellHighlightOpacity;
+                Emit(target, Vector2.zero, highlight, cellSize * 0.7f, cellSize * 1.05f,
+                    duration, 0f, 0f, 0f, softSprite, order);
+            }
+
+            if (type == SpecialBlockType.StripedHorizontal || type == SpecialBlockType.StripedVertical)
+            {
+                bool horizontal = type == SpecialBlockType.StripedHorizontal;
+                float low = horizontal ? origin.x : origin.y, high = low;
+                foreach (Vector3 p in targets)
+                {
+                    float value = horizontal ? p.x : p.y;
+                    low = Mathf.Min(low, value); high = Mathf.Max(high, value);
+                }
+                Vector3 from = origin, to = origin;
+                if (horizontal) { from.x = low - cellSize * 0.5f; to.x = high + cellSize * 0.5f; }
+                else { from.y = low - cellSize * 0.5f; to.y = high + cellSize * 0.5f; }
+                StartCoroutine(AnimateSpecialBeam(origin, from, color, style));
+                StartCoroutine(AnimateSpecialBeam(origin, to, color, style));
+            }
+            else if (type == SpecialBlockType.ColorBomb)
+            {
+                foreach (Vector3 target in targets)
+                    StartCoroutine(AnimateSpecialBeam(origin, target, color, style));
+            }
+            else
+            {
+                float radius = cellSize;
+                foreach (Vector3 target in targets)
+                    radius = Mathf.Max(radius, Vector2.Distance(origin, target));
+                Emit(origin, Vector2.zero, color, cellSize * 0.25f, radius * 2.6f,
+                    duration, 0f, 0f, 0f, ringSprite, order + 2);
+                Emit(origin, Vector2.zero, Color.white, cellSize * 0.15f, radius * 1.7f,
+                    duration * 0.65f, 0f, 0f, 0f, ringSprite, order + 3);
+            }
+
+            Emit(origin, Vector2.zero, Color.white, cellSize * 0.65f, cellSize * 0.05f,
+                duration * 0.6f, 0f, 0f, 0f, sparkleSprite, order + 4);
+            for (int i = 0; i < style.burstParticles; i++)
+            {
+                Vector2 direction = Quaternion.Euler(0f, 0f, i * 360f / Mathf.Max(1, style.burstParticles)) * Vector2.right;
+                Emit(origin, direction * cellSize * 3f, color, cellSize * 0.16f, 0.01f,
+                    duration, 0f, 1.5f, 180f, sparkleSprite, order + 3);
+            }
+        }
+
+        private IEnumerator AnimateSpecialBeam(Vector3 origin, Vector3 target, Color color, SpecialBlockVfxStyle style)
+        {
+            GameObject root = new GameObject("Special Block Blast Beam");
+            root.transform.SetParent(transform, false);
+            SpriteRenderer glow = root.AddComponent<SpriteRenderer>();
+            glow.sprite = beamSprite; glow.sortingOrder = style.sortingOrder;
+            GameObject coreObject = new GameObject("White Core");
+            coreObject.transform.SetParent(root.transform, false);
+            SpriteRenderer core = coreObject.AddComponent<SpriteRenderer>();
+            core.sprite = beamSprite; core.sortingOrder = style.sortingOrder + 1;
+            coreObject.transform.localScale = new Vector3(1f, 0.22f, 1f);
+            float duration = Mathf.Max(0.05f, style.duration);
+            float age = 0f;
+            while (age < duration)
+            {
+                float progress = age / duration;
+                Vector3 tip = Vector3.Lerp(origin, target, Mathf.Clamp01(progress / 0.3f));
+                Vector3 direction = tip - origin;
+                root.transform.position = (origin + tip) * 0.5f;
+                root.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+                root.transform.localScale = new Vector3(direction.magnitude,
+                    Mathf.Max(0.02f, style.beamWidth) * (1.5f - progress), 1f);
+                float alpha = 1f - Mathf.Clamp01((progress - 0.3f) / 0.7f);
+                glow.color = new Color(color.r, color.g, color.b, color.a * style.glowOpacity * alpha);
+                core.color = new Color(1f, 1f, 1f, alpha);
+                age += Time.deltaTime;
+                yield return null;
+            }
+            Destroy(root);
+        }
+
+                                                                                                       
         public void PlayObstacleBreak(Vector3 position, ObstacleVisualProfile profile)
         {
             if (profile == null)
@@ -492,6 +590,7 @@ namespace BlockBlast
         private void CreateRuntimeAssets()
         {
             whiteTexture = MakeSolidTexture(Color.white);
+            beamSprite = Sprite.Create(whiteTexture, new Rect(0f, 0f, 1f, 1f), Vector2.one * 0.5f, 1f);
             softSprite = CreateRadialSprite(32, false);
             sparkleSprite = CreateSparkleSprite(32);
             ringSprite = CreateRadialSprite(64, true);
@@ -573,7 +672,7 @@ namespace BlockBlast
         }
     }
 
-    /// <summary>Breathing launch-line glow that keeps the rocket threshold readable.</summary>
+                                                                                               
     public sealed class IgnitionLinePulse : MonoBehaviour
     {
         private SpriteRenderer mainRenderer;

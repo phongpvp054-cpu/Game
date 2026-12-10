@@ -148,7 +148,7 @@ namespace BlockBlast
             PlayerPrefs.Save();
         }
 
-        /// <summary>Queues three quick repetitions for each successful match.</summary>
+                                                                                        
         public void PlayCorrect()
         {
             if (correctClip == null) return;
@@ -161,7 +161,7 @@ namespace BlockBlast
         public void PlayExtraMove() { if (!PlayFmod("event:/Boosters/ExtraMoves_Plus5")) PlayEffect(extraMoveClip); }
         public void PlayRocketLaunch() { if (!PlayFmod("event:/Rocket/Rocket_Launch")) PlayEvent(rocketClip); }
 
-        /// <summary>Loops the line sound while at least one monkey remains on the ignition line.</summary>
+                                                                                                           
         public void StartMonkeyOnLineLoop(Block rocket)
         {
             if (rocket == null || monkeyOnLineClip == null || !monkeysOnLine.Add(rocket)) return;
@@ -172,7 +172,7 @@ namespace BlockBlast
             monkeyOnLineSource.Play();
         }
 
-        /// <summary>Stops the loop only after the final monkey has left the ignition line.</summary>
+                                                                                                     
         public void StopMonkeyOnLineLoop(Block rocket)
         {
             if (rocket != null) monkeysOnLine.Remove(rocket);

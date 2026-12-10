@@ -95,9 +95,9 @@ namespace BlockBlast
         private static void EnsureGridArray(ref int[] codes)
         {
             if (codes != null && codes.Length == LevelDatabase.GridWidth * LevelDatabase.GridHeight) return;
-            // Existing projects stored 6 × 8 layouts. Preserve every authored
-            // cell in its original row and leave the new seventh column for the
-            // normal generator, rather than shifting rows into the wrong places.
+                                                                              
+                                                                                
+                                                                                 
             const int legacyWidth = 6;
             int newLength = LevelDatabase.GridWidth * LevelDatabase.GridHeight;
             if (codes != null && codes.Length == legacyWidth * LevelDatabase.GridHeight)

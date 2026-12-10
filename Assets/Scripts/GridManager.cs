@@ -4,18 +4,18 @@ using UnityEngine;
 
 namespace BlockBlast
 {
-    /// <summary>
-    /// GridManager: Trung tâm xử lý toàn bộ logic lưới.
-    /// - Sinh và quản lý mảng 2D các Block.
-    /// - Xử lý Swipe Swap → Match-3+ kiểm tra → Nổ → Cascade Combo.
-    /// - Quản lý Vạch Đỏ (Ignition Line) và cập nhật Rocket State Machine.
-    /// - Áp dụng Trọng lực & lấp đầy ô trống.
-    /// </summary>
+                 
+                                                        
+                                            
+                                                                    
+                                                                           
+                                              
+                  
     public class GridManager : MonoBehaviour
     {
         public static GridManager Instance { get; private set; }
 
-        // ─── Inspector Config ─────────────────────────────────────────
+                                                                         
         [Header("Grid Config")]
         public int width  = 7;
         public int height = 8;
@@ -24,7 +24,7 @@ namespace BlockBlast
 
         [Header("Ignition Line (Vạch Đỏ)")]
         [Tooltip("Hàng nào (tính từ đáy, 0-indexed) sẽ là Vạch Đỏ châm ngòi Rocket.")]
-        public int ignitionLineRow = 2; // Hàng cách đáy 2 ô
+        public int ignitionLineRow = 2;                     
 
         [Header("Column Refill Profile")]
         [Tooltip("Chiều cao tối thiểu của một chồng block thường.")]
@@ -38,7 +38,7 @@ namespace BlockBlast
 
         [Header("Prefabs")]
         [SerializeField] private GameObject blockPrefab;
-        [SerializeField] private GameObject ignitionLineVisualPrefab; // Visual Vạch Đỏ
+        [SerializeField] private GameObject ignitionLineVisualPrefab;                  
         [Tooltip("Ignition Line đã đặt sẵn trong Scene. Khi có reference này, runtime chỉ cập nhật vị trí/kích thước thay vì tạo visual mới.")]
         [SerializeField] private GameObject sceneIgnitionLineVisual;
         [SerializeField] private List<BlockData> colorDatas;
@@ -63,19 +63,25 @@ namespace BlockBlast
         [Tooltip("Tune each obstacle's tint, opacity, size and hit/break feedback directly in the Inspector.")]
         [SerializeField] private List<ObstacleVisualProfile> obstacleVisualProfiles = ObstacleVisualProfile.CreateDefaultProfiles();
 
+        [Header("Special Block Visuals")]
+        [Tooltip("Assign each special sprite and adjust its size, offset, rotation, tint and draw order here.")]
+        [SerializeField] private List<SpecialBlockAppearance> specialBlockAppearances = new List<SpecialBlockAppearance>();
+
         [Header("Booster Inventory")]
         [SerializeField, Min(0)] private int hammerBoosterCount = 3;
         [SerializeField, Min(0)] private int bombBoosterCount = 3;
         [SerializeField, Min(0)] private int extraMovesBoosterCount = 1;
         [SerializeField, Min(0)] private int shuffleBoosterCount = 1;
 
-        // ─── Runtime State ────────────────────────────────────────────
+                                                                         
         private Block[,] grid;
         private bool isProcessing = false;
         private bool useLevelLayout = false;
         private bool isGeneratingInitialGrid = false;
         private int validMoveId = 0;
         private GameObject ignitionLineVisualInstance;
+        private GameObject runtimeSceneBoard;
+        private Transform runtimeObjectsRoot;
         private int[] targetColumnHeights;
         private int[] spawnLayerCursors;
         private BoardObstacle[,] obstacles;
@@ -83,7 +89,7 @@ namespace BlockBlast
         private BoosterType selectedBooster = BoosterType.None;
         private static Sprite fallbackLineSprite;
         private static readonly Dictionary<string, Sprite> obstacleSpriteCache = new Dictionary<string, Sprite>();
-        // A short beat keeps cascades readable without making consecutive pops feel sluggish.
+                                                                                              
         private const float CascadeContinuationDelay = 0.06f;
         private static readonly BlockData DefaultRocketData = new BlockData
         {
@@ -91,21 +97,23 @@ namespace BlockBlast
             glowColor = Color.white
         };
 
-        // Danh sách Rocket Blocks đang còn trên bàn cờ
+                                                       
         private List<Block> activeRockets = new List<Block>();
 
-        // ─── Unity Lifecycle ──────────────────────────────────────────
+                                                                         
         private void Awake()
         {
             if (Instance == null) Instance = this;
             else Destroy(gameObject);
             EnsureColorDatasInitialized();
             EnsureObstacleVisualProfiles();
+            EnsureSpecialBlockAppearances();
         }
 
         private void OnValidate()
         {
             EnsureObstacleVisualProfiles();
+            EnsureSpecialBlockAppearances();
         }
 
         private void OnDestroy()
@@ -125,10 +133,11 @@ namespace BlockBlast
 
         private void Start()
         {
-            // GameManager's Awake is complete before Start, including when this
-            // component was enabled before the manager during scene loading.
+                                                                                
+                                                                             
             SubscribeToGameManager();
-            GenerateGrid();
+            if (GameManager.Instance == null || !GameManager.Instance.IsAtMainMenu)
+                GenerateGrid();
         }
 
         private void SubscribeToGameManager()
@@ -144,7 +153,7 @@ namespace BlockBlast
                 GameManager.Instance.OnWin -= StopBoardAfterWin;
         }
 
-        /// <summary>Stops every active board-resolution routine as soon as the level is won.</summary>
+                                                                                                       
         private void StopBoardAfterWin()
         {
             selectedBooster = BoosterType.None;
@@ -153,39 +162,40 @@ namespace BlockBlast
             isProcessing = false;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Tạo & Quản lý Lưới
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                             
+                                                                          
 
         public void GenerateGrid()
         {
-            // A restart replaces the board owned by any pending swap/cascade.
+                                                                              
             StopAllCoroutines();
             initialMatchResolveRoutine = null;
             isProcessing = true;
             GenerateGridContents();
-            // Both scene registration and runtime generation must settle the
-            // opening board before player input is enabled.
+                                                                             
+                                                            
             initialMatchResolveRoutine = StartCoroutine(ResolveInitialMatchesRoutine());
         }
 
         private void GenerateGridContents()
         {
+            ResetRuntimeBoardObjects();
             ApplyCurrentLevelBoardSize();
-            // SpawnPreview is editor-only content. Hide it before attempting
-            // to register the authored board so a registration fallback can
-            // never leave a second oversized fruit stack visible in Play.
+                                                                             
+                                                                            
+                                                                          
             HideSpawnPreview();
             RefreshIgnitionLineVisual();
 
-            // The authored LevelBoard is the default board.  It is registered
-            // instead of destroyed/re-instantiated, preserving all scene visual
-            // overrides made by a designer before Play.
+                                                                              
+                                                                                
+                                                        
             if (RegisterExistingBoard()) return;
 
             ClearObstacles();
 
-            // Xóa grid cũ nếu có
+                                 
             if (grid != null)
             {
                 for (int x = 0; x < grid.GetLength(0); x++)
@@ -201,8 +211,8 @@ namespace BlockBlast
             spawnLayerCursors = new int[width];
             isGeneratingInitialGrid = true;
 
-            // Authored levels keep their exact layout. Procedural levels begin
-            // with a constrained skyline instead of a full rectangle.
+                                                                               
+                                                                      
             for (int x = 0; x < width; x++)
             {
                 int targetHeight = useLevelLayout ? height : GenerateTargetHeight(x, 0);
@@ -221,14 +231,16 @@ namespace BlockBlast
 
                     if (configuredCode != 0 && TryGetBlockData(configuredCode, out BlockData configuredData))
                     {
-                        Block configuredBlock = SpawnBlockAt(x, y, configuredData);
+                        SpecialBlockCode.TryDecode(configuredCode, out SpecialBlockType specialType, out _);
+                        Block configuredBlock = SpawnBlockAt(x, y, configuredData, null, specialType);
                         if (configuredBlock.colorType == BlockColor.Rocket)
                             activeRockets.Add(configuredBlock);
                     }
                     else if (underlyingFruitCode != 0 && TryGetBlockData(underlyingFruitCode, out BlockData underlyingFruitData) &&
                              underlyingFruitData.colorType != BlockColor.Rocket)
                     {
-                        SpawnBlockAt(x, y, underlyingFruitData);
+                        SpecialBlockCode.TryDecode(underlyingFruitCode, out SpecialBlockType underlyingSpecial, out _);
+                        SpawnBlockAt(x, y, underlyingFruitData, null, underlyingSpecial);
                     }
                     else
                     {
@@ -240,19 +252,19 @@ namespace BlockBlast
                 }
             }
 
-            // Chèn Rocket Blocks vào các vị trí hàng trên (phía trên Vạch Đỏ)
+                                                                              
             if (useLevelLayout)
                 NormalizeConfiguredRockets();
             EnsureRocketSupportBlocks();
             SpawnRocketBlocks();
 
-            // Đảm bảo không có match-3 ngay từ đầu
+                                                   
             if (!useLevelLayout)
                 ClearInitialMatches();
 
-            // Initial board generation has always been random (except the
-            // authored opening grid). The author-defined spawn queue begins
-            // only after this point, when regular refill creates new blocks.
+                                                                          
+                                                                            
+                                                                             
             isGeneratingInitialGrid = false;
         }
 
@@ -268,23 +280,39 @@ namespace BlockBlast
 
             if (sceneBoard == null) return false;
 
-            LevelPreviewRoot boardRoot = sceneBoard.GetComponent<LevelPreviewRoot>();
-            if (boardRoot == null)
+            LevelPreviewRoot templateRoot = sceneBoard.GetComponent<LevelPreviewRoot>();
+            LevelPreviewRoot boardRoot = templateRoot;
+            if (templateRoot == null)
             {
-                // A broken preview must not remain as a non-interactable
-                // sprite layer behind runtime blocks.
+                                                                         
+                                                      
                 sceneBoard.SetActive(false);
                 return false;
             }
 
-            // The serialized scene preview belongs to one authored level only.
-            // Reusing Level 1's visual hierarchy after a retry or a level
-            // advance leaves stale, non-interactable fruit under new runtime
-            // blocks. Fall back to the current level data whenever the preview
-            // does not describe the active round.
-            if (GameManager.Instance == null || boardRoot.LevelIndex != GameManager.Instance.CurrentRound - 1)
+                                                                               
+                                                                          
+                                                                             
+                                                                               
+                                                  
+            if (GameManager.Instance == null || templateRoot.LevelIndex != GameManager.Instance.CurrentRound - 1)
             {
                 boardRoot.gameObject.SetActive(false);
+                return false;
+            }
+
+            // Keep the authored scene board as an untouched template. Gameplay can
+            // move or destroy its blocks, so every restart needs a fresh instance.
+            runtimeSceneBoard = Instantiate(sceneBoard);
+            runtimeSceneBoard.name = "LevelBoard_Runtime";
+            runtimeSceneBoard.SetActive(true);
+            sceneBoard.SetActive(false);
+            boardRoot = runtimeSceneBoard.GetComponent<LevelPreviewRoot>();
+            if (boardRoot == null)
+            {
+                runtimeSceneBoard.SetActive(false);
+                Destroy(runtimeSceneBoard);
+                runtimeSceneBoard = null;
                 return false;
             }
 
@@ -313,9 +341,9 @@ namespace BlockBlast
                 block.gameObject.SetActive(true);
                 AmmoType ammo = data.colorType == BlockColor.Rocket && GameManager.Instance != null
                     ? GameManager.Instance.GetNextAmmoType() : data.ammoType;
-                // Authored normal blocks keep their edit-mode visual exactly;
-                // rockets need the runtime DragonBones monkey armature, which
-                // is created by Block.Initialize rather than metadata binding.
+                                                                              
+                                                                              
+                                                                               
                 if (data.colorType == BlockColor.Rocket)
                 {
                     Sprite rocketSprite = data.blockSprite != null
@@ -326,6 +354,8 @@ namespace BlockBlast
                 else
                 {
                     block.InitializeSceneMetadata(x, y, data.colorType, ammo);
+                    if (SpecialBlockCode.TryDecode(code, out SpecialBlockType specialType, out _))
+                        block.SetSpecialBlock(specialType, GetSpecialBlockAppearance(specialType));
                 }
                 grid[x, y] = block;
                 if (data.colorType == BlockColor.Rocket) activeRockets.Add(block);
@@ -340,12 +370,14 @@ namespace BlockBlast
                 registeredCells++;
             }
 
-            // An authored board can be used only as a complete opening board.
-            // Once blocks have been removed in a retry/session, disable the
-            // stale visual hierarchy and regenerate a fresh playable grid.
+                                                                              
+                                                                            
+                                                                           
             if (registeredCells != width * height)
             {
                 boardRoot.gameObject.SetActive(false);
+                Destroy(boardRoot.gameObject);
+                runtimeSceneBoard = null;
                 grid = null;
                 obstacles = null;
                 activeRockets.Clear();
@@ -355,21 +387,59 @@ namespace BlockBlast
             return true;
         }
 
+        private void ResetRuntimeBoardObjects()
+        {
+            if (runtimeSceneBoard != null)
+            {
+                runtimeSceneBoard.SetActive(false);
+                Destroy(runtimeSceneBoard);
+                runtimeSceneBoard = null;
+            }
+
+            if (runtimeObjectsRoot != null)
+            {
+                for (int i = runtimeObjectsRoot.childCount - 1; i >= 0; i--)
+                {
+                    Transform child = runtimeObjectsRoot.GetChild(i);
+                    child.gameObject.SetActive(false);
+                    child.SetParent(null);
+                    Destroy(child.gameObject);
+                }
+            }
+
+            grid = null;
+            obstacles = null;
+            activeRockets.Clear();
+            targetColumnHeights = null;
+            spawnLayerCursors = null;
+        }
+
+        private Transform GetRuntimeObjectsRoot()
+        {
+            if (runtimeObjectsRoot == null)
+            {
+                GameObject root = new GameObject("RuntimeBoardObjects");
+                root.transform.SetParent(transform, false);
+                runtimeObjectsRoot = root.transform;
+            }
+            return runtimeObjectsRoot;
+        }
+
         private static void HideSpawnPreview()
         {
-            // Name lookup is intentional: a stale/missing preview metadata
-            // component must never keep the visual spawn queue visible.
+                                                                           
+                                                                        
             foreach (GameObject root in UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects())
                 if (root.name == "SpawnPreview")
                     root.SetActive(false);
         }
 
-        /// <summary>Clears authored opening matches after all initial blocks have been created.</summary>
+                                                                                                          
         private IEnumerator ResolveInitialMatchesRoutine()
         {
-            // Let every spawned block finish Initialize before inspecting the
-            // grid. This also keeps Start(), restart, and next-level creation
-            // on the same deterministic path.
+                                                                              
+                                                                              
+                                              
             yield return null;
 
             if (grid != null && (GameManager.Instance == null || !GameManager.Instance.IsGameOver))
@@ -391,7 +461,7 @@ namespace BlockBlast
                 height = Mathf.Clamp(GameManager.Instance.BoardHeight, 3, LevelDatabase.GridHeight);
             }
 
-            // Keep every variable-sized board centred on the playfield.
+                                                                        
             if (gridOrigin != null)
             {
                 Vector3 position = gridOrigin.position;
@@ -401,8 +471,8 @@ namespace BlockBlast
             }
         }
 
-        // Code 9 can be painted on any cell in the editor tool. It is normalized
-        // to the top of its column before play, preserving the rocket-top rule.
+                                                                                 
+                                                                                
         private void NormalizeConfiguredRockets()
         {
             HashSet<int> rocketColumns = new HashSet<int>();
@@ -436,26 +506,27 @@ namespace BlockBlast
 
         private Block SpawnNormalBlockAt(int x, int y, int spawnRow = -1)
         {
-            BlockData data = TryGetAuthoredSpawnBlockData(x, out BlockData authoredData)
+            BlockData data = TryGetAuthoredSpawnBlockData(x, out BlockData authoredData, out SpecialBlockType specialType)
                 ? authoredData
                 : PickSafeNormalBlockData(x, y);
             if (data == null) return null;
 
             Vector3? spawnPosition = spawnRow >= 0 ? GetWorldPos(x, spawnRow) : (Vector3?)null;
-            Block block = SpawnBlockAt(x, y, data, spawnPosition);
+            Block block = SpawnBlockAt(x, y, data, spawnPosition, specialType);
             if (spawnRow >= 0)
                 block.SetGridPosition(x, y, GetWorldPos(x, y));
             return block;
         }
 
-        /// <summary>
-        /// A spawn layer is a per-column queue. Its slot is consumed whenever
-        /// that column receives a new normal block; code 0 keeps the existing
-        /// random generator for that specific spawn.
-        /// </summary>
-        private bool TryGetAuthoredSpawnBlockData(int column, out BlockData data)
+                     
+                                                                              
+                                                                              
+                                                     
+                      
+        private bool TryGetAuthoredSpawnBlockData(int column, out BlockData data, out SpecialBlockType specialType)
         {
             data = null;
+            specialType = SpecialBlockType.None;
             if (isGeneratingInitialGrid || GameManager.Instance == null ||
                 GameManager.Instance.CurrentLevel == null || spawnLayerCursors == null ||
                 column < 0 || column >= spawnLayerCursors.Length)
@@ -466,6 +537,7 @@ namespace BlockBlast
 
             int layerIndex = spawnLayerCursors[column]++;
             int code = level.GetSpawnLayerCode(layerIndex, column);
+            SpecialBlockCode.TryDecode(code, out specialType, out _);
             return code != 0 && code != (int)BlockColor.Rocket && TryGetBlockData(code, out data) &&
                 data.colorType != BlockColor.Rocket;
         }
@@ -475,8 +547,8 @@ namespace BlockBlast
             int minimum = Mathf.Clamp(minimumColumnHeight, 1, height);
             int maximum = Mathf.Clamp(maximumColumnHeight, minimum, height);
 
-            // The average of two rolls gives a lightweight weighted random
-            // distribution: middle heights occur more often than extremes.
+                                                                           
+                                                                           
             int sampled = (Random.Range(minimum, maximum + 1) +
                 Random.Range(minimum, maximum + 1)) / 2;
             int target = Mathf.Max(currentHeight, sampled);
@@ -492,11 +564,11 @@ namespace BlockBlast
             return Mathf.Clamp(target, currentHeight, height);
         }
 
-        /// <summary>
-        /// Chooses a normal colour that does not complete a match at the cell
-        /// being filled. Refill is still varied, but it is never an unchecked
-        /// random colour that starts a cascade on its own.
-        /// </summary>
+                     
+                                                                              
+                                                                              
+                                                           
+                      
         private BlockData PickSafeNormalBlockData(int x, int y)
         {
             List<BlockData> normalData = GetAvailableNormalData();
@@ -505,9 +577,9 @@ namespace BlockBlast
             List<BlockData> safeCandidates = normalData.FindAll(data =>
                 !WouldCreateMatchAt(x, y, data.colorType));
 
-            // With the minimum of three available colours this should not be
-            // needed, but keep the board playable if an invalid configuration
-            // supplies fewer colours.
+                                                                             
+                                                                              
+                                      
             List<BlockData> candidates = safeCandidates.Count > 0 ? safeCandidates : normalData;
             return candidates[Random.Range(0, candidates.Count)];
         }
@@ -540,18 +612,93 @@ namespace BlockBlast
 
         private bool TryGetBlockData(int editorCode, out BlockData data)
         {
+            if (SpecialBlockCode.TryDecode(editorCode, out _, out BlockColor fruitColor))
+                editorCode = (int)fruitColor;
             data = colorDatas.Find(blockData => blockData.EditorCode == editorCode);
-            // Rocket là objective bắt buộc của level: không phụ thuộc vào việc
-            // Inspector có vô tình thiếu entry Rocket trong danh sách màu hay không.
+                                                                               
+                                                                                     
             if (data == null && editorCode == (int)BlockColor.Rocket)
                 data = GetRocketData();
             return data != null;
         }
 
-        /// <summary>Read-only bridge used by the editor preview builder; gameplay still owns runtime spawning.</summary>
+                                                                                                                         
         public GameObject PreviewBlockPrefab => blockPrefab;
 
         public bool TryGetPreviewBlockData(int editorCode, out BlockData data) => TryGetBlockData(editorCode, out data);
+
+        public SpecialBlockAppearance GetSpecialBlockAppearance(SpecialBlockType type)
+        {
+            return specialBlockAppearances.Find(entry => entry != null && entry.type == type);
+        }
+
+        public void ApplyPreviewSpecialVisual(GameObject target, SpecialBlockType type)
+        {
+            SpecialBlockAppearance appearance = GetSpecialBlockAppearance(type);
+            if (target == null || appearance == null || appearance.sprite == null) return;
+
+            SpriteRenderer baseRenderer = target.GetComponent<SpriteRenderer>();
+            if (appearance.replaceFruitSprite && baseRenderer != null)
+                baseRenderer.enabled = false;
+
+            Transform child = target.transform.Find("Special Block Visual");
+            GameObject visual = child != null ? child.gameObject : new GameObject("Special Block Visual");
+            if (child == null) visual.transform.SetParent(target.transform, false);
+            SpriteRenderer renderer = visual.GetComponent<SpriteRenderer>();
+            if (renderer == null) renderer = visual.AddComponent<SpriteRenderer>();
+            renderer.sprite = appearance.sprite;
+            renderer.color = appearance.tint;
+            renderer.sortingLayerID = baseRenderer != null ? baseRenderer.sortingLayerID : 0;
+            renderer.sortingOrder = appearance.sortingOrder;
+            visual.transform.localPosition = new Vector3(appearance.localOffset.x, appearance.localOffset.y, -0.01f);
+            visual.transform.localRotation = Quaternion.Euler(0f, 0f, appearance.rotation);
+            // Preview roots already use the base fruit's world scale. Convert the special
+            // sprite's target world scale back into local space so it occupies one cell.
+            Block block = target.GetComponent<Block>();
+            float targetScale = block != null ? block.GetVisualScaleForSprite(appearance.sprite) : 0.084f;
+            float rootScale = Mathf.Max(0.0001f, Mathf.Abs(target.transform.localScale.x));
+            visual.transform.localScale = Vector3.one *
+                (targetScale / rootScale * Mathf.Max(0.1f, appearance.scale));
+        }
+
+        private void EnsureSpecialBlockAppearances()
+        {
+            if (specialBlockAppearances == null)
+                specialBlockAppearances = new List<SpecialBlockAppearance>();
+
+            foreach (SpecialBlockType type in new[]
+            {
+                SpecialBlockType.StripedHorizontal, SpecialBlockType.StripedVertical,
+                SpecialBlockType.Wrapped, SpecialBlockType.ColorBomb
+            })
+            {
+                SpecialBlockAppearance appearance = GetSpecialBlockAppearance(type);
+                if (appearance == null)
+                {
+                    appearance = new SpecialBlockAppearance { type = type };
+                    specialBlockAppearances.Add(appearance);
+                }
+
+                if (appearance.sprite == null)
+                    appearance.sprite = Resources.Load<Sprite>(GetSpecialBlockResourcePath(type));
+                if (type == SpecialBlockType.ColorBomb)
+                    appearance.replaceFruitSprite = true;
+                else if (type == SpecialBlockType.Wrapped && appearance.scale == 1f)
+                    appearance.scale = 1.2f;
+            }
+        }
+
+        private static string GetSpecialBlockResourcePath(SpecialBlockType type)
+        {
+            switch (type)
+            {
+                case SpecialBlockType.StripedHorizontal: return "SpecialBlocks/stripe_horizontal";
+                case SpecialBlockType.StripedVertical: return "SpecialBlocks/stripe_vertical";
+                case SpecialBlockType.Wrapped: return "SpecialBlocks/wrapped_overlay";
+                case SpecialBlockType.ColorBomb: return "SpecialBlocks/color_bomb_cacao";
+                default: return string.Empty;
+            }
+        }
 
         public Sprite[] GetPreviewObstacleSprites(ObstacleType type) => GetObstacleSprites(type);
 
@@ -564,7 +711,7 @@ namespace BlockBlast
 
         private void SpawnRocketBlocks()
         {
-            // Every level begins with at least two rockets on different columns.
+                                                                                 
             SpawnNextRocketIfNeeded(GetRocketData());
         }
 
@@ -591,9 +738,9 @@ namespace BlockBlast
                 for (int x = 0; x < width; x++)
                 {
                     bool columnHasRocket = activeRockets.Exists(rocket => rocket != null && rocket.gridX == x);
-                    // Chỉ giữ chỗ cho rocket được thiết kế sẵn (mã 9). Ô màu
-                    // thường ở hàng trên vẫn phải được phép thay bằng rocket mới;
-                    // nếu không level có mục tiêu > 2 sẽ kẹt ở 2/3, 2/4...
+                                                                             
+                                                                                  
+                                                                           
                     bool designerReservedTopCell = useLevelLayout &&
                         GameManager.Instance != null &&
                         GameManager.Instance.GetInitialGridCode(x, height - 1) == (int)BlockColor.Rocket;
@@ -640,18 +787,21 @@ namespace BlockBlast
             }
         }
 
-        private Block SpawnBlockAt(int x, int y, BlockData data, Vector3? initialPosition = null)
+        private Block SpawnBlockAt(int x, int y, BlockData data, Vector3? initialPosition = null,
+            SpecialBlockType specialType = SpecialBlockType.None)
         {
             Vector3 spawnPos = initialPosition ?? GetWorldPos(x, y);
-            // Keep runtime board pieces at the scene root so every block and
-            // rocket is visible directly in the Unity Hierarchy while playing.
-            GameObject obj = Instantiate(blockPrefab, spawnPos, Quaternion.identity);
+                                                                             
+                                                                               
+            GameObject obj = Instantiate(blockPrefab, spawnPos, Quaternion.identity, GetRuntimeObjectsRoot());
             obj.name = $"{data.colorType} ({x}, {y})";
             Block block = obj.GetComponent<Block>();
             AmmoType ammo = data.colorType == BlockColor.Rocket && GameManager.Instance != null
                 ? GameManager.Instance.GetNextAmmoType() : data.ammoType;
             Sprite sprite = data.blockSprite != null ? data.blockSprite : GetFruitSpriteForColor(data.colorType);
             block.Initialize(x, y, data.colorType, sprite, data.glowColor, ammo);
+            if (specialType != SpecialBlockType.None)
+                block.SetSpecialBlock(specialType, GetSpecialBlockAppearance(specialType));
             grid[x, y] = block;
             return block;
         }
@@ -662,6 +812,7 @@ namespace BlockBlast
 
             GameObject obstacleObject = new GameObject($"{type} ({x}, {y})");
             obstacleObject.transform.position = GetWorldPos(x, y);
+            obstacleObject.transform.SetParent(GetRuntimeObjectsRoot(), true);
             BoardObstacle obstacle = obstacleObject.AddComponent<BoardObstacle>();
             obstacle.Initialize(type, GetObstacleSprites(type), GetObstacleVisualProfile(type));
             obstacles[x, y] = obstacle;
@@ -778,7 +929,7 @@ namespace BlockBlast
             }
         }
 
-        /// <summary>Applies one hit to an obstacle. A booster stops at the obstacle even if that hit clears it.</summary>
+                                                                                                                          
         private bool HitObstacleAt(int x, int y, HashSet<Block> releasedBlocks = null)
         {
             if (!HasObstacleAt(x, y)) return false;
@@ -877,10 +1028,10 @@ namespace BlockBlast
             }
         }
 
-        /// <summary>
-        /// Sau khi sinh lưới, xóa bỏ các bộ Match-3 ngẫu nhiên xuất hiện sẵn
-        /// bằng cách thay thế block bị conflict.
-        /// </summary>
+                     
+                                                                             
+                                                 
+                      
         private void ClearInitialMatches()
         {
             bool changed = true;
@@ -893,7 +1044,7 @@ namespace BlockBlast
                     {
                         if (!CanParticipateInMatch(x, y)) continue;
 
-                        // Ngang: kiểm tra 3 ô liên tiếp
+                                                        
                         if (x >= 2 &&
                             CanParticipateInMatch(x - 1, y) && grid[x - 1, y].colorType == grid[x, y].colorType &&
                             CanParticipateInMatch(x - 2, y) && grid[x - 2, y].colorType == grid[x, y].colorType)
@@ -902,7 +1053,7 @@ namespace BlockBlast
                             changed = true;
                         }
 
-                        // Dọc
+                              
                         if (y >= 2 &&
                             CanParticipateInMatch(x, y - 1) && grid[x, y - 1].colorType == grid[x, y].colorType &&
                             CanParticipateInMatch(x, y - 2) && grid[x, y - 2].colorType == grid[x, y].colorType)
@@ -956,10 +1107,10 @@ namespace BlockBlast
             SpriteRenderer renderer = line.AddComponent<SpriteRenderer>();
             renderer.sprite = GetFallbackLineSprite();
             renderer.color = new Color(1f, 0.3f, 0.12f);
-            // The ignition line is a board marker, not a foreground effect.
-            // Blocks render their backgrounds at 0 and fruit at 1, so drawing
-            // the line behind them keeps it visible through empty cells without
-            // cutting across the fruit/rocket visuals.
+                                                                            
+                                                                              
+                                                                                
+                                                       
             renderer.sortingOrder = 10;
             line.AddComponent<IgnitionLinePulse>();
         }
@@ -972,7 +1123,7 @@ namespace BlockBlast
             SpawnIgnitionLineVisual();
         }
 
-        /// <summary>Called by the Edit Mode scene builder to keep this visual inspector-owned.</summary>
+                                                                                                         
         public void ConfigureSceneIgnitionLine(GameObject visual)
         {
             sceneIgnitionLineVisual = visual;
@@ -1010,7 +1161,7 @@ namespace BlockBlast
             }
         }
 
-        /// <summary>Selects Hammer/Bomb for the next block tap. Selecting it again cancels.</summary>
+                                                                                                      
         public bool SelectBooster(BoosterType type)
         {
             if (isProcessing || GameManager.Instance == null || GameManager.Instance.IsGameOver ||
@@ -1052,7 +1203,7 @@ namespace BlockBlast
             return false;
         }
 
-        /// <summary>Called by Block after a tap while Hammer or Bomb is selected.</summary>
+                                                                                            
         public bool TryUseSelectedBooster(int x, int y)
         {
             if (selectedBooster == BoosterType.None || isProcessing || grid == null ||
@@ -1081,14 +1232,14 @@ namespace BlockBlast
             return false;
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Xử lý Swap + Match-3 (điểm vào từ Block.cs khi người chơi Swipe)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                                           
+                                                                          
 
-        /// <summary>
-        /// Được gọi từ Block.cs khi người chơi vuốt.
-        /// direction: Vector2Int.right / left / up / down (1 ô)
-        /// </summary>
+                     
+                                                     
+                                                                
+                      
         public void TrySwapBlocks(int originX, int originY, Vector2Int direction)
         {
             if (isProcessing) return;
@@ -1098,7 +1249,7 @@ namespace BlockBlast
             int targetX = originX + direction.x;
             int targetY = originY + direction.y;
 
-            // Kiểm tra biên
+                            
             if (targetX < 0 || targetX >= width || targetY < 0 || targetY >= height) return;
 
             Block blockA = grid[originX, originY];
@@ -1107,7 +1258,7 @@ namespace BlockBlast
             if (blockA == null || blockB == null) return;
             if (BlocksSwapAt(originX, originY) || BlocksSwapAt(targetX, targetY)) return;
 
-            // Không cho swap Rocket Block bằng tay
+                                                   
             if (blockA.colorType == BlockColor.Rocket || blockB.colorType == BlockColor.Rocket) return;
 
             GameAudio.Instance?.PlayFruitSwap();
@@ -1121,16 +1272,25 @@ namespace BlockBlast
         {
             isProcessing = true;
 
-            // 1. Hoán đổi trong dữ liệu
+                                        
             PerformSwap(blockA, blockB, ax, ay, bx, by);
 
-            // Đợi animation di chuyển xong
+                                           
             yield return new WaitForSeconds(0.2f);
 
-            // Every legal swap is kept so the player can freely arrange the board.
-            // It costs one move whether or not it starts a match.
+                                                                                   
+                                                                  
             validMoveId++;
             GameManager.Instance?.UseMove();
+            if (IsSpecialSwap(blockA.specialType, blockB.specialType))
+            {
+                yield return StartCoroutine(ResolveSpecialSwap(blockA, blockB, new Vector2Int(bx, by),
+                    validMoveId, swipeWasBelowIgnitionLine));
+                AdvanceCorrosiveObstacles();
+                GameManager.Instance?.FinalizePlayerMove();
+                isProcessing = false;
+                yield break;
+            }
             List<Vector2Int> matches = FindAllMatches();
 
             if (matches.Count == 0)
@@ -1143,8 +1303,9 @@ namespace BlockBlast
                 yield break;
             }
 
-            // A match starts the cascade, without spending an additional move.
-            yield return StartCoroutine(ProcessMatchesAndCascade(matches, validMoveId, swipeWasBelowIgnitionLine));
+                                                                               
+            yield return StartCoroutine(ProcessMatchesAndCascade(matches, validMoveId, swipeWasBelowIgnitionLine,
+                new Vector2Int(bx, by), new Vector2Int(ax, ay)));
             AdvanceCorrosiveObstacles();
             GameManager.Instance?.FinalizePlayerMove();
 
@@ -1159,19 +1320,19 @@ namespace BlockBlast
             blockB.SetGridPosition(ax, ay, GetWorldPos(ax, ay));
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Thuật Toán Kiểm Tra Match-3+
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                       
+                                                                          
 
-        /// <summary>
-        /// Quét toàn bộ lưới, trả về danh sách tọa độ các block thỏa Match-3+
-        /// (cả ngang và dọc, không bao gồm Rocket Block).
-        /// </summary>
+                     
+                                                                              
+                                                          
+                      
         private List<Vector2Int> FindAllMatches(HashSet<Block> excludedBlocks = null)
         {
             HashSet<Vector2Int> matchSet = new HashSet<Vector2Int>();
 
-            // Quét hàng ngang
+                              
             for (int y = 0; y < height; y++)
             {
                 for (int x = 0; x < width - 2; x++)
@@ -1189,7 +1350,7 @@ namespace BlockBlast
                 }
             }
 
-            // Quét hàng dọc
+                            
             for (int x = 0; x < width; x++)
             {
                 for (int y = 0; y < height - 2; y++)
@@ -1214,39 +1375,47 @@ namespace BlockBlast
         {
             return x >= 0 && x < width && y >= 0 && y < height &&
                 !BlocksMatchAt(x, y) && grid[x, y] != null && grid[x, y].colorType != BlockColor.Rocket &&
+                grid[x, y].specialType != SpecialBlockType.ColorBomb &&
                 (excludedBlocks == null || !excludedBlocks.Contains(grid[x, y]));
         }
 
         private bool BlocksSwapAt(int x, int y) => HasObstacleAt(x, y) && obstacles[x, y].BlocksSwap;
         private bool BlocksMatchAt(int x, int y) => HasObstacleAt(x, y) && obstacles[x, y].BlocksMatch;
 
-        // ═══════════════════════════════════════════════════════════════
-        // Xử lý Nổ → Cascade Combo
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                   
+                                                                          
 
-        /// <summary>
-        /// Vòng lặp: Nổ khối → Trọng lực rơi → Kiểm tra Match mới → Lặp lại (Cascade).
-        /// Cascade không tốn thêm Move.
-        /// </summary>
+                     
+                                                                                       
+                                        
+                      
         private IEnumerator ProcessMatchesAndCascade(
-            List<Vector2Int> matches, int moveId, bool swipeWasBelowIgnitionLine)
+            List<Vector2Int> matches, int moveId, bool swipeWasBelowIgnitionLine,
+            Vector2Int? swapDestination = null, Vector2Int? swapOrigin = null, HashSet<Block> excludedBlocks = null)
         {
             int cascade = 1;
-            // An obstacle can be removed by a neighbouring match. Its covered
-            // block is revealed at that point, but must not be consumed by a
-            // cascade that was already in progress; it becomes matchable on
-            // the player's next move instead.
+                                                                              
+                                                                             
+                                                                            
+                                              
             HashSet<Block> blocksReleasedThisCascade = new HashSet<Block>();
             while (matches.Count > 0)
             {
-                // Tính điểm
-                GameManager.Instance?.AddScore(matches.Count * 10);
+                HashSet<Vector2Int> created = CreateMatchedSpecials(matches, swapDestination, swapOrigin);
+                if (excludedBlocks != null)
+                    foreach (Block deferred in excludedBlocks)
+                        if (deferred != null) created.Add(new Vector2Int(deferred.gridX,deferred.gridY));
+                HashSet<Vector2Int> clear = ExpandSpecialMatches(matches, created);
+                if (specialBlastPlayed && GameFeelVFX.Instance != null)
+                    yield return new WaitForSeconds(GameFeelVFX.Instance.SpecialBlockImpactDelay);
+                GameManager.Instance?.AddScore(clear.Count * 10);
 
                 Vector3 matchCenter = Vector3.zero;
                 int visibleMatchCount = 0;
 
-                // Nổ các block trong danh sách match
-                foreach (var pos in matches)
+                                                     
+                foreach (var pos in clear)
                 {
                     Block b = grid[pos.x, pos.y];
                     if (b != null)
@@ -1269,17 +1438,344 @@ namespace BlockBlast
 
                 yield return StartCoroutine(ResolveBoardAfterRemoval(moveId, swipeWasBelowIgnitionLine));
 
-                // Kiểm tra Match mới (Cascade Combo – không tốn Move)
-                matches = FindAllMatches(blocksReleasedThisCascade);
+                                                                      
+                matches = FindAllMatches(excludedBlocks);
+                // Cascades have no new swipe direction; their stripes follow the matched run.
+                swapDestination = null;
+                swapOrigin = null;
 
                 if (matches.Count > 0)
                 {
-                    // Thưởng điểm combo
+                                        
                     GameManager.Instance?.AddScore(50);
                     cascade++;
                     yield return new WaitForSeconds(CascadeContinuationDelay);
                 }
             }
+        }
+
+        private bool specialBlastPlayed;
+
+        private sealed class MatchRun
+        {
+            public readonly List<Vector2Int> cells = new List<Vector2Int>();
+            public bool horizontal;
+        }
+
+        private List<MatchRun> FindMatchRuns(HashSet<Vector2Int> matched)
+        {
+            List<MatchRun> runs = new List<MatchRun>();
+            for (int axis = 0; axis < 2; axis++)
+            {
+                bool horizontal = axis == 0;
+                int lines = horizontal ? height : width;
+                int length = horizontal ? width : height;
+                for (int line = 0; line < lines; line++)
+                {
+                    int index = 0;
+                    while (index < length)
+                    {
+                        Vector2Int start = horizontal ? new Vector2Int(index, line) : new Vector2Int(line, index);
+                        if (!matched.Contains(start) || !CanParticipateInMatch(start.x, start.y)) { index++; continue; }
+                        BlockColor color = grid[start.x,start.y].colorType;
+                        MatchRun run = new MatchRun { horizontal = horizontal };
+                        while (index < length)
+                        {
+                            Vector2Int p = horizontal ? new Vector2Int(index, line) : new Vector2Int(line, index);
+                            if (!matched.Contains(p) || !CanParticipateInMatch(p.x,p.y) || grid[p.x,p.y].colorType != color) break;
+                            run.cells.Add(p);
+                            index++;
+                        }
+                        if (run.cells.Count >= 3) runs.Add(run);
+                    }
+                }
+            }
+            return runs;
+        }
+
+        private HashSet<Vector2Int> CreateMatchedSpecials(List<Vector2Int> matches,
+            Vector2Int? destination, Vector2Int? origin)
+        {
+            List<MatchRun> remaining = FindMatchRuns(new HashSet<Vector2Int>(matches));
+            HashSet<Vector2Int> created = new HashSet<Vector2Int>();
+            while (remaining.Count > 0)
+            {
+                List<MatchRun> group = new List<MatchRun> { remaining[0] };
+                HashSet<Vector2Int> cells = new HashSet<Vector2Int>(remaining[0].cells);
+                remaining.RemoveAt(0);
+                // Join intersecting runs only. Adjacent matches of another color stay separate.
+                bool joined;
+                do
+                {
+                    joined = false;
+                    for (int i = remaining.Count - 1; i >= 0; i--)
+                    {
+                        if (!remaining[i].cells.Exists(cells.Contains)) continue;
+                        group.Add(remaining[i]); cells.UnionWith(remaining[i].cells);
+                        remaining.RemoveAt(i); joined = true;
+                    }
+                } while (joined);
+
+                MatchRun longRun = group.Find(r => r.cells.Count >= 5);
+                MatchRun fourRun = group.Find(r => r.cells.Count >= 4);
+                bool hasHorizontal = group.Exists(r => r.horizontal);
+                bool hasVertical = group.Exists(r => !r.horizontal);
+                SpecialBlockType type;
+                HashSet<Vector2Int> candidates;
+                if (longRun != null)
+                {
+                    type = SpecialBlockType.ColorBomb;
+                    candidates = new HashSet<Vector2Int>(longRun.cells);
+                }
+                else if (hasHorizontal && hasVertical)
+                {
+                    type = SpecialBlockType.Wrapped;
+                    candidates = cells;
+                }
+                else if (fourRun != null)
+                {
+                    bool horizontalSwipe = destination.HasValue && origin.HasValue
+                        ? destination.Value.x != origin.Value.x : fourRun.horizontal;
+                    type = horizontalSwipe ? SpecialBlockType.StripedHorizontal : SpecialBlockType.StripedVertical;
+                    candidates = new HashSet<Vector2Int>(fourRun.cells);
+                }
+                else continue;
+
+                List<Vector2Int> eligible = new List<Vector2Int>(candidates);
+                eligible.RemoveAll(p => grid[p.x,p.y].specialType != SpecialBlockType.None);
+                if (eligible.Count == 0) continue;
+                eligible.Sort((a,b) => a.y == b.y ? a.x.CompareTo(b.x) : a.y.CompareTo(b.y));
+                Vector2Int at = eligible[eligible.Count / 2];
+                if (destination.HasValue && eligible.Contains(destination.Value)) at = destination.Value;
+                else if (origin.HasValue && eligible.Contains(origin.Value)) at = origin.Value;
+                grid[at.x,at.y].SetSpecialBlock(type, GetSpecialBlockAppearance(type));
+                created.Add(at);
+            }
+            return created;
+        }
+
+        private bool CanBeSpecialTarget(Vector2Int p) => p.x >= 0 && p.x < width && p.y >= 0 && p.y < height &&
+            grid[p.x,p.y] != null && grid[p.x,p.y].colorType != BlockColor.Rocket && !BlocksMatchAt(p.x,p.y);
+
+        private HashSet<Vector2Int> ExpandSpecialMatches(IEnumerable<Vector2Int> matches,
+            HashSet<Vector2Int> preserved = null, HashSet<Vector2Int> consumed = null)
+        {
+            specialBlastPlayed = false;
+            HashSet<Vector2Int> clear = new HashSet<Vector2Int>(matches);
+            clear.RemoveWhere(p => !CanBeSpecialTarget(p) || (preserved != null && preserved.Contains(p)));
+            Queue<Vector2Int> queue = new Queue<Vector2Int>(); HashSet<Vector2Int> fired = new HashSet<Vector2Int>();
+            foreach (var p in clear)
+                if (grid[p.x,p.y].specialType != SpecialBlockType.None && (consumed == null || !consumed.Contains(p))) queue.Enqueue(p);
+            while(queue.Count>0)
+            {
+                Vector2Int p=queue.Dequeue(); if(!fired.Add(p)) continue;
+                Block b=grid[p.x,p.y]; if(b==null) continue;
+                List<Vector2Int> blast = new List<Vector2Int>(SpecialBlast(p,b.specialType,b.colorType));
+                PlaySpecialBlastVfx(b.specialType, p, blast);
+                foreach(var q in blast)
+                {
+                    if (!CanBeSpecialTarget(q) || (preserved != null && preserved.Contains(q))) continue;
+                    Block hit=grid[q.x,q.y];
+                    if(clear.Add(q) && hit.specialType != SpecialBlockType.None && (consumed == null || !consumed.Contains(q))) queue.Enqueue(q);
+                }
+            }
+            return clear;
+        }
+
+        private void PlaySpecialBlastVfx(SpecialBlockType type, Vector2Int origin, IEnumerable<Vector2Int> cells)
+        {
+            if (GameFeelVFX.Instance == null || type == SpecialBlockType.None) return;
+            List<Vector3> targets = new List<Vector3>();
+            foreach (Vector2Int p in cells)
+            {
+                if (p.x < 0 || p.x >= width || p.y < 0 || p.y >= height || BlocksMatchAt(p.x,p.y)) continue;
+                Block block = grid[p.x,p.y];
+                if (block == null || block.colorType == BlockColor.Rocket) continue;
+                targets.Add(GetWorldPos(p.x,p.y));
+            }
+            if (targets.Count == 0) return;
+            GameFeelVFX.Instance.PlaySpecialBlockBlast(type, GetWorldPos(origin.x,origin.y), targets, spacing);
+            specialBlastPlayed = true;
+        }
+
+        private void PlaySpecialComboVfx(SpecialBlockType first, SpecialBlockType second,
+            Vector2Int center, HashSet<Vector2Int> cells)
+        {
+            if (first == SpecialBlockType.ColorBomb || second == SpecialBlockType.ColorBomb)
+                PlaySpecialBlastVfx(SpecialBlockType.ColorBomb, center, cells);
+            else if (first == SpecialBlockType.Wrapped && second == SpecialBlockType.Wrapped)
+                PlaySpecialBlastVfx(SpecialBlockType.Wrapped, center, cells);
+            else
+            {
+                // Draw each affected row/column so wider combinations show their actual reach.
+                int radius = first == SpecialBlockType.Wrapped || second == SpecialBlockType.Wrapped ? 1 : 0;
+                for (int offset = -radius; offset <= radius; offset++)
+                {
+                    {
+                        var row = new List<Vector2Int>(cells).FindAll(p => p.y == center.y + offset);
+                        PlaySpecialBlastVfx(SpecialBlockType.StripedHorizontal, center + Vector2Int.up * offset, row);
+                    }
+                    {
+                        var column = new List<Vector2Int>(cells).FindAll(p => p.x == center.x + offset);
+                        PlaySpecialBlastVfx(SpecialBlockType.StripedVertical, center + Vector2Int.right * offset, column);
+                    }
+                }
+            }
+        }
+
+        private IEnumerable<Vector2Int> SpecialBlast(Vector2Int p, SpecialBlockType type, BlockColor color)
+        {
+            if (type == SpecialBlockType.StripedHorizontal)
+            {
+                for (int x = 0; x < width; x++) yield return new Vector2Int(x,p.y);
+            }
+            else if (type == SpecialBlockType.StripedVertical)
+            {
+                for (int y = 0; y < height; y++) yield return new Vector2Int(p.x,y);
+            }
+            else if (type == SpecialBlockType.Wrapped)
+            {
+                for (int x = p.x - 1; x <= p.x + 1; x++)
+                    for (int y = p.y - 1; y <= p.y + 1; y++) yield return new Vector2Int(x,y);
+            }
+            else if (type == SpecialBlockType.ColorBomb)
+            {
+                foreach (Vector2Int target in GetColorTargets(color)) yield return target;
+            }
+        }
+
+        private static bool IsStripe(SpecialBlockType type) =>
+            type == SpecialBlockType.StripedHorizontal || type == SpecialBlockType.StripedVertical;
+
+        private static bool IsSpecialSwap(SpecialBlockType first, SpecialBlockType second) =>
+            first == SpecialBlockType.ColorBomb || second == SpecialBlockType.ColorBomb ||
+            (first != SpecialBlockType.None && second != SpecialBlockType.None);
+
+        private HashSet<Vector2Int> GetColorTargets(BlockColor color)
+        {
+            HashSet<Vector2Int> cells = new HashSet<Vector2Int>();
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                {
+                    Vector2Int p = new Vector2Int(x,y);
+                    if (CanBeSpecialTarget(p) && grid[x,y].specialType != SpecialBlockType.ColorBomb && grid[x,y].colorType == color)
+                        cells.Add(p);
+                }
+            return cells;
+        }
+
+        private HashSet<Vector2Int> GetComboTargets(SpecialBlockType first, SpecialBlockType second, Vector2Int center)
+        {
+            HashSet<Vector2Int> cells = new HashSet<Vector2Int>();
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                {
+                    Vector2Int p = new Vector2Int(x,y);
+                    if (!CanBeSpecialTarget(p)) continue;
+                    int dx = Mathf.Abs(x - center.x), dy = Mathf.Abs(y - center.y);
+                    bool hit;
+                    if (first == SpecialBlockType.ColorBomb && second == SpecialBlockType.ColorBomb) hit = true;
+                    else if (first == SpecialBlockType.Wrapped && second == SpecialBlockType.Wrapped) hit = dx <= 2 && dy <= 2;
+                    else if (IsStripe(first) && IsStripe(second)) hit = dx == 0 || dy == 0;
+                    else hit = dx <= 1 || dy <= 1; // Stripe + wrapped: all three rows AND columns.
+                    if (hit) cells.Add(p);
+                }
+            return cells;
+        }
+
+        private bool TryPickDifferentFruitColor(BlockColor firstColor, out BlockColor nextColor)
+        {
+            List<BlockColor> choices = new List<BlockColor>();
+            for (int x = 0; x < width; x++)
+                for (int y = 0; y < height; y++)
+                {
+                    if (!CanBeSpecialTarget(new Vector2Int(x,y))) continue;
+                    Block block = grid[x,y];
+                    if (block.specialType != SpecialBlockType.ColorBomb && block.colorType != firstColor && !choices.Contains(block.colorType))
+                        choices.Add(block.colorType);
+                }
+            nextColor = choices.Count > 0 ? choices[Random.Range(0,choices.Count)] : firstColor;
+            return choices.Count > 0;
+        }
+
+        private IEnumerator ResolveSpecialSwap(Block a, Block b, Vector2Int center, int moveId, bool belowLine)
+        {
+            SpecialBlockType first = a.specialType, second = b.specialType;
+            HashSet<Vector2Int> consumed = new HashSet<Vector2Int>
+            {
+                new Vector2Int(a.gridX,a.gridY), new Vector2Int(b.gridX,b.gridY)
+            };
+            bool hasBomb = first == SpecialBlockType.ColorBomb || second == SpecialBlockType.ColorBomb;
+            bool twoBombs = first == SpecialBlockType.ColorBomb && second == SpecialBlockType.ColorBomb;
+            Block other = first == SpecialBlockType.ColorBomb ? b : a;
+            BlockColor targetColor = other.colorType;
+            bool twoColorWaves = hasBomb && other.specialType == SpecialBlockType.Wrapped;
+            Vector2Int bombOrigin = first == SpecialBlockType.ColorBomb
+                ? new Vector2Int(a.gridX,a.gridY) : new Vector2Int(b.gridX,b.gridY);
+
+            HashSet<Block> deferredStripes = null;
+            HashSet<Vector2Int> targets;
+            if (hasBomb && !twoBombs && IsStripe(other.specialType))
+            {
+                // The two swapped items are consumed; converted fruits remain for later turns.
+                HashSet<Vector2Int> converted = GetColorTargets(targetColor);
+                converted.ExceptWith(consumed);
+                PlaySpecialBlastVfx(SpecialBlockType.ColorBomb,bombOrigin,converted);
+                deferredStripes = new HashSet<Block>();
+                foreach (Vector2Int p in converted)
+                {
+                    Block block = grid[p.x,p.y];
+                    block.SetSpecialBlock(other.specialType,GetSpecialBlockAppearance(other.specialType));
+                    deferredStripes.Add(block);
+                }
+                targets = new HashSet<Vector2Int>(consumed);
+            }
+            else
+            {
+                targets = hasBomb && !twoBombs ? GetColorTargets(targetColor) : GetComboTargets(first,second,center);
+                targets.UnionWith(consumed);
+                // The pair has one combined effect; don't fire its two ordinary effects again.
+                PlaySpecialComboVfx(first,second,hasBomb ? bombOrigin : center,targets);
+                targets = ExpandSpecialMatches(targets, null, consumed);
+            }
+
+            yield return StartCoroutine(ClearSpecialCellsAndRefill(targets,moveId,belowLine));
+            if (twoColorWaves && TryPickDifferentFruitColor(targetColor,out BlockColor secondColor))
+            {
+                // Choose only after the first refill. Normal cascades wait until both waves finish.
+                HashSet<Vector2Int> secondWave = GetColorTargets(secondColor);
+                PlaySpecialBlastVfx(SpecialBlockType.ColorBomb,bombOrigin,secondWave);
+                secondWave = ExpandSpecialMatches(secondWave);
+                yield return StartCoroutine(ClearSpecialCellsAndRefill(secondWave,moveId,belowLine));
+            }
+            List<Vector2Int> matches = FindAllMatches(deferredStripes);
+            if (matches.Count > 0)
+                yield return StartCoroutine(ProcessMatchesAndCascade(matches,moveId,belowLine,null,null,deferredStripes));
+        }
+
+        private IEnumerator ClearSpecialCellsAndRefill(HashSet<Vector2Int> cells, int moveId, bool belowLine)
+        {
+            if (GameFeelVFX.Instance != null)
+                yield return new WaitForSeconds(GameFeelVFX.Instance.SpecialBlockImpactDelay);
+            int count = 0;
+            Vector3 center = Vector3.zero;
+            foreach (Vector2Int p in cells)
+            {
+                if (!CanBeSpecialTarget(p)) continue;
+                Block block = grid[p.x,p.y];
+                grid[p.x,p.y] = null;
+                center += block.transform.position;
+                count++;
+                GameFeelVFX.Instance?.PlayBlockPop(block.transform.position,block.colorType);
+                block.DestroyBlock();
+            }
+            GameManager.Instance?.AddScore(count * 10);
+            if (count > 0)
+            {
+                GameAudio.Instance?.PlayMatch(count,1);
+                GameFeelVFX.Instance?.PlayMatchComplete(center / count,count,1);
+            }
+            yield return StartCoroutine(ResolveBoardAfterRemoval(moveId,belowLine));
         }
 
         private void DamageObstaclesAdjacentTo(
@@ -1311,10 +1807,10 @@ namespace BlockBlast
                 targets.Add(new Vector2Int(x, y));
         }
 
-        /// <summary>
-        /// Each completed player move lets one vine claim an adjacent ordinary block.
-        /// At most one cell spreads globally, so several vines do not snowball in one turn.
-        /// </summary>
+                     
+                                                                                      
+                                                                                            
+                      
         private void AdvanceCorrosiveObstacles()
         {
             if (obstacles == null) return;
@@ -1370,14 +1866,14 @@ namespace BlockBlast
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Trọng lực & Lấp đầy (Gravity & Refill)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                 
+                                                                          
 
-        /// <summary>
-        /// Rocket Fun board-resolution order: collapse survivors, resolve the
-        /// rocket state, then regenerate each column to its target height.
-        /// </summary>
+                     
+                                                                              
+                                                                           
+                      
         private IEnumerator ResolveBoardAfterRemoval(int moveId, bool swipeWasBelowIgnitionLine)
         {
             for (int x = 0; x < width; x++)
@@ -1390,20 +1886,20 @@ namespace BlockBlast
             GameAudio.Instance?.PlayFruitLand();
         }
 
-        /// <summary>
-        /// Collapses each free segment of a column. An intact obstacle keeps its
-        /// covered block at the authored cell, so gravity cannot pull that block
-        /// away or let another block pass through it.
-        /// </summary>
+                     
+                                                                                 
+                                                                                 
+                                                      
+                      
         private void CollapseColumn(int column)
         {
             List<ColumnBlock> movableNormalBlocks = new List<ColumnBlock>();
             List<ColumnBlock> lockedBlocks = new List<ColumnBlock>();
             ColumnBlock? rocket = null;
 
-            // Read every live block before clearing the column. Obstacle cells
-            // form fixed boundaries; all other blocks compact only inside the
-            // free segment where they started.
+                                                                               
+                                                                              
+                                               
             for (int y = 0; y < height; y++)
             {
                 Block block = grid[column, y];
@@ -1508,11 +2004,11 @@ namespace BlockBlast
             return HasObstacleAt(x, y) && obstacles[x, y].LocksUnderlyingBlock;
         }
 
-        /// <summary>
-        /// Chooses a target skyline, then spawns only the missing part of each
-        /// stack. New blocks start above the visible board and fall into their
-        /// consecutive destination cells.
-        /// </summary>
+                     
+                                                                               
+                                                                               
+                                          
+                      
         private void RegenerateColumnsToTargetHeight()
         {
             if (targetColumnHeights == null || targetColumnHeights.Length != width)
@@ -1558,15 +2054,15 @@ namespace BlockBlast
         {
             Block rocket = FindRocketInColumn(column);
 
-            // Locked obstacle cells can leave an empty slot below a fixed block.
-            // Refill those real gaps rather than using the total block count as
-            // a row index, which would overwrite the locked cell.
+                                                                                 
+                                                                                
+                                                                  
             List<int> emptyRows = new List<int>();
             for (int row = 0; row < targetHeight; row++)
             {
-                // A rocket owns the top of its free segment. Refill below it,
-                // including gaps under locked obstacles, but never create a
-                // normal block above the rocket and change its gravity state.
+                                                                              
+                                                                            
+                                                                              
                 if (grid[column, row] == null && (rocket == null || row < rocket.gridY))
                     emptyRows.Add(row);
             }
@@ -1588,7 +2084,7 @@ namespace BlockBlast
 
         private IEnumerator WaitForBlocksToSettle()
         {
-            // SetGridPosition starts its coroutine on the following frame.
+                                                                           
             yield return null;
 
             bool anyBlockMoving;
@@ -1613,16 +2109,16 @@ namespace BlockBlast
             while (anyBlockMoving);
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Rocket State Machine: Kiểm tra sau mỗi lần trọng lực
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                               
+                                                                          
 
         private IEnumerator EvaluateRocketStates(int moveId, bool swipeWasBelowIgnitionLine)
         {
             List<Block> toRemove = new List<Block>();
 
-            // This routine yields between launches. Iterate a snapshot because
-            // another board routine can change activeRockets before it resumes.
+                                                                               
+                                                                                
             foreach (Block rocket in new List<Block>(activeRockets))
             {
                 if (rocket == null || !activeRockets.Contains(rocket))
@@ -1631,12 +2127,12 @@ namespace BlockBlast
                     continue;
                 }
 
-                int ry = rocket.gridY; // y hiện tại (0 = đáy)
+                int ry = rocket.gridY;                        
 
                 if (rocket.rocketState == RocketState.Idle)
                 {
-                    // Landing exactly on the line is a rest point. Crossing
-                    // below it keeps the original immediate-launch mechanic.
+                                                                            
+                                                                             
                     if (ry == ignitionLineRow)
                     {
                         rocket.SetIgnited(moveId);
@@ -1649,19 +2145,19 @@ namespace BlockBlast
                 }
                 if (rocket.rocketState == RocketState.Ignited)
                 {
-                    // Once the rocket has crossed below the red line it
-                    // launches immediately, matching the original mechanic.
+                                                                        
+                                                                            
                     if (ry < ignitionLineRow)
                     {
-                        // Xóa khỏi grid
+                                        
                         grid[rocket.gridX, rocket.gridY] = null;
                         toRemove.Add(rocket);
 
-                        // Kích hoạt animation Launched và thông báo GameManager
+                                                                                
                         rocket.TriggerLaunch();
                         GameManager.Instance?.OnRocketCollected(rocket.ammoType);
 
-                        yield return new WaitForSeconds(0.1f); // Delay nhỏ giữa các rocket
+                        yield return new WaitForSeconds(0.1f);                             
                     }
                 }
             }
@@ -1669,15 +2165,15 @@ namespace BlockBlast
             foreach (var r in toRemove)
                 activeRockets.Remove(r);
 
-            // Keep feeding the board with a fresh rocket until the player reaches
-            // the current level target. A new rocket always enters from the top.
+                                                                                  
+                                                                                 
             if (toRemove.Count > 0)
                 SpawnNextRocketIfNeeded();
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Booster resolution
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                             
+                                                                          
 
         private IEnumerator UseTargetedBoosterRoutine(BoosterType booster, int centerX, int centerY)
         {
@@ -1691,7 +2187,7 @@ namespace BlockBlast
             {
                 targets.Add(new Vector2Int(centerX, centerY));
             }
-            else // Bomb clears the selected cell and its surrounding 3 x 3 area.
+            else                                                                 
             {
                 for (int x = centerX - 1; x <= centerX + 1; x++)
                     for (int y = centerY - 1; y <= centerY + 1; y++)
@@ -1717,8 +2213,8 @@ namespace BlockBlast
                 {
                     rocketWasCleared = true;
                     activeRockets.Remove(block);
-                    // A booster may launch any visible rocket, including one
-                    // waiting on the red line.
+                                                                             
+                                               
                     if (block.rocketState == RocketState.Idle)
                         block.SetIgnited(-1);
                     block.TriggerLaunch();
@@ -1760,8 +2256,8 @@ namespace BlockBlast
                 }
             }
 
-            // Preserve the exact board silhouette and rocket positions. Reroll
-            // only colours, and reject a result that auto-matches instantly.
+                                                                               
+                                                                             
             List<BlockColor> candidate = new List<BlockColor>(originalColours);
             bool accepted = false;
             for (int attempt = 0; attempt < 24; attempt++)
@@ -1807,9 +2303,9 @@ namespace BlockBlast
             }
         }
 
-        // ═══════════════════════════════════════════════════════════════
-        // Xóa Cột (dùng cho vật phẩm hoặc công năng đặc biệt khác)
-        // ═══════════════════════════════════════════════════════════════
+                                                                          
+                                                                   
+                                                                          
 
         public void ClearColumn(int colX)
         {
@@ -1835,7 +2331,7 @@ namespace BlockBlast
 
             yield return StartCoroutine(ResolveBoardAfterRemoval(-1, false));
 
-            // Kiểm tra Cascade sau khi xóa cột
+                                               
             List<Vector2Int> cascadeMatches = FindAllMatches();
             if (cascadeMatches.Count > 0)
                 yield return StartCoroutine(ProcessMatchesAndCascade(cascadeMatches, -1, false));
