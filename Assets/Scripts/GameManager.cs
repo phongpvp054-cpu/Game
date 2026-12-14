@@ -266,10 +266,16 @@ namespace BlockBlast
             if (hasFocus) ForceUprightPortrait();
         }
 
+        private void Update()
+        {
+            if (!IsPaused && Application.isFocused) LevelStudy.Tick(Time.unscaledDeltaTime);
+        }
+
         private void OnDestroy()
         {
             if (Instance == this)
             {
+                LevelStudy.Finish(this,"exit");
                 Time.timeScale = 1f;
                 Instance = null;
             }
@@ -299,6 +305,7 @@ namespace BlockBlast
                                                                                          
         private void SetupRound(int round)
         {
+            LevelStudy.Finish(this,"restart");
             if (levelDatabase != null && levelDatabase.TryGetLevel(round - 1, out LevelDefinition authoredLevel))
             {
                 CurrentLevel = authoredLevel;
@@ -313,6 +320,7 @@ namespace BlockBlast
             CollectedRockets = 0;
             IsGameOver = false;
             DidWin = false;
+            LevelStudy.Begin(this);
 
             OnGameStateChanged?.Invoke();
         }
@@ -373,6 +381,7 @@ namespace BlockBlast
             if (MovesRemaining <= 0) return;
 
             MovesRemaining--;
+            LevelStudy.Move();
             battleSystem?.SpendAction();
             OnGameStateChanged?.Invoke();
         }
@@ -439,6 +448,7 @@ namespace BlockBlast
             if (IsGameOver || CollectedRockets < TargetRockets) return;
             IsGameOver = true;
             DidWin = true;
+            LevelStudy.Finish(this,"win");
             CampaignProgress.RecordWin(CurrentRound,TotalLevels);
             AddCoins(50);                                
 
@@ -455,6 +465,7 @@ namespace BlockBlast
             if (IsGameOver) return;
             IsGameOver = true;
             DidWin = false;
+            LevelStudy.Finish(this,"loss");
             OnLose?.Invoke();
         }
 
@@ -517,6 +528,7 @@ namespace BlockBlast
         /// <summary>Ends the current level as a win for debug testing.</summary>
         public void DebugForceWin()
         {
+            LevelStudy.Finish(this,"debug");
             if (IsGameOver) return;
             CollectedRockets = TargetRockets;
             OnGameStateChanged?.Invoke();
@@ -526,6 +538,7 @@ namespace BlockBlast
         /// <summary>Ends the current level as a loss for debug testing.</summary>
         public void DebugForceLose()
         {
+            LevelStudy.Finish(this,"debug");
             Lose();
         }
 

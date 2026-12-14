@@ -11,9 +11,9 @@ namespace BlockBlast.Editor
                                                                                                                        
     public static class Campaign50LevelImporter
     {
-        private const string SourcePath = "D:/level_data_50_detailed.json";
+        private const string SourcePath = "Docs/CampaignJson";
         private const string DatabasePath = "Assets/Data/BlockBlastLevelDatabase.asset";
-        private const int CampaignLevelCount = 50;
+        private const int CampaignLevelCount = 100;
 
         [Serializable]
         private sealed class CampaignFile
@@ -38,22 +38,23 @@ namespace BlockBlast.Editor
             public bool useDeterministicRefill;
             public int[] rocketColumns0Based;
             public int[] gridCodes56BottomUp;
+            public int[] underlyingFruitCodes56BottomUp;
             public int[][] spawnLayersBlockCodes7;
         }
 
-        [MenuItem("Block Blast/Import 50 Level Campaign")]
+        [MenuItem("Block Blast/Import 100 Level Campaign")]
         public static void ImportCampaign()
         {
-            if (!File.Exists(SourcePath))
+            if (!Directory.Exists(SourcePath))
             {
-                Debug.LogError($"Campaign import failed: source JSON was not found at '{SourcePath}'.");
+                Debug.LogError($"Campaign import failed: source folder was not found at '{SourcePath}'.");
                 return;
             }
 
             CampaignFile campaign;
             try
             {
-                campaign = ParseCampaign(File.ReadAllText(SourcePath));
+                campaign = ReadCampaign();
             }
             catch (Exception exception)
             {
@@ -77,7 +78,7 @@ namespace BlockBlast.Editor
                 return;
             }
 
-            Undo.RecordObject(database, "Import 50 Level Campaign");
+            Undo.RecordObject(database, "Import 100 Level Campaign");
             database.levels.Clear();
             foreach (CampaignLevel source in campaign.levels)
                 database.levels.Add(CreateLevel(source));
@@ -134,18 +135,14 @@ namespace BlockBlast.Editor
                                                                                
                                                                              
                                                    
-        private static CampaignFile ParseCampaign(string json)
+        private static CampaignFile ReadCampaign()
         {
-            Dictionary<string, object> root = Json.Deserialize(json) as Dictionary<string, object>;
-            if (root == null || !root.TryGetValue("levels", out object rawLevels) || !(rawLevels is List<object> levelEntries))
-                throw new InvalidDataException("Expected a root object with a levels array.");
-
-            CampaignFile campaign = new CampaignFile { levels = new CampaignLevel[levelEntries.Count] };
-            for (int index = 0; index < levelEntries.Count; index++)
+            CampaignFile campaign = new CampaignFile { levels = new CampaignLevel[CampaignLevelCount] };
+            for (int index = 0; index < CampaignLevelCount; index++)
             {
-                if (!(levelEntries[index] is Dictionary<string, object> source))
-                    throw new InvalidDataException($"Level entry {index + 1} is not an object.");
-
+                string path = Path.Combine(SourcePath, $"level_{index + 1:00}.json");
+                if (!(Json.Deserialize(File.ReadAllText(path)) is Dictionary<string, object> source))
+                    throw new InvalidDataException($"Invalid level file {path}.");
                 campaign.levels[index] = new CampaignLevel
                 {
                     level = ReadInt(source, "level"),
@@ -162,6 +159,7 @@ namespace BlockBlast.Editor
                     useDeterministicRefill = ReadBool(source, "useDeterministicRefill"),
                     rocketColumns0Based = ReadIntArray(source, "rocketColumns0Based"),
                     gridCodes56BottomUp = ReadIntArray(source, "gridCodes56BottomUp"),
+                    underlyingFruitCodes56BottomUp = ReadIntArray(source, "underlyingFruitCodes56BottomUp"),
                     spawnLayersBlockCodes7 = ReadIntMatrix(source, "spawnLayersBlockCodes7")
                 };
             }
@@ -231,6 +229,7 @@ namespace BlockBlast.Editor
                 loopAuthoredSpawnLayers = source.loopAuthoredSpawnLayers,
                 useDeterministicRefill = source.useDeterministicRefill,
                 gridCodes = (int[])source.gridCodes56BottomUp.Clone(),
+                underlyingFruitCodes = (int[])source.underlyingFruitCodes56BottomUp.Clone(),
                 spawnLayers = new List<SpawnLayerDefinition>()
             };
 
@@ -265,7 +264,7 @@ namespace BlockBlast.Editor
             }
 
             if (level.level != index + 1) errors.Add($"{label}: JSON level id is {level.level}.");
-            if (level.boardWidth < 3 || level.boardWidth > LevelDatabase.GridWidth) errors.Add($"{label}: invalid board width {level.boardWidth}.");
+            if (level.boardWidth < 1 || level.boardWidth > LevelDatabase.GridWidth) errors.Add($"{label}: invalid board width {level.boardWidth}.");
             if (level.boardHeight < 3 || level.boardHeight > LevelDatabase.GridHeight) errors.Add($"{label}: invalid board height {level.boardHeight}.");
             if (level.moves <= 0) errors.Add($"{label}: moves must be positive.");
             if (level.targetRockets <= 0) errors.Add($"{label}: targetRockets must be positive.");
@@ -274,7 +273,7 @@ namespace BlockBlast.Editor
             if (!level.useAuthoredGrid || !level.useAuthoredSpawnLayers || level.loopAuthoredSpawnLayers || !level.useDeterministicRefill)
                 errors.Add($"{label}: authored campaign flags do not match the source contract.");
 
-            if (level.gridCodes56BottomUp == null || level.gridCodes56BottomUp.Length != LevelDatabase.GridWidth * LevelDatabase.GridHeight)
+            if (level.underlyingFruitCodes56BottomUp.Length != LevelDatabase.GridWidth * LevelDatabase.GridHeight || level.gridCodes56BottomUp == null || level.gridCodes56BottomUp.Length != LevelDatabase.GridWidth * LevelDatabase.GridHeight)
             {
                 errors.Add($"{label}: gridCodes56BottomUp must contain 56 values.");
                 return;
@@ -287,9 +286,8 @@ namespace BlockBlast.Editor
                 int code = level.gridCodes56BottomUp[y * LevelDatabase.GridWidth + x];
                 bool activeCell = x < level.boardWidth && y < level.boardHeight;
                 if (!activeCell && code != 0) errors.Add($"{label}: code {code} exists outside the active board at ({x},{y}).");
-                if (code < 0 || code > (int)ObstacleType.LicoriceSwirl) errors.Add($"{label}: invalid grid code {code} at ({x},{y}).");
+                if ((code < 0 || code > (int)ObstacleType.LicoriceSwirl) && !SpecialBlockCode.TryDecode(code, out _, out _)) errors.Add($"{label}: invalid grid code {code} at ({x},{y}).");
                 if (code >= 1 && code <= 8 && code > level.availableColorCount) errors.Add($"{label}: color {code} exceeds color count at ({x},{y}).");
-                if (code == (int)ObstacleType.VineLock) errors.Add($"{label}: code 11 is not allowed by this campaign source.");
                 if (activeCell && code == (int)BlockColor.Rocket) rocketCount++;
             }
 
@@ -329,7 +327,12 @@ namespace BlockBlast.Editor
 
         private static bool HasStaticInitialMatch(CampaignLevel level)
         {
-            int CodeAt(int x, int y) => level.gridCodes56BottomUp[y * LevelDatabase.GridWidth + x];
+            int CodeAt(int x, int y)
+            {
+                int code = level.gridCodes56BottomUp[y * LevelDatabase.GridWidth + x];
+                if (!SpecialBlockCode.TryDecode(code, out var type, out var color)) return code;
+                return type == SpecialBlockType.ColorBomb ? 0 : (int)color;
+            }
             bool IsMatchable(int code) => code >= 1 && code <= level.availableColorCount;
             for (int y = 0; y < level.boardHeight; y++)
             for (int x = 0; x < level.boardWidth; x++)

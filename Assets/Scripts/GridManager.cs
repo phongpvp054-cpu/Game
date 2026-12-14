@@ -87,6 +87,7 @@ namespace BlockBlast
         private BoardObstacle[,] obstacles;
         private Coroutine initialMatchResolveRoutine;
         private BoosterType selectedBooster = BoosterType.None;
+        private SwipeTutorial tutorial;
         private static Sprite fallbackLineSprite;
         private static readonly Dictionary<string, Sprite> obstacleSpriteCache = new Dictionary<string, Sprite>();
                                                                                               
@@ -156,6 +157,7 @@ namespace BlockBlast
                                                                                                        
         private void StopBoardAfterWin()
         {
+            tutorial?.Dismiss();
             selectedBooster = BoosterType.None;
             StopAllCoroutines();
             initialMatchResolveRoutine = null;
@@ -168,6 +170,8 @@ namespace BlockBlast
 
         public void GenerateGrid()
         {
+            tutorial?.Dismiss();
+            selectedBooster = BoosterType.None;
                                                                               
             StopAllCoroutines();
             initialMatchResolveRoutine = null;
@@ -295,7 +299,8 @@ namespace BlockBlast
                                                                              
                                                                                
                                                   
-            if (GameManager.Instance == null || templateRoot.LevelIndex != GameManager.Instance.CurrentRound - 1)
+            if (GameManager.Instance == null || width == 1 ||
+                templateRoot.LevelIndex != GameManager.Instance.CurrentRound - 1)
             {
                 boardRoot.gameObject.SetActive(false);
                 return false;
@@ -451,13 +456,19 @@ namespace BlockBlast
 
             isProcessing = false;
             initialMatchResolveRoutine = null;
+            var game = GameManager.Instance;
+            if (game != null && game.CurrentLevel != null && !game.IsGameOver)
+            {
+                if (tutorial == null) tutorial = gameObject.AddComponent<SwipeTutorial>();
+                tutorial.Begin(this, game);
+            }
         }
 
         private void ApplyCurrentLevelBoardSize()
         {
             if (GameManager.Instance != null)
             {
-                width = Mathf.Clamp(GameManager.Instance.BoardWidth, 3, LevelDatabase.GridWidth);
+                width = Mathf.Clamp(GameManager.Instance.BoardWidth, 1, LevelDatabase.GridWidth);
                 height = Mathf.Clamp(GameManager.Instance.BoardHeight, 3, LevelDatabase.GridHeight);
             }
 
@@ -1147,6 +1158,23 @@ namespace BlockBlast
         }
 
         public bool IsProcessing() => isProcessing;
+        internal bool IsTutorialMatch(Vector2Int from, Vector2Int to)
+        {
+            if (!CanParticipateInMatch(from.x, from.y) || !CanParticipateInMatch(to.x, to.y)) return false;
+            // Preview only the logical exchange. No animation or move consumption.
+            ref Block first = ref grid[from.x, from.y];
+            ref Block second = ref grid[to.x, to.y];
+            (first, second) = (second, first);
+            try
+            {
+                var matches = FindAllMatches();
+                return matches.Contains(from) || matches.Contains(to);
+            }
+            finally
+            {
+                (first, second) = (second, first);
+            }
+        }
         public BoosterType SelectedBooster => selectedBooster;
 
         public int GetBoosterCount(BoosterType type)
@@ -1170,6 +1198,7 @@ namespace BlockBlast
                 return false;
 
             selectedBooster = selectedBooster == type ? BoosterType.None : type;
+            tutorial?.Dismiss();
             GameAudio.Instance?.PlayBoosterSelect();
             return true;
         }
@@ -1183,7 +1212,9 @@ namespace BlockBlast
             selectedBooster = BoosterType.None;
             if (type == BoosterType.ExtraMoves)
             {
+                tutorial?.Dismiss();
                 extraMovesBoosterCount--;
+                LevelStudy.Booster();
                 GameAudio.Instance?.PlayExtraMovesActivate();
                 GameAudio.Instance?.PlayExtraMove();
                 GameManager.Instance.AddMoves(5);
@@ -1193,7 +1224,9 @@ namespace BlockBlast
 
             if (type == BoosterType.Shuffle)
             {
+                tutorial?.Dismiss();
                 shuffleBoosterCount--;
+                LevelStudy.Booster();
                 GameAudio.Instance?.PlayShuffleStart();
                 GameFeelVFX.Instance?.PlayInstantBooster(BoosterType.Shuffle);
                 StartCoroutine(ShuffleBoardRoutine());
@@ -1216,6 +1249,7 @@ namespace BlockBlast
             if (booster == BoosterType.Hammer && hammerBoosterCount > 0)
             {
                 hammerBoosterCount--;
+                LevelStudy.Booster();
                 GameAudio.Instance?.PlayHammerSwing();
                 StartCoroutine(UseTargetedBoosterRoutine(booster, x, y));
                 return true;
@@ -1224,6 +1258,7 @@ namespace BlockBlast
             if (booster == BoosterType.Bomb && bombBoosterCount > 0)
             {
                 bombBoosterCount--;
+                LevelStudy.Booster();
                 GameAudio.Instance?.PlayBombFuse();
                 GameAudio.Instance?.PlayBomb();
                 StartCoroutine(UseTargetedBoosterRoutine(booster, x, y));
@@ -1261,6 +1296,7 @@ namespace BlockBlast
                                                    
             if (blockA.colorType == BlockColor.Rocket || blockB.colorType == BlockColor.Rocket) return;
 
+            if (tutorial != null && !tutorial.AcceptSwap(new Vector2Int(originX, originY), direction)) return;
             GameAudio.Instance?.PlayFruitSwap();
             bool swipeWasBelowIgnitionLine = originY < ignitionLineRow || targetY < ignitionLineRow;
             StartCoroutine(SwapAndCheckRoutine(
@@ -1830,7 +1866,12 @@ namespace BlockBlast
             }
 
             if (spreadTargets.Count == 0) return;
-            VineSpreadTarget target = spreadTargets[Random.Range(0, spreadTargets.Count)];
+            // Authored boards pick the first available target in column and row order.
+            // This makes a published solution replayable while preserving spread in the campaign.
+            int targetIndex = GameManager.Instance?.CurrentLevel?.useDeterministicRefill == true
+                ? 0
+                : Random.Range(0, spreadTargets.Count);
+            VineSpreadTarget target = spreadTargets[targetIndex];
             SpawnObstacleAt(target.position.x, target.position.y, target.type);
         }
 
@@ -1874,6 +1915,8 @@ namespace BlockBlast
                                                                               
                                                                            
                       
+        private readonly HashSet<Vector2Int> studyRefill = new HashSet<Vector2Int>();
+
         private IEnumerator ResolveBoardAfterRemoval(int moveId, bool swipeWasBelowIgnitionLine)
         {
             for (int x = 0; x < width; x++)
@@ -1881,7 +1924,20 @@ namespace BlockBlast
 
             yield return StartCoroutine(WaitForBlocksToSettle());
             yield return StartCoroutine(EvaluateRocketStates(moveId, swipeWasBelowIgnitionLine));
+            studyRefill.Clear();
             RegenerateColumnsToTargetHeight();
+            if (LevelStudy.Active && studyRefill.Count > 0 && GameManager.Instance.RemainingRockets > 0)
+            {
+                var next = FindAllMatches();
+                bool fresh = false, below = false;
+                foreach (var cell in next)
+                {
+                    fresh |= studyRefill.Contains(cell);
+                    var monkey = FindRocketInColumn(cell.x);
+                    below |= monkey != null && monkey.gridY > cell.y;
+                }
+                LevelStudy.Refill(fresh, next.Count > 0, below);
+            }
             yield return StartCoroutine(WaitForBlocksToSettle());
             GameAudio.Instance?.PlayFruitLand();
         }
@@ -2072,6 +2128,7 @@ namespace BlockBlast
                 int targetRow = emptyRows[i];
                 int spawnRow = height + refillSpawnOffset + emptyRows.Count - 1 - i;
                 SpawnNormalBlockAt(column, targetRow, spawnRow);
+                if (LevelStudy.Active) studyRefill.Add(new Vector2Int(column, targetRow));
             }
         }
 

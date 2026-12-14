@@ -176,7 +176,7 @@ namespace BlockBlast.Editor
             EditorGUILayout.LabelField($"LEVEL {selectedLevelIndex + 1}", EditorStyles.boldLabel);
             EditorGUI.BeginChangeCheck();
             string levelName = EditorGUILayout.TextField("Tên", level.levelName);
-            int boardWidth = EditorGUILayout.IntSlider("Số cột", level.boardWidth, 3, LevelDatabase.GridWidth);
+            int boardWidth = EditorGUILayout.IntSlider("Số cột", level.boardWidth, 1, LevelDatabase.GridWidth);
             int boardHeight = EditorGUILayout.IntSlider("Số hàng", level.boardHeight, 3, LevelDatabase.GridHeight);
             int moves = Mathf.Max(1, EditorGUILayout.IntField("Số lượt", level.moves));
             int targetRockets = Mathf.Max(2, EditorGUILayout.IntField("Mục tiêu Rocket", level.targetRockets));

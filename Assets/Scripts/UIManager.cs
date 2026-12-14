@@ -134,6 +134,12 @@ namespace BlockBlast
                                                                           
                                                            
                                                                           
+        public void SetTutorialVisible(bool visible)
+        {
+            if (bottomMessageText != null)
+                bottomMessageText.transform.parent.gameObject.SetActive(!visible);
+        }
+
         public void RefreshUI()
         {
             if (GameManager.Instance == null) return;
@@ -153,7 +159,7 @@ namespace BlockBlast
 
                              
             if (rocketGoalText != null)
-                rocketGoalText.text = $"🚀 {gm.CollectedRockets} / {gm.TargetRockets}";
+                rocketGoalText.text = $"{gm.CollectedRockets} / {gm.TargetRockets}";
 
             if (coinsText != null) coinsText.text = gm.Coins.ToString("N0");
 
@@ -202,7 +208,7 @@ namespace BlockBlast
                 if (winScoreText != null)
                     winScoreText.text = $"Điểm: {GameManager.Instance.Score:N0}";
                 if (winCoinsText != null)
-                    winCoinsText.text = $"+50 🪙";
+                    winCoinsText.text = "+50 XU";
             }
         }
 
@@ -217,7 +223,7 @@ namespace BlockBlast
             loseModal.SetActive(true);
 
             if (loseMovesText != null && GameManager.Instance != null)
-                loseMovesText.text = $"Hết lượt!\n🚀 {GameManager.Instance.CollectedRockets} / {GameManager.Instance.TargetRockets} tên lửa";
+                loseMovesText.text = $"Hết lượt!\nĐã cứu {GameManager.Instance.CollectedRockets} / {GameManager.Instance.TargetRockets} chú khỉ";
         }
 
         private void HideAllModals()

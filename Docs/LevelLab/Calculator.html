@@ -1,0 +1,1437 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Monkey Crush • Độ khó một màn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f3;color:#143c46;font:15px/1.5 "Segoe UI",Arial,sans-serif}main{max-width:1170px;margin:auto;padding:22px}header,.row,.actions,.spread,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.spread{justify-content:space-between}header{padding:6px 0 19px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:-.6px}h2{font-size:19px}h3{font-size:16px}small,.muted{font-size:13px;color:#516d74}button,select,input,.primary{font:inherit;border:1px solid #c7d7d6;color:#173d48;background:white;padding:8px 13px;border-radius:9px}button,select,.primary{cursor:pointer;font-weight:600}button:hover:not(:disabled),.primary:hover{background:#d9f2eb;color:#17423e}button:disabled{opacity:.45;cursor:default}.primary{background:#00685e;color:white;border-color:transparent}input{width:85px}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e59c39}.eyebrow{font-size:12px;font-weight:700;letter-spacing:1.7px;color:#007267;text-transform:uppercase}.badge{background:#dcf4ea;color:#006657;padding:4px 10px;border-radius:20px;font-size:13px;font-weight:600}.box{border:1px solid #dce6e2;background:#fff;border-radius:17px;padding:20px;min-width:0}.drop{border:2px dashed #b2d1c8;background:#fbfefd;gap:14px;padding:16px 20px}.drag{border-color:#078e74;background:#e0f9ed}.controls{margin-top:13px;gap:12px}.controls label{display:flex;align-items:center;gap:8px;font-size:14px}.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:16px;margin:16px 0}.stack{display:grid;gap:14px;min-width:0;align-content:start}.hero{background:#103f49;color:white;border:none}.hero .eyebrow{color:#99e7d3}.hero .muted{color:#c0dadc}.hero strong{font-size:39px;line-height:1.2;font-weight:650;letter-spacing:-1px}.score{display:flex;align-items:center;justify-content:space-between;gap:12px}.hero code{font:15px/1.5 Consolas,monospace;overflow-wrap:anywhere}.hero hr{border:0;border-top:1px solid #36616a;margin:15px 0}.hero #pressure{font-size:23px}.bar{height:6px;border-radius:8px;background:#38616a;margin:9px 0 5px}.bar div{height:100%;background:#ffc274;border-radius:8px}#status{font-size:14px;padding-top:7px;overflow-wrap:anywhere}.bad{color:#a43620;font-weight:600}#board{display:grid;gap:4px;max-width:405px;margin:12px auto 15px;align-items:center;justify-content:center}.tile,.axis{display:flex;justify-content:center;align-items:center;border-radius:10px;font-size:clamp(14px,2vw,20px);font-weight:700;position:relative}.tile{aspect-ratio:1/1;background:#eff4f5}.axis{font-size:12px;color:#56737b}.c1{background:#ffedab;color:#795100}.c2{background:#ffd6d1;color:#9c2a37}.c3{background:#c9f1d7;color:#13674e}.c4{background:#d8e6ff;color:#305997}.c5,.c6,.c7,.c8{background:#eadcff;color:#533785}.monkey{background:#143e49;color:#fff4bf}.blocked{border:2px dashed #756789;background:#f0e9f5;color:#624377}.from{box-shadow:inset 0 0 0 3px #007266}.to{box-shadow:inset 0 0 0 3px #dc6d16}.line:after{content:"";height:3px;position:absolute;bottom:-4px;left:0;right:0;background:#cf493c;z-index:1}.keys{font-size:13px;color:#45636c;margin-top:8px}.keys b{color:#163a43}.nav{display:flex;align-items:center;justify-content:space-between;margin-top:14px;background:#f0f6f4;border-radius:12px;padding:8px}.nav button{padding:4px 13px}.route{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.route button{font-size:14px;padding:7px 9px}.route .active{background:#00685e;color:#fff}.hint{background:#eef7f4;border-radius:10px;padding:12px;font-size:14px}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:13px 0}.stats div{background:#eff5f5;padding:10px;border-radius:10px}.stats b{display:block;font-size:19px}details{margin-top:10px}summary{cursor:pointer;color:#046a63;font-weight:650}details p,.note{margin-top:7px;font-size:14px}.scroll{max-height:340px;overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:6px;text-align:center;border-bottom:1px solid #dfebea}th{background:#edf4f3;position:sticky;top:0}#waveNotes{margin-top:10px}#waveNotes p{padding:6px 0;border-top:1px solid #dce6e2;font-size:14px}#fileName{overflow-wrap:anywhere}footer{font-size:13px;padding:14px 2px;color:#526f76}[hidden]{display:none!important}@media(max-width:780px){main{padding:12px}.cols{grid-template-columns:1fr}.box{padding:14px}h1{font-size:24px}.row{gap:6px}}@media print{.actions,.controls,.nav,.drop,header button{display:none}.cols{display:block}.box{break-inside:avoid;margin:10px 0}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.route button{color:black}}
+#grade{font-size:17px;color:#9fe9d5;font-weight:600}.hero .eyebrow{font-size:14px}.score{flex-wrap:wrap}#source{color:#bce9e2;font-weight:600;margin-bottom:10px}#choice{display:flex;gap:6px;margin-top:12px}#choice button{flex:1;padding:7px;font-size:14px}#choice button[aria-pressed=true]{background:#e1f6ef;border-color:#15816f;color:#006355}#route{display:grid;gap:5px}#route button{display:grid;grid-template-columns:26px 92px 1fr auto;gap:5px;align-items:center;text-align:left;background:#f4f8f7;border:1px solid transparent;line-height:1.35;padding:9px;color:#143c46}#route button.active{background:#dff3ec;border-color:#008775}#route button:hover{border-color:#207767}#route small{font-weight:400}#route em{font-style:normal;font-size:12px;text-align:right}#route i{font-style:normal;text-align:center;background:white;border-radius:6px;padding:3px;color:#00685e}#route strong{white-space:nowrap}#route b{font-size:13px}#intro{padding:10px 0;border-top:1px solid #dce6e2;margin-top:12px}#legendLocks{color:#644580;font-size:13px}#modeNote{margin:7px 0}#breakdown p{margin-top:9px}#breakdown{font-size:14px}#quick{margin-top:10px}#quick button{font-size:13px;padding:6px 10px}#routeTitle{margin-top:7px}.hero .bar{margin-top:12px}#score{margin-right:6px}#effects{overflow:auto}.box{overflow-wrap:anywhere}
+@media(max-width:560px){#route button{grid-template-columns:24px 1fr auto}#route small{grid-row:2;grid-column:2/4}#route em{grid-column:3;grid-row:1}.hero strong{font-size:33px}.score{gap:6px}#choice button{font-size:13px}.hero .eyebrow{font-size:12px}#grade{font-size:15px}}
+@media print{#choice,#quick{display:none}.hero{background:white;color:#12344b}.hero *{color:#12344b!important}#route button{break-inside:avoid}.box{break-inside:auto}}
+</style></head>
+<body><main>
+<header><div><div class="eyebrow">Monkey Crush　 /　 Level Lab</div><h1>Tính độ khó một màn</h1></div><div class="actions"><button id="sample">Mở mẫu 49</button><button id="demoSave">Tải JSON mẫu</button></div></header>
+<section id="drop" class="box spread drop"><div><h2>Kéo thả một file JSON vào đây</h2><div class="muted">Định dạng CampaignJson · Xử lý tại máy, không gửi dữ liệu lên mạng</div></div><input id="file" type="file" hidden accept=".json,application/json"><button class="primary" id="pick">Chọn file JSON</button></section>
+<div class="controls"><label>Lượt cấp M <input id="budget" type="number" min="1" max="1000" step="1"></label><label>Phạm vi tìm <select id="width"><option value="12">Chuẩn · 12</option><option value="60">Rộng · 60</option><option value="200">Sâu · 200</option></select></label><button id="run" class="primary">Tìm đường thắng</button><button id="stop" hidden>Dừng</button><button id="reset">Đặt lại lượt</button></div>
+<div aria-live="polite" id="status"></div>
+<div id="result" hidden>
+<div class="cols"><div class="stack">
+<section class="box"><div class="spread"><h2 id="name"></h2><span id="saved" class="badge"></span></div><div class="muted" id="fileName"></div><div id="intro" hidden></div><div id="board"></div>
+<div class="nav"><button id="prev" aria-label="Lùi một lượt">←</button><b id="frame"></b><button id="next" aria-label="Tiến một lượt">→</button></div>
+<div class="keys"><b>K</b> khỉ　<b>N / D</b> sọc ngang / dọc　<b>W</b> bọc　<b>Q</b> bom màu<br><b>B / J / T</b> băng, thạch hồng, thùng gỗ　<b>V / H / C / M / L</b> khóa dây leo, mật ong, dây leo gai, rêu, cam thảo · Số chỉ màu trái, kể cả trái dưới khóa. Khỉ phải xuống dưới vạch đỏ. A1 ở góc dưới trái.</div><div id="legendLocks"></div>
+<div id="waveNotes"></div>
+<details><summary>Các lớp bù theo cột</summary><p id="cursor"></p><div class="scroll" id="layers"></div></details></section>
+</div>
+<div class="stack">
+<section class="box hero"><div id="source"></div><div class="score"><div><div class="eyebrow">Độ khó tổng (D2)</div><strong id="score"></strong><span id="grade"></span></div><div><div class="muted">Lượt dùng / cấp</div><b id="pressure"></b></div></div><div class="bar"><div id="fill"></div></div><div id="estimate" class="muted"></div><hr><code id="formula"></code><p class="muted">Điểm càng cao, đường giải càng tốn lượt so với độ mở của bàn. Đây không phải xác suất thua.</p></section>
+<section class="box"><div class="spread"><h2 id="solutionTitle">Lời giải mẫu</h2><span class="badge" id="verified"></span></div><div id="choice"><button id="reference"></button><button id="automatic"></button></div>
+<p class="muted" id="modeNote"></p><p id="routeTitle"></p>
+<div id="quick" class="actions"><button id="play">▶ Phát lời giải</button><button id="home">Bàn đầu</button><button id="textSave">Tải lời giải .txt</button></div>
+<div class="route" id="route"></div><div id="advice" class="hint"></div><p id="limits" class="muted"></p></section>
+<section class="box"><h2>Phân tích bàn đầu</h2><div id="stats" class="stats"></div><div id="map"></div><div id="effects"></div><div id="breakdown"></div>
+<details><summary>Cách tính V2</summary><p>Đếm mỗi cặp kề ngang hoặc dọc có thể đổi đúng một lần (P). Nếu kích hoạt combo trực tiếp thì tính vào B, còn nếu ghép được bộ thường thì tính vào A. Gmove = (A + B) / P.</p><p>Gspace là tỉ lệ ô không khóa. Groute là tỉ lệ ô không khóa trong các cột khỉ xét đủ chiều cao. Gmap2 là trung bình ba tỉ lệ. D2 = U / (U + M × Gmap2). U gồm cả lượt chuẩn bị. Tính với độ chính xác đầy đủ trước khi làm tròn.</p><p>Số hàng hữu ích chỉ tính đến hàng 2. Ưu tiên ghi phần rơi do các ô ghép thực bị xóa dưới khỉ trong đoạn cột đã mở. Phần còn lại tính cho nổ lan. Không cộng lại vào D2.</p></details></section>
+<div class="actions"><button id="save" class="primary">Xuất kết quả JSON</button><button id="saveLevel">Tải màn với lượt đã chỉnh</button><button id="print">In</button></div>
+</div></div></div>
+<details class="box"><summary>Điều kiện mô phỏng và giới hạn tìm kiếm</summary><p>Bàn tối đa 7 × 8, tất cả khỉ ở hàng trên cùng, tối đa một khỉ mỗi cột. Hỗ trợ băng, thạch, thạch dày, sọc, bọc, bom màu, combo, nổ dây chuyền, đổi chỗ chuẩn bị và bù theo cột. Nếu tutorial ép nước đi khác, chọn Bỏ qua. Không dùng booster.</p><p>Bộ tìm kiếm thử theo số lượt, ưu tiên giảm quãng rơi và số lớp khóa. Mỗi độ sâu chỉ giữ số trạng thái đã chọn, dừng sau một lớp tìm đạt 150.000 lượt thử hoặc khi hết ngân sách. Nhánh cạn lớp bù cố định, chuỗi quá dài hoặc combo bọc + bom phải chọn ngẫu nhiên giữa nhiều màu sẽ bị bỏ qua. Không kết luận vô nghiệm khi chưa tìm thấy đường thắng.</p><p>Khi JSON có cả hai dạng bàn hoặc lớp bù, chúng phải khớp nhau. Sửa dữ liệu trong file nguồn rồi chọn lại để tính lại. Nút tải màn chỉ thay moves trong bản sao, không ghi đè file gốc.</p></details>
+<footer>MONKEY CRUSH　 /　 V2　 ·　 Đường mẫu dùng khi cấu hình khớp báo cáo. Bộ tìm kiếm chạy độc lập từ JSON.</footer></main>
+<script>
+function solve(l,width=12,progress=()=>{},replay=null){
+ const fail=m=>{throw Error(m)},ok=(test,m)=>{if(!test)fail(m)}
+ ok(l&&typeof l==='object'&&!Array.isArray(l),'Chọn một đối tượng JSON của một màn.')
+ const {boardWidth:W,boardHeight:H,availableColorCount:C,moves:M,targetRockets:T}=l
+ const int=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max
+ for(let [k,v,min,max] of [['boardWidth',W,1,7],['boardHeight',H,3,8],['moves',M,1,1000],['targetRockets',T,1,W],['availableColorCount',C,1,8]])ok(int(v,min,max),k+' phải là số nguyên từ '+min+' đến '+max+'.')
+ ok(l.useAuthoredGrid!==false&&l.useAuthoredSpawnLayers!==false&&l.useDeterministicRefill!==false,'Cần bàn và lớp bù cố định như trong CampaignJson.')
+ ok(l.rocketsVisibleAtOnce==null||l.rocketsVisibleAtOnce===T,'Chỉ hỗ trợ các màn có đủ khỉ trên bàn đầu.')
+ const X=i=>i%W,Y=i=>Math.floor(i/W),N=W*H,all=Array.from({length:N},(_,i)=>i),pos=i=>'ABCDEFG'[X(i)]+(Y(i)+1)
+ const matrix=(a,h,w)=>Array.isArray(a)&&a.length===h&&a.every(r=>Array.isArray(r)&&r.length===w)
+ const full=l.gridCodes56BottomUp,grid=l.gridRowsTopToBottomActiveWidth
+ const flat=i=>Y(i)*7+X(i)
+ ok(full!=null||grid!=null,'Thiếu dữ liệu bàn đầu.')
+ if(full!=null)ok(Array.isArray(full)&&full.length===56,'gridCodes56BottomUp phải có 56 ô.')
+ if(grid!=null)ok(matrix(grid,H,W),'Kích thước gridRowsTopToBottomActiveWidth sai.')
+ let base=all.map(i=>full?full[flat(i)]:grid[H-1-Y(i)][X(i)])
+ if(grid&&full)ok(base.every((v,i)=>v===grid[H-1-Y(i)][X(i)]),'Hai bản bàn đầu không khớp. Đồng bộ gridCodes56BottomUp và gridRowsTopToBottomActiveWidth.')
+ const fruit=v=>int(v,1,8)||int(v,18,49),lock=v=>int(v,10,17)
+ const convert=v=>v<10?v:v<18?v*10:10*(1+Math.floor((v-18)/8))+(v-18)%8+1
+ const under=all.map(i=>l.underlyingFruitCodes56BottomUp?.[flat(i)])
+ const monkeys=all.filter(i=>base[i]===9)
+ ok(monkeys.length===T&&new Set(monkeys.map(X)).size===T&&monkeys.every(i=>Y(i)>=2&&Y(i)===H-1),'Cần đúng số khỉ, mỗi khỉ ở một cột trên hàng cao nhất như trong bộ 100 màn.')
+ if(l.rocketColumns0Based!=null)ok(Array.isArray(l.rocketColumns0Based)&&l.rocketColumns0Based.length===T&&monkeys.every(i=>l.rocketColumns0Based.includes(X(i))),'rocketColumns0Based không khớp bàn.')
+ for(let i of all){
+  ok(base[i]===9||fruit(base[i])||lock(base[i]),'Mã ô chưa hỗ trợ tại '+pos(i))
+  if(lock(base[i]))ok(fruit(under[i]),'Thiếu trái dưới khóa '+pos(i)+' trong underlyingFruitCodes56BottomUp.')
+ }
+ const fullQ=l.spawnLayersBlockCodes7,shortQ=l.spawnLayersActiveWidth,L=(fullQ??shortQ)?.length
+ ok(int(L,1,10000),'Thiếu lớp bù hoặc số lớp không hợp lệ.')
+ if(fullQ!=null)ok(matrix(fullQ,L,7),'Mỗi lớp spawnLayersBlockCodes7 cần 7 mã.')
+ if(shortQ!=null)ok(matrix(shortQ,L,W),'Sai kích thước spawnLayersActiveWidth.')
+ const layers=(shortQ||fullQ).map((r,k)=>r.slice(0,W).map((v,x)=>{
+   ok(fruit(v),'Mã bù không hợp lệ ở lớp '+(k+1)+', cột '+pos(x)[0])
+   if(fullQ)ok(v===fullQ[k][x],'Hai bản lớp bù không khớp ở lớp '+(k+1)+'.')
+   return convert(v)
+ }))
+ const hp=base.map(v=>v===10?3:[14,15,16].includes(v)?2:lock(v)?1:0)
+ const initial={b:base.map(convert),q:Array(W).fill(0),hp,got:0}
+ const near=all.map(i=>all.filter(j=>Math.abs(X(i)-X(j))+Math.abs(Y(i)-Y(j))===1))
+ const movable=v=>v>0&&v!==9&&v<50,combo=(a,b)=>special(a)===4||special(b)===4||!!(special(a)&&special(b))
+ const names=['thường','sọc ngang','sọc dọc','bọc','bom màu']
+ const skipped={random:0,empty:0,cap:0};let tested=0
+
+const color=v=>v&&v!==9&&v<40?v%10:0, special=v=>Math.floor(v/10);
+const pairs=all.flatMap(i=>[...(X(i)<W-1?[[i,i+1]]:[]),...(Y(i)<H-1?[[i,i+W]]:[])]);
+function runs(b) {
+ const list=[];
+ for(const horiz of [true,false]){
+  const lines=horiz?H:W, length=horiz?W:H;
+  for(let l=0;l<lines;l++){
+   const idx=k=>horiz?l*W+k:k*W+l;
+   for(let k=0;k<length;){
+    const col=color(b[idx(k)]);let end=k+1;
+    while(col&&end<length&&color(b[idx(end)])===col)end++;
+    if(end-k>=3) list.push({horiz, cells:Array.from({length:end-k},(_,j)=>idx(k+j))});
+    k=end;
+   }
+  }
+ }
+ return list;
+}
+
+ ok(!runs(initial.b).length,'Bàn đang có bộ ghép sẵn. Cần bàn ổn định trước nước đầu.')
+ const opening={P:0,A:0,B:0}
+ function choices(b,first=false){
+   const actions=[],prep=[]
+   for(const [i,j] of pairs){
+     const a=b[i],d=b[j]
+     if(!movable(a)||!movable(d))continue
+     if(first)opening.P++
+     if(combo(a,d)){
+       if(first)opening.B++
+       actions.push([i,j],[j,i]);continue
+     }
+     if(a===d)continue
+     b[i]=d;b[j]=a
+     const r=runs(b)
+     b[i]=a;b[j]=d
+     if(!r.length){prep.push([i,j]);continue}
+     if(first)opening.A++
+     actions.push([i,j])
+     if(r.some(z=>z.cells.length>=4)||r.length>1)actions.push([j,i])
+   }
+   return actions.concat(prep)
+ }
+ function simulate(state,a,d,details=false){
+  const b=state.b.slice(),q=state.q.slice(),hp=state.hp.slice(),hidden=(state.hidden||under).slice(),log=[]
+  let got=state.got,origin=a,dest=d,skip=new Set(),second=null
+  if(!movable(b[a])||!movable(b[d])||!near[a].includes(d))return
+  const one=special(b[a]),two=special(b[d]),isCombo=combo(b[a],b[d])
+  ;[b[a],b[d]]=[b[d],b[a]]
+  function finishTurn(){
+   if(a>=0&&got<T){
+    spread: for(let x=0;x<W;x++)for(let y=0;y<H;y++){
+     const kind=b[y*W+x]
+     if(kind!==110&&kind!==140)continue
+     for(const [dx,dy] of [[-1,0],[1,0],[0,-1],[0,1]]){
+      const nx=x+dx,ny=y+dy,i=ny*W+nx
+      if(nx<0||nx>=W||ny<0||ny>=H||!movable(b[i]))continue
+      hidden[i]=b[i]<10?b[i]:18+8*(special(b[i])-1)+b[i]%10-1
+      b[i]=kind;hp[i]=kind===140?2:1;break spread
+     }
+    }
+   }
+   return {b,hp,q,got,hidden,log}
+  }
+  for(let n=0;n<100;n++){
+   const created=[],fired=[],kept=new Set(skip),consumed=new Set(),hit=new Set()
+   let clear,matched=new Set()
+   const sameColor=c=>all.filter(i=>color(b[i])===c)
+   if(n===0&&isCombo){
+    fired.push(names[one]+' + '+names[two])
+    consumed.add(a);consumed.add(d);clear=new Set(consumed)
+    const other=one===4?two:one, col=one===4?color(b[a]):color(b[d])
+    if((one===4||two===4)&&other!==4){
+      for(let i of sameColor(col))if(!consumed.has(i)){
+        if(other===1||other===2){b[i]=10*other+col;kept.add(i);skip.add(i);created.push(names[other]+' '+pos(i))}
+        else clear.add(i)
+      }
+      if(other===3)second=col
+    }else for(let i of all){
+      if(!movable(b[i]))continue
+      const dx=Math.abs(X(i)-X(d)),dy=Math.abs(Y(i)-Y(d))
+      if(one===4&&two===4?true:one===3&&two===3?dx<=2&&dy<=2:one===3||two===3?dx<=1||dy<=1:dx===0||dy===0)clear.add(i)
+    }
+   }else if(second!=null){
+     const others=[...new Set(b.map(color).filter(c=>c&&c!==second))]
+     if(others.length>1){skipped.random++;return}
+     second=null
+     if(!others.length)continue
+     clear=new Set(sameColor(others[0]));fired.push('Đợt màu thứ hai')
+   }else{
+    const active=runs(skip.size?b.map((v,i)=>skip.has(i)?0:v):b)
+    if(!active.length)return finishTurn()
+    matched=new Set(active.flatMap(r=>r.cells));clear=new Set(matched)
+    for(const i of matched)for(const j of near[i])if(hp[j])hit.add(j)
+
+  while(active.length){
+   const group=[active.shift()], joined=new Set(group[0].cells);
+   for(let changed=true;changed;){
+    changed=false;
+    for(let k=active.length-1;k>=0;k--){
+     if(!active[k].cells.some(i=>joined.has(i)))continue;
+     const [r]=active.splice(k,1);group.push(r);
+     for(const i of r.cells)joined.add(i);changed=true;
+    }
+   }
+   const five=group.find(r=>r.cells.length>=5),four=group.find(r=>r.cells.length>=4);
+   const cross=group.some(r=>r.horiz)&&group.some(r=>!r.horiz);
+
+   if(!cross&&!four)continue;
+   const kind=five?4:cross?3:(dest!==null?X(origin)!==X(dest):four.horiz)?1:2;
+   const candidates=[...(five?five.cells:cross?joined:four.cells)].filter(i=>!special(b[i])).sort((a,d)=>a-d);
+   if(!candidates.length)continue;
+   const at=candidates.includes(dest)?dest:candidates.includes(origin)?origin:candidates[Math.floor(candidates.length/2)];
+   b[at]+=10*kind;created.push(names[kind]+" "+pos(at));kept.add(at);clear.delete(at);
+  }
+
+   }
+   for(const i of clear){
+    const kind=special(b[i]);if(!kind||consumed.has(i))continue
+    fired.push(names[kind]+' '+pos(i))
+    for(const j of all){
+     if(kept.has(j)||!movable(b[j]))continue
+     if(kind===4&&color(b[j])===b[i]%10||kind===1&&Y(i)===Y(j)||kind===2&&X(i)===X(j)||kind===3&&Math.abs(X(i)-X(j))<=1&&Math.abs(Y(i)-Y(j))<=1)clear.add(j)
+    }
+   }
+   let normal=0,extra=0,locks=0
+   for(const i of clear)b[i]=0
+   for(const i of hit){
+    if(Y(i)>=1&&monkeys.some(j=>X(i)===X(j)&&b.some((v,k)=>v===9&&X(k)===X(i)&&k>i)))locks++
+    if(!--hp[i])b[i]=convert(hidden[i])
+   }
+   const nextSkip=new Set()
+   for(let x=0;x<W;x++){
+    let write=x,bottom=x
+    for(let i=x;i<N;i+=W){
+     if(hp[i]){write=bottom=i+W;continue}
+     if(!b[i])continue
+     const v=b[i];b[i]=0
+     if(v===9){
+       const fall=Y(i)-Math.max(1,Y(write))
+       let g=0;for(let z=bottom;z<i;z+=W)if(clear.has(z)&&matched.has(z))g++
+       normal+=Math.min(fall,g);extra+=Math.max(0,fall-g)
+       if(Y(write)<2){got++;continue}
+     }
+     if(skip.has(i))nextSkip.add(write)
+     b[write]=v;write+=W
+    }
+   }
+   skip=nextSkip
+   if(details)log.push({normal,extra,locks,created,fired,removed:[...clear].map(pos)})
+   if(got===T)return finishTurn()
+   for(let x=0;x<W;x++)for(let i=x;i<N;i+=W){
+     if(b[i]===9)break
+     if(b[i])continue
+     if(q[x]>=L&&!l.loopAuthoredSpawnLayers){skipped.empty++;return}
+     b[i]=layers[q[x]++%L][x]
+   }
+   origin=dest=null
+  }
+  skipped.cap++
+ }
+ const start=choices(initial.b,true)
+ const space=1-hp.filter(Boolean).length/N,blocked=monkeys.reduce((k,j)=>k+all.filter(i=>X(i)===X(j)&&i<j&&hp[i]).length,0)
+ const route=1-blocked/(T*H),move=opening.P?(opening.A+opening.B)/opening.P:null,map=move===null?null:(space+route+move)/3
+ const trace=s=>({board:s.b,hp:s.hp,hidden:s.hidden||under,cursors:s.q,rescued:s.got,waves:s.log||[]})
+ const meta={W,H,T,M,L,opening,space,route,move,map,skipped,initial:trace(initial),layers,under}
+ function finish(path){
+   let state=initial,steps=[]
+   for(const [a,d] of path){
+     state=simulate(state,a,d,true)
+     ok(state,'Không thể phát lại đường vừa tìm.')
+     steps.push({...trace(state),swap:pos(a)+' → '+pos(d),from:a,to:d})
+   }
+   ok(state.got===T&&path.length<=M&&map>0,'Đường phát lại chưa đạt điều kiện thắng.')
+   return {...meta,tested,steps,U:path.length,D2:path.length/(path.length+M*map)}
+ }
+ if(replay)return finish(replay)
+ if(!opening.P)return {...meta,tested,reason:'Không có cặp đổi hợp lệ.'}
+ function cost(s){
+  let remain=0,barrier=0,sp=0
+  for(let i of all){
+   const v=s.b[i]
+   if(v===9){
+    remain+=Y(i)-1
+    for(let j=i-W;j>=W;j-=W)barrier+=s.hp[j]
+   }else if(movable(v)&&special(v))sp++
+  }
+  return [remain+barrier,T-s.got,barrier,-sp]
+ }
+ const key=s=>s.b.join('.')+'|'+s.hp.join('')+'|'+(s.hidden||under).filter((_,i)=>s.hp[i]).join('.')+'|'+s.q.join('.')
+ let frontier=[{s:initial,path:[]}],seen=new Set([key(initial)]),trim=false,depth=0
+ for(let turn=1;turn<=M&&frontier.length;turn++){
+   const next=[]
+   for(const {s,path} of frontier){
+    for(const pair of turn===1?start:choices(s.b)){
+     tested++
+     const v=simulate(s,...pair)
+     if(!v)continue
+     const p=path.concat([pair])
+     if(v.got===T)return finish(p)
+     if(turn===M)continue
+     const k=key(v);if(seen.has(k))continue
+     seen.add(k);next.push({s:v,path:p,cost:cost(v),k})
+    }
+   }
+   next.sort((a,b)=>{for(let i=0;i<4;i++)if(a.cost[i]!==b.cost[i])return a.cost[i]-b.cost[i];return 0})
+   if(next.length>width){trim=true;for(let j=width;j<next.length;j++)seen.delete(next[j].k)}
+   frontier=next.slice(0,width);depth=turn;progress({turn,tested})
+   if(tested>=150000)break
+ }
+ return {...meta,tested,depth,reason:'Chưa tìm được đường thắng trong phạm vi đã thử. Không kết luận màn vô nghiệm.',trim}
+}
+
+
+const demo={
+  "level": 49,
+  "phase": "Vườn pháo hoa",
+  "levelName": "Level 49",
+  "boardWidth": 7,
+  "boardHeight": 6,
+  "moves": 12,
+  "targetRockets": 4,
+  "availableColorCount": 4,
+  "rocketsVisibleAtOnce": 4,
+  "useAuthoredGrid": true,
+  "useAuthoredSpawnLayers": true,
+  "loopAuthoredSpawnLayers": false,
+  "useDeterministicRefill": true,
+  "rocketColumns0Based": [
+    0,
+    2,
+    4,
+    6
+  ],
+  "obstacles": [
+    {
+      "x": 1,
+      "y": 1,
+      "code": 15,
+      "name": "PinkJelly",
+      "hits": 2
+    },
+    {
+      "x": 4,
+      "y": 1,
+      "code": 15,
+      "name": "PinkJelly",
+      "hits": 2
+    },
+    {
+      "x": 5,
+      "y": 2,
+      "code": 13,
+      "name": "FrozenIce",
+      "hits": 1
+    }
+  ],
+  "gridRowsTopToBottomActiveWidth": [
+    [
+      9,
+      3,
+      9,
+      4,
+      9,
+      3,
+      9
+    ],
+    [
+      1,
+      2,
+      2,
+      1,
+      3,
+      2,
+      1
+    ],
+    [
+      4,
+      1,
+      4,
+      4,
+      19,
+      3,
+      3
+    ],
+    [
+      1,
+      4,
+      37,
+      2,
+      2,
+      13,
+      4
+    ],
+    [
+      2,
+      15,
+      3,
+      4,
+      15,
+      3,
+      2
+    ],
+    [
+      4,
+      1,
+      1,
+      3,
+      1,
+      2,
+      2
+    ]
+  ],
+  "gridCodes56BottomUp": [
+    4,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    2,
+    15,
+    3,
+    4,
+    15,
+    3,
+    2,
+    1,
+    4,
+    37,
+    2,
+    2,
+    13,
+    4,
+    4,
+    1,
+    4,
+    4,
+    19,
+    3,
+    3,
+    1,
+    2,
+    2,
+    1,
+    3,
+    2,
+    1,
+    9,
+    3,
+    9,
+    4,
+    9,
+    3,
+    9,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "underlyingFruitCodes56BottomUp": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "spawnLayersActiveWidth": [
+    [
+      2,
+      2,
+      3,
+      4,
+      1,
+      2,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      4,
+      1,
+      1
+    ],
+    [
+      3,
+      4,
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      4,
+      4,
+      2,
+      4,
+      3,
+      2,
+      1
+    ],
+    [
+      4,
+      4,
+      2,
+      3,
+      1,
+      3,
+      1
+    ],
+    [
+      1,
+      3,
+      3,
+      4,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      2,
+      4,
+      2,
+      3,
+      2
+    ],
+    [
+      1,
+      3,
+      2,
+      1,
+      4,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      4,
+      2
+    ],
+    [
+      4,
+      4,
+      1,
+      1,
+      4,
+      1,
+      2
+    ],
+    [
+      1,
+      4,
+      3,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      3,
+      1,
+      2,
+      2,
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      4,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      2,
+      1,
+      3
+    ],
+    [
+      4,
+      3,
+      1,
+      1,
+      1,
+      3,
+      4
+    ],
+    [
+      4,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2
+    ],
+    [
+      4,
+      3,
+      2,
+      4,
+      4,
+      4,
+      3
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      4,
+      4,
+      3,
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      1,
+      3,
+      2
+    ],
+    [
+      1,
+      4,
+      1,
+      3,
+      4,
+      4,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      4,
+      4,
+      2,
+      4
+    ],
+    [
+      2,
+      1,
+      3,
+      1,
+      1,
+      2,
+      4
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      3,
+      2,
+      3,
+      1,
+      2,
+      2
+    ],
+    [
+      3,
+      4,
+      1,
+      4,
+      3,
+      1,
+      2
+    ],
+    [
+      4,
+      2,
+      2,
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      4,
+      1,
+      4
+    ],
+    [
+      2,
+      2,
+      1,
+      2,
+      1,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      2,
+      4,
+      1,
+      4,
+      3
+    ],
+    [
+      4,
+      2,
+      3,
+      2,
+      1,
+      4,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      2,
+      1,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      2,
+      3,
+      2,
+      3,
+      1,
+      4
+    ],
+    [
+      4,
+      2,
+      3,
+      3,
+      4,
+      3,
+      1
+    ],
+    [
+      1,
+      4,
+      3,
+      1,
+      2,
+      4,
+      2
+    ],
+    [
+      2,
+      2,
+      4,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      1,
+      3,
+      4,
+      1,
+      3,
+      4
+    ]
+  ],
+  "spawnLayersBlockCodes7": [
+    [
+      2,
+      2,
+      3,
+      4,
+      1,
+      2,
+      1
+    ],
+    [
+      3,
+      2,
+      1,
+      3,
+      4,
+      1,
+      1
+    ],
+    [
+      3,
+      4,
+      1,
+      4,
+      4,
+      4,
+      4
+    ],
+    [
+      2,
+      1,
+      2,
+      1,
+      1,
+      1,
+      2
+    ],
+    [
+      4,
+      4,
+      2,
+      4,
+      3,
+      2,
+      1
+    ],
+    [
+      4,
+      4,
+      2,
+      3,
+      1,
+      3,
+      1
+    ],
+    [
+      1,
+      3,
+      3,
+      4,
+      1,
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      2,
+      4,
+      2,
+      3,
+      2
+    ],
+    [
+      1,
+      3,
+      2,
+      1,
+      4,
+      3,
+      2
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      3,
+      2,
+      2
+    ],
+    [
+      2,
+      1,
+      1,
+      2,
+      1,
+      4,
+      2
+    ],
+    [
+      4,
+      4,
+      1,
+      1,
+      4,
+      1,
+      2
+    ],
+    [
+      1,
+      4,
+      3,
+      1,
+      3,
+      1,
+      3
+    ],
+    [
+      3,
+      1,
+      2,
+      2,
+      4,
+      2,
+      3
+    ],
+    [
+      4,
+      2,
+      4,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      2,
+      1,
+      3
+    ],
+    [
+      4,
+      3,
+      1,
+      1,
+      1,
+      3,
+      4
+    ],
+    [
+      4,
+      2,
+      3,
+      2,
+      2,
+      3,
+      2
+    ],
+    [
+      4,
+      3,
+      2,
+      4,
+      4,
+      4,
+      3
+    ],
+    [
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      1
+    ],
+    [
+      1,
+      4,
+      4,
+      3,
+      2,
+      2,
+      4
+    ],
+    [
+      2,
+      1,
+      1,
+      3,
+      1,
+      3,
+      2
+    ],
+    [
+      1,
+      4,
+      1,
+      3,
+      4,
+      4,
+      1
+    ],
+    [
+      1,
+      2,
+      1,
+      4,
+      4,
+      2,
+      4
+    ],
+    [
+      2,
+      1,
+      3,
+      1,
+      1,
+      2,
+      4
+    ],
+    [
+      3,
+      2,
+      1,
+      4,
+      1,
+      1,
+      3
+    ],
+    [
+      1,
+      3,
+      2,
+      3,
+      1,
+      2,
+      2
+    ],
+    [
+      3,
+      4,
+      1,
+      4,
+      3,
+      1,
+      2
+    ],
+    [
+      4,
+      2,
+      2,
+      2,
+      3,
+      1,
+      2
+    ],
+    [
+      2,
+      3,
+      2,
+      3,
+      4,
+      1,
+      4
+    ],
+    [
+      2,
+      2,
+      1,
+      2,
+      1,
+      3,
+      2
+    ],
+    [
+      3,
+      3,
+      2,
+      4,
+      1,
+      4,
+      3
+    ],
+    [
+      4,
+      2,
+      3,
+      2,
+      1,
+      4,
+      1
+    ],
+    [
+      2,
+      1,
+      2,
+      2,
+      1,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      2,
+      1,
+      3,
+      3,
+      3
+    ],
+    [
+      3,
+      2,
+      3,
+      2,
+      3,
+      1,
+      4
+    ],
+    [
+      4,
+      2,
+      3,
+      3,
+      4,
+      3,
+      1
+    ],
+    [
+      1,
+      4,
+      3,
+      1,
+      2,
+      4,
+      2
+    ],
+    [
+      2,
+      2,
+      4,
+      3,
+      2,
+      3,
+      2
+    ],
+    [
+      3,
+      1,
+      3,
+      4,
+      1,
+      3,
+      4
+    ]
+  ]
+}
+;
+
+
+const $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,fmt=v=>v==null?'—':v.toLocaleString('vi-VN',{minimumFractionDigits:4,maximumFractionDigits:4})
+let raw,fileLabel,worker,r,index=0,token=0
+const status=(s,bad=false)=>{txt('status',s);$('status').className=bad?'bad':''}
+function stop(){
+ if(worker)worker.terminate()
+ worker=null;$('stop').hidden=true
+}
+function clear(){
+ pause();report=null;auto=null;ref=null
+ stop();r=null;$('result').hidden=true
+}
+function load(l,label){
+ clear();raw=l;fileLabel=label;$('budget').value=Number.isInteger(l?.moves)?l.moves:'';run()
+}
+async function input(files){
+ let tag=++token
+ clear();raw=null;$('budget').value=''
+ if(files.length!==1)return status('Chọn đúng một file JSON.',true)
+ const f=files[0]
+ if(f.size>5*1024*1024)return status('File vượt 5 MB. Chọn JSON của một màn.',true)
+ try{
+  const obj=JSON.parse((await f.text()).replace(/^\uFEFF/,''))
+  if(tag===token)load(obj,f.name)
+ }catch(e){if(tag===token)status('Không đọc được JSON. Kiểm tra dấu ngoặc và dấu phẩy trong tệp.',true)}
+}
+function run(){
+ clear()
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return status('Cần một file JSON chứa một màn.',true)
+ const M=$('budget').valueAsNumber
+ if(!Number.isInteger(M)||M<1||M>1000)return status('Nhập số lượt cấp nguyên từ 1 đến 1000.',true)
+ const width=Number($('width').value)
+ const code=solve.toString()+'\nonmessage=e=>{try{const result=solve(e.data.l,e.data.width,p=>postMessage({p}));postMessage({result})}catch(err){postMessage({error:err.message})}}'
+ const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'}))
+ try{worker=new Worker(u)}catch(e){return status('Trình duyệt chưa cho chạy mô phỏng. Mở file bằng Chrome hoặc Edge.',true)}
+ finally{URL.revokeObjectURL(u)}
+ const task=worker
+ status('Đang đọc bàn và thử các nước đổi…');$('stop').hidden=false
+ worker.onmessage=({data})=>{
+  if(worker!==task)return
+  if(data.p)return status('Đã xét '+data.p.turn+' lượt sâu · '+data.p.tested+' nước thử')
+  stop()
+  if(data.error)return status(data.error,true)
+  auto=data.result;auto.width=width
+  ref=findReport({...raw,moves:M})
+  if(ref){
+   try{
+    const sample=solve({...raw,moves:M},width,()=>{},ref.path)
+    if(Math.abs(sample.D2-ref.d2)<1e-10)report=sample
+   }catch(e){report=null}
+  }
+  selectRoute(!!report)
+
+ }
+ worker.onerror=e=>{if(worker===task){stop();status('Mô phỏng bị gián đoạn. '+(e.message||''),true)}}
+ worker.postMessage({l:{...raw,moves:M},width})
+}
+function symbol(v){return v===9?'K':v>=10?['','N','D','W','Q'][Math.floor(v/10)]+v%10:v||'·'}
+const tab=(headers,rows)=>'<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+function frame(i,playing=false){
+ if(!playing)pause()
+ if(!r)return
+ index=Math.max(0,Math.min(i,r.U||0))
+ const {W,H,steps}=r,s=index?steps[index-1]:r.initial,up=steps?.[index],letters='ABCDEFG'.slice(0,W).split('')
+ let html='<div></div>'+letters.map(v=>'<div class="axis">'+v+'</div>').join('')
+ for(let y=H-1;y>=0;y--){
+  html+='<div class="axis">'+(y+1)+'</div>'
+  for(let x=0;x<W;x++){
+   const k=y*W+x,v=s.board[k],hp=s.hp[k],source=k===up?.from,dest=k===up?.to
+   const val=hp?({100:'T',110:'V',120:'H',130:'B',140:'C',150:'J',160:'M',170:'L'})[v]+(s.hidden[k]<10?s.hidden[k]:(s.hidden[k]-18)%8+1):symbol(v)
+   html+='<div title="'+letters[x]+(y+1)+(hp?' · Dưới khóa là mã '+s.hidden[k]:'')+'" class="tile '+(v===9?'monkey':hp?'blocked':'c'+v%10)+(source?' from':dest?' to':'')+(y===2?' line':'')+'">'+val+'</div>'
+  }
+ }
+ $('board').style.gridTemplateColumns='18px repeat('+W+',minmax(0,1fr))';$('board').innerHTML=html
+ txt('legendLocks',s.hp.some(Boolean)?'Lớp khóa còn lại　'+s.hp.map((h,k)=>h?letters[k%W]+(1+Math.floor(k/W))+' × '+h:'').filter(Boolean).join(' · '):'')
+ $('prev').disabled=!index;$('next').disabled=!up
+ txt('saved','Đã cứu '+s.rescued+'/'+r.T)
+ txt('frame',index?'Sau lượt '+index+' · '+s.swap:'Bàn xuất phát')
+ const notes=$('waveNotes')
+ notes.innerHTML=up?'<b>Tiếp theo　'+up.swap+'</b> · Viền xanh → cam':r.U?'<b>Đã cứu đủ khỉ. Mô phỏng dừng trước đợt bù cuối.</b>':''
+ if(index){
+   if(!s.waves.length)notes.innerHTML+='<p>Đổi chỗ chuẩn bị, chưa ghép bộ.</p>'
+   s.waves.forEach((v,j)=>{notes.innerHTML+='<p><b>Đợt '+(j+1)+'</b> · '+v.normal+' hàng do ghép, '+v.extra+' do nổ, '+v.locks+' lớp khóa trên đường khỉ.'+(v.created.length?'<br>Tạo '+v.created.join(', '):'')+(v.fired.length?'<br>Kích hoạt '+v.fired.join(', '):'')+'</p>'})
+ }
+ txt('cursor','Số trái đã bù từng cột　'+s.cursors.map((v,x)=>letters[x]+' '+v).join(' · '))
+ $('layers').innerHTML=tab(['Lớp',...letters],r.layers.slice(0,500).map((row,k)=>[k+1,...row.map((v,x)=>'<span class="c'+v%10+'" style="display:block">'+symbol(v)+'</span>')]))+(r.L>500?'Hiện 500 lớp đầu.':'')
+ ;[...$('route').children].forEach((el,j)=>el.className=j+1===index?'active':'')
+}
+const catalog={"1":{"key":[1,5,1,3,16,false,[[9],[1],[2],[1],[1]],[[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1],[2],[3],[1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,2]],"d2":0.0743801652892562,"phase":"Vườn đầu tiên","goal":"Tập vuốt dọc một lần tại A4 → A3 để ghép ba trái và cứu khỉ. Bàn một cột giúp nhìn ngay quan hệ giữa bộ ghép và đường rơi.","tier":1,"wins":10,"total":10},"2":{"key":[4,5,2,3,10,false,[[9,9,1,1],[2,1,1,3],[2,3,3,2],[1,2,2,3],[2,3,2,2]],[[1,3,2,2],[2,3,3,3],[1,1,3,3],[1,2,2,1],[1,2,2,2],[2,2,2,3],[3,1,3,1],[1,3,1,3],[2,2,1,3],[2,2,1,2],[2,1,1,3],[1,1,3,1],[1,2,3,2],[2,3,2,2],[1,3,1,2],[2,1,3,1],[1,1,1,3],[3,2,3,2],[3,3,2,2],[3,2,1,3],[3,2,1,2],[3,1,3,3],[2,3,1,1],[1,1,1,1],[1,2,1,3],[3,3,3,2],[2,2,1,3],[1,2,1,3],[3,3,1,2],[3,2,3,1],[1,1,1,2],[2,2,2,1],[1,2,2,3],[3,1,3,1],[2,1,1,1],[1,1,1,1],[2,3,3,2],[3,1,3,3],[1,2,1,2],[1,1,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[7,11]],"d2":0.11080711354309165,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Tập nhận ra một bộ ghép có thể dọn phần dưới nhiều cột trong cùng lượt. Theo dõi cột A, B. Đường mẫu bắt đầu D2→D3.","tier":1,"wins":10,"total":11},"3":{"key":[5,5,2,3,12,false,[[1,9,9,2,2],[3,1,2,3,1],[2,3,1,2,1],[2,3,3,1,2],[3,1,3,2,2]],[[2,2,2,3,1],[3,1,1,1,1],[1,2,2,2,2],[1,3,3,2,1],[3,3,1,3,3],[3,2,1,1,3],[2,3,2,3,3],[3,2,1,2,2],[2,1,1,1,1],[1,3,3,3,2],[3,3,2,2,1],[2,2,3,3,1],[1,2,3,2,1],[3,2,1,3,2],[3,3,3,3,2],[1,2,2,3,3],[3,2,1,1,1],[1,3,2,1,2],[2,2,3,1,1],[2,2,2,2,3],[2,1,2,2,3],[3,2,3,3,1],[1,2,2,3,2],[3,3,1,3,2],[3,2,3,1,3],[3,2,2,3,3],[1,2,2,1,1],[3,2,2,1,3],[1,3,3,1,1],[3,2,2,2,2],[1,1,1,3,1],[3,2,3,3,2],[3,1,2,3,3],[1,2,2,3,3],[3,2,1,3,3],[3,1,1,2,3],[3,2,2,3,2],[3,1,3,1,3],[1,1,1,3,2],[1,3,3,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[1,2],[7,8]],"d2":0.1794871794871795,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Tập chọn nước dưới cột có khỉ và nhìn kết quả trước khi vuốt tiếp. Theo dõi cột B, C. Đường mẫu bắt đầu B1→C1.","tier":1,"wins":10,"total":10},"4":{"key":[5,5,2,3,11,false,[[2,9,3,9,2],[1,1,3,3,1],[3,3,1,1,2],[2,1,2,3,2],[2,1,2,2,3]],[[1,3,1,3,1],[2,2,3,3,3],[3,2,1,2,1],[3,2,1,2,2],[2,3,1,2,3],[3,2,1,3,2],[2,1,2,1,3],[3,3,3,1,2],[1,3,1,2,1],[2,2,2,3,3],[3,3,3,1,3],[2,2,2,1,3],[3,2,3,1,3],[1,3,2,1,1],[3,1,3,3,3],[3,3,1,3,1],[3,1,2,3,2],[2,1,1,3,3],[1,1,1,3,1],[2,2,3,3,1],[3,2,1,1,3],[1,3,1,2,2],[2,3,2,3,3],[1,3,1,1,1],[3,3,3,1,3],[2,1,1,2,1],[2,2,3,1,3],[2,1,3,3,2],[2,3,2,2,3],[2,2,1,1,2],[2,1,3,2,3],[3,2,3,3,1],[3,2,3,3,2],[3,3,3,1,3],[2,3,1,1,3],[1,1,1,2,1],[1,1,3,1,3],[1,2,2,3,3],[2,2,2,2,1],[1,1,3,3,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[14,19],[0,1]],"d2":0.19209039548022602,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu E3→E4.","tier":1,"wins":10,"total":10},"5":{"key":[5,5,2,3,12,false,[[2,1,9,9,1],[1,2,1,2,1],[1,1,3,1,3],[3,1,1,3,1],[3,2,2,3,2]],[[2,1,2,1,1],[3,2,1,2,2],[1,3,1,3,3],[3,2,2,1,1],[3,3,3,3,3],[1,2,2,2,3],[2,1,2,2,1],[1,3,1,2,3],[3,2,2,1,2],[2,3,1,3,1],[3,1,1,3,2],[2,1,1,1,1],[1,3,2,1,3],[1,1,2,3,3],[1,2,2,3,2],[3,3,2,2,2],[2,1,1,1,2],[2,1,2,3,1],[1,3,3,3,3],[1,2,1,2,3],[3,1,2,2,3],[2,3,3,1,3],[3,2,2,3,3],[2,3,2,1,2],[2,2,1,1,1],[3,1,3,3,1],[2,2,1,3,2],[1,2,1,2,3],[3,1,3,2,1],[2,3,3,2,1],[3,2,1,2,2],[1,3,3,2,3],[3,3,1,3,1],[1,3,2,1,2],[3,2,1,3,2],[1,2,1,1,1],[1,2,2,1,2],[2,3,2,1,2],[3,1,2,2,3],[3,1,3,2,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[8,13]],"d2":0.09138381201044386,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, D. Đường mẫu bắt đầu D2→D3.","tier":1,"wins":10,"total":10},"6":{"key":[5,5,3,3,13,false,[[9,2,9,9,2],[3,2,3,1,2],[1,3,3,1,1],[2,3,2,2,3],[3,2,1,2,3]],[[1,1,2,2,1],[1,2,3,2,2],[2,2,3,2,2],[2,2,2,1,3],[2,2,1,3,2],[3,3,2,2,2],[2,1,3,1,3],[1,2,2,1,3],[2,3,1,1,1],[1,3,1,2,1],[3,2,3,2,2],[3,1,2,3,3],[2,1,2,3,1],[1,1,3,1,1],[3,1,3,1,1],[2,3,3,3,1],[2,3,2,2,2],[2,2,1,1,3],[2,2,1,3,1],[3,2,3,1,1],[3,2,3,3,1],[3,1,2,2,3],[2,2,3,1,2],[2,1,3,3,2],[3,3,1,2,2],[1,1,2,2,1],[2,2,3,2,1],[2,3,2,3,3],[3,2,3,1,1],[3,3,1,1,3],[3,2,1,3,3],[3,2,1,2,3],[1,1,3,1,2],[1,1,1,1,2],[2,3,2,2,2],[3,1,3,3,1],[2,2,2,2,2],[2,2,1,1,1],[2,1,1,1,2],[1,2,3,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[6,7],[2,3]],"d2":0.1687979539641944,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện chia sự chú ý giữa nhiều cột sau mỗi lần trái rơi. Theo dõi cột A, C, D. Đường mẫu bắt đầu B2→C2.","tier":1,"wins":10,"total":10},"7":{"key":[5,6,2,3,13,false,[[2,9,9,1,3],[3,1,2,3,2],[3,1,1,3,1],[2,3,3,2,2],[1,3,2,3,3],[3,1,3,1,3]],[[2,3,3,2,1],[3,3,1,1,3],[1,3,1,2,2],[2,2,3,1,3],[1,2,1,3,3],[2,3,2,1,3],[1,1,3,1,2],[3,2,1,2,1],[1,1,3,3,3],[3,1,2,3,2],[1,1,2,2,1],[2,1,2,1,3],[2,3,3,2,1],[1,2,2,1,2],[3,1,2,1,2],[2,3,2,3,3],[2,2,2,3,2],[3,2,3,2,3],[3,2,2,3,3],[2,1,3,3,3],[2,3,1,2,3],[3,1,1,2,3],[1,3,2,3,1],[3,1,1,3,1],[1,2,2,1,1],[3,3,2,1,1],[3,3,2,1,3],[3,2,2,2,2],[2,3,1,3,1],[2,3,1,2,2],[2,1,2,1,2],[3,3,3,2,2],[3,3,3,3,1],[2,1,3,1,3],[3,1,2,3,2],[2,1,1,1,3],[3,3,2,1,3],[3,1,1,3,1],[3,2,2,3,3],[2,3,2,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[7,12]],"d2":0.08894878706199459,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột B, C. Đường mẫu bắt đầu C2→C3.","tier":1,"wins":10,"total":10},"8":{"key":[6,5,2,3,10,false,[[1,3,9,1,9,1],[3,1,1,2,1,1],[3,1,3,3,1,3],[1,2,1,3,3,1],[3,1,2,1,3,2]],[[1,1,3,3,2,3],[3,3,2,1,1,2],[1,2,1,1,3,2],[1,1,3,2,1,1],[1,2,1,3,2,1],[2,2,2,2,1,1],[2,1,1,2,3,2],[1,3,3,3,1,2],[1,2,3,1,1,3],[1,3,2,2,2,3],[3,3,2,2,2,2],[1,3,3,2,1,1],[2,1,1,2,1,1],[1,2,2,3,1,2],[3,3,3,2,1,1],[3,3,2,3,3,3],[2,1,1,1,1,1],[1,2,1,1,3,2],[1,3,3,2,2,2],[1,1,3,3,1,1],[1,2,1,3,2,3],[2,2,2,1,1,2],[1,3,2,2,2,2],[2,2,1,2,3,3],[2,1,1,1,3,3],[2,1,1,3,1,3],[2,2,2,1,3,3],[3,3,1,3,1,3],[2,2,3,3,3,1],[2,1,1,1,3,1],[3,1,1,2,3,2],[1,1,1,2,2,3],[1,1,2,2,2,2],[3,1,1,3,1,3],[1,3,2,2,2,2],[2,1,3,2,3,1],[2,3,3,2,2,1],[2,1,2,1,2,2],[2,1,3,1,1,1],[2,2,3,3,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[2,8],[2,8]],"d2":0.19575113808801214,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, E. Đường mẫu bắt đầu C1→C2.","tier":1,"wins":10,"total":11},"9":{"key":[6,6,3,3,14,false,[[2,3,9,3,9,9],[3,3,2,2,1,3],[3,2,2,3,2,3],[2,1,3,2,3,1],[1,1,3,1,2,3],[3,2,2,1,2,3]],[[1,3,2,1,3,1],[1,3,3,2,1,1],[1,3,2,2,1,3],[3,3,3,3,1,1],[1,2,2,1,2,2],[2,2,1,3,1,2],[2,1,1,3,3,1],[2,3,1,1,2,2],[1,1,1,1,1,1],[3,2,2,2,1,1],[3,2,2,1,3,1],[2,3,3,2,3,1],[1,1,2,1,3,3],[1,1,2,3,1,3],[1,3,3,2,1,1],[1,2,2,1,1,3],[2,2,3,2,3,2],[1,1,2,1,2,2],[3,1,3,3,3,2],[1,1,3,2,2,2],[1,3,1,2,3,1],[2,3,2,2,3,3],[2,3,1,1,3,1],[2,2,1,1,2,2],[1,1,2,1,3,3],[3,1,2,1,1,2],[2,1,2,2,2,2],[1,2,1,1,1,1],[3,3,1,1,1,1],[2,3,1,1,3,1],[2,1,3,1,1,2],[1,1,3,3,2,2],[2,3,3,3,1,1],[3,2,2,2,3,1],[3,3,2,1,3,1],[1,3,3,1,3,2],[2,3,1,2,1,2],[1,2,2,3,3,1],[2,1,3,1,2,1],[1,3,3,1,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[16,17],[4,5]],"d2":0.15588235294117647,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện chia sự chú ý giữa nhiều cột sau mỗi lần trái rơi. Theo dõi cột C, E, F. Đường mẫu bắt đầu E3→F3.","tier":1,"wins":10,"total":10},"10":{"key":[5,5,2,3,12,false,[[2,1,9,9,1],[3,2,2,1,1],[2,3,1,1,2],[2,2,1,2,1],[3,2,3,3,2]],[[1,2,3,1,3],[1,1,2,1,3],[1,3,1,1,3],[3,2,2,1,3],[1,3,1,3,3],[1,2,2,3,3],[2,1,2,1,3],[3,3,1,3,3],[3,1,1,3,1],[1,1,3,1,3],[2,1,3,3,3],[2,2,2,1,1],[3,1,1,2,2],[2,2,3,1,2],[1,2,1,2,1],[2,2,3,3,3],[1,2,2,2,2],[2,3,3,1,1],[3,1,3,3,2],[2,2,3,2,1],[2,3,1,3,1],[1,1,2,1,2],[2,3,3,1,1],[1,1,3,1,1],[1,1,3,1,1],[1,1,1,2,1],[1,2,2,1,1],[3,1,2,2,2],[3,3,1,1,2],[3,3,2,2,1],[1,1,2,3,3],[1,3,1,2,1],[2,3,2,3,1],[1,1,2,2,1],[2,1,2,2,1],[2,3,2,2,1],[3,2,3,1,3],[3,3,2,2,3],[1,1,1,3,3],[1,3,2,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[11,16]],"d2":0.09433962264150944,"phase":"Vườn đầu tiên","goal":"Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, D. Đường mẫu bắt đầu B3→B4.","tier":1,"wins":10,"total":10},"11":{"key":[5,5,2,3,6,false,[[1,9,3,9,2],[1,1,13,1,1],[3,3,2,3,1],[2,3,3,1,3],[3,1,1,2,1]],[[1,2,1,2,3],[1,1,2,2,3],[1,3,3,3,3],[1,3,1,1,1],[3,2,1,1,2],[2,3,2,1,1],[3,3,1,3,1],[3,1,2,3,2],[2,1,1,2,1],[3,3,3,3,2],[1,1,1,3,3],[1,3,3,2,3],[1,1,2,1,3],[2,2,3,2,2],[3,3,3,2,3],[2,3,1,2,1],[3,1,2,3,3],[2,3,3,1,3],[2,2,2,3,1],[3,1,2,2,3],[3,2,2,1,3],[3,1,2,2,2],[2,1,1,1,1],[1,3,3,1,3],[1,1,1,2,2],[2,3,3,3,2],[2,3,1,1,3],[1,2,2,3,3],[1,2,1,1,1],[1,2,1,1,3],[2,2,2,1,3],[1,3,1,2,1],[3,1,1,3,1],[3,3,1,2,2],[2,2,2,1,3],[3,2,3,2,1],[3,1,2,3,1],[2,2,2,2,2],[3,3,3,1,1],[2,3,2,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,4],[6,7]],"d2":0.2976190476190476,"phase":"Suối băng","goal":"Vận dụng. Đưa băng đến C4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu D1→E1.","tier":3,"wins":10,"total":12},"12":{"key":[5,6,2,3,9,false,[[1,1,9,9,3],[1,3,2,3,1],[3,1,2,2,1],[2,1,1,13,3],[1,3,2,3,3],[3,2,2,3,2]],[[1,3,1,3,1],[2,3,2,1,1],[3,1,2,3,2],[3,2,3,3,3],[2,2,3,1,1],[3,1,3,2,3],[1,1,1,1,3],[1,2,3,1,3],[3,1,1,3,2],[3,2,3,3,1],[3,1,1,3,1],[2,3,3,3,2],[3,3,3,2,1],[1,3,3,3,1],[1,2,2,2,2],[3,3,3,3,3],[2,3,1,3,1],[1,1,2,2,2],[3,2,3,2,1],[2,1,1,3,1],[3,3,3,2,3],[3,1,3,2,2],[1,2,2,1,2],[2,1,3,3,1],[3,1,2,1,1],[2,1,3,1,1],[1,2,1,3,3],[1,2,3,3,1],[2,2,1,3,3],[1,2,1,1,1],[3,2,1,3,1],[1,3,2,3,2],[3,3,3,1,1],[2,2,2,2,1],[1,1,1,3,1],[3,2,2,1,1],[1,1,1,1,3],[1,3,3,2,3],[1,3,2,3,3],[1,1,2,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,4],[5,6]],"d2":0.24024024024024027,"phase":"Suối băng","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D. Đường mẫu bắt đầu D1→E1.","tier":3,"wins":10,"total":11},"13":{"key":[5,5,2,3,6,false,[[2,9,9,2,2],[1,1,3,3,1],[13,1,3,1,13],[2,2,1,1,3],[1,1,3,3,2]],[[3,1,3,3,1],[3,1,3,3,2],[2,2,2,1,2],[2,3,3,1,2],[1,2,3,1,3],[3,2,3,1,2],[3,2,2,2,2],[2,2,1,3,2],[2,3,1,1,3],[3,3,3,2,3],[1,3,3,2,2],[3,2,3,3,1],[3,3,2,2,2],[2,2,2,2,2],[3,2,3,2,2],[1,1,3,1,2],[1,2,2,2,2],[1,2,1,1,3],[2,3,3,3,3],[3,3,1,3,3],[2,3,3,1,3],[2,1,3,1,3],[3,2,2,2,1],[3,1,1,1,3],[3,1,1,1,3],[2,1,1,1,3],[1,3,1,3,1],[3,3,1,3,1],[1,2,1,1,3],[3,1,2,3,3],[1,3,3,2,3],[1,1,1,1,1],[2,2,1,3,3],[3,2,1,1,2],[1,2,1,1,2],[2,3,2,3,3],[1,3,2,1,2],[1,1,3,3,3],[3,1,1,3,3],[3,1,2,2,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[7,12]],"d2":0.18787250583052606,"phase":"Suối băng","goal":"Luyện tập. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C. Đường mẫu bắt đầu C2→C3.","tier":2,"wins":10,"total":10},"14":{"key":[6,6,2,4,14,false,[[2,9,3,4,9,1],[4,4,13,1,4,2],[4,1,1,3,1,4],[1,1,4,3,13,4],[4,4,1,1,2,2],[2,3,2,4,1,2]],[[2,4,3,1,2,4],[2,3,2,1,2,2],[4,4,1,1,1,2],[2,3,2,3,2,3],[3,2,3,4,3,4],[1,2,4,3,3,4],[1,3,4,1,4,2],[4,3,3,1,4,1],[2,4,2,1,3,2],[3,3,3,4,2,4],[1,4,3,1,3,1],[4,3,2,4,2,2],[3,3,3,1,1,1],[3,4,4,4,4,2],[1,4,1,3,4,3],[3,1,1,2,2,1],[4,3,2,3,1,3],[1,2,1,4,2,2],[4,2,1,2,4,2],[3,4,2,4,4,3],[4,2,3,3,2,3],[4,3,3,2,3,4],[2,1,2,3,3,4],[2,1,4,2,1,1],[1,3,2,2,2,3],[1,2,1,4,2,2],[4,3,2,1,2,2],[2,4,2,1,3,2],[3,3,4,2,1,1],[4,4,2,3,1,3],[3,3,2,2,4,2],[3,4,3,2,4,4],[4,4,2,3,4,1],[2,2,3,3,1,4],[2,3,4,2,4,4],[2,4,4,1,2,3],[3,1,2,4,4,2],[3,2,4,4,4,3],[4,3,4,1,4,3],[4,3,2,1,2,4]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[28,29],[9,10],[13,14]],"d2":0.23435436190955403,"phase":"Suối băng","goal":"Vận dụng. Đưa băng đến C5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu E5→F5.","tier":3,"wins":10,"total":16},"15":{"key":[6,6,3,3,11,false,[[3,9,2,9,3,9],[1,2,2,3,1,3],[3,3,1,3,13,1],[2,3,13,2,2,3],[13,1,3,2,3,3],[2,2,1,1,3,1]],[[3,3,2,1,3,1],[1,2,1,1,2,1],[3,3,3,3,1,3],[1,3,2,1,2,2],[3,1,1,3,2,2],[1,1,1,3,2,1],[3,2,3,3,1,2],[2,2,3,2,2,1],[1,1,1,1,3,1],[2,1,1,3,2,2],[2,1,2,1,1,2],[2,1,3,1,1,3],[3,3,1,3,3,1],[1,3,2,3,2,1],[3,1,1,2,3,3],[3,2,3,2,3,1],[3,2,3,2,1,1],[2,1,1,2,3,1],[2,2,2,1,2,2],[2,3,1,3,3,3],[1,2,2,2,2,3],[1,2,1,1,3,1],[1,2,3,1,3,3],[3,2,2,1,1,2],[3,1,2,3,3,3],[3,1,3,2,3,1],[1,1,3,2,3,2],[2,3,1,2,2,2],[3,2,1,3,1,3],[3,3,1,3,1,2],[1,2,3,2,2,2],[3,1,3,3,1,1],[2,2,2,1,1,2],[2,2,3,1,3,1],[2,2,3,2,1,1],[2,3,1,1,2,3],[1,1,1,2,3,2],[1,3,2,2,1,1],[1,3,3,2,1,3],[2,3,1,2,3,1]],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[19,20],[4,5],[2,3]],"d2":0.2792457589708015,"phase":"Suối băng","goal":"Vận dụng. Đưa băng đến E4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu B4→C4.","tier":3,"wins":10,"total":10},"16":{"key":[5,6,2,3,7,false,[[2,9,9,1,3],[1,2,3,2,1],[3,3,2,1,2],[2,3,1,2,1],[1,13,1,13,3],[1,3,2,2,3]],[[3,1,1,3,1],[1,2,3,1,2],[2,3,3,1,1],[2,3,3,1,2],[3,1,3,1,2],[3,3,2,2,1],[3,3,2,2,1],[2,2,2,2,1],[3,1,1,1,2],[2,1,1,1,1],[3,2,2,2,2],[1,2,1,1,3],[3,1,1,1,2],[1,1,2,3,3],[3,3,3,1,2],[3,3,1,2,1],[1,2,1,2,1],[2,1,3,3,3],[2,2,3,3,2],[2,1,2,2,3],[2,1,1,3,2],[2,1,3,3,2],[1,2,3,1,2],[3,2,1,3,3],[2,1,3,3,2],[1,1,1,3,2],[3,1,2,2,3],[2,3,1,1,3],[3,2,1,1,3],[2,3,1,1,1],[2,2,1,3,3],[2,2,2,3,2],[1,1,3,3,1],[2,2,1,3,2],[3,2,1,1,2],[3,1,3,1,1],[2,1,1,1,1],[3,3,1,3,3],[3,2,1,3,2],[3,1,3,3,1]],[0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[17,18],[1,6]],"d2":0.29540481400437635,"phase":"Suối băng","goal":"Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C. Đường mẫu bắt đầu C4→D4.","tier":3,"wins":10,"total":12},"17":{"key":[6,6,2,3,6,false,[[1,2,9,1,9,3],[3,2,2,3,2,2],[1,3,13,13,1,3],[1,1,2,2,1,1],[2,13,1,1,13,2],[2,3,2,1,1,2]],[[3,2,1,2,2,1],[1,1,3,3,1,2],[2,3,1,2,1,1],[1,3,3,2,1,3],[1,1,2,3,3,3],[1,3,2,1,3,2],[3,1,3,2,1,1],[1,1,3,1,1,2],[3,2,1,3,2,2],[2,3,1,2,2,3],[3,2,2,3,3,2],[3,2,2,1,3,3],[3,1,1,1,3,2],[3,3,1,2,2,1],[1,3,1,1,3,3],[3,2,2,1,1,2],[3,2,2,1,2,3],[3,1,2,3,3,3],[3,1,2,2,2,3],[2,2,3,2,1,1],[3,2,1,2,2,3],[2,2,2,1,2,2],[3,3,1,3,2,2],[1,3,3,1,1,2],[3,3,3,3,2,3],[3,3,2,1,3,2],[3,2,3,2,3,2],[3,2,1,2,3,1],[2,1,1,2,1,1],[1,2,1,2,3,2],[2,1,2,1,3,2],[3,3,3,2,1,2],[1,1,3,3,1,1],[2,1,2,2,3,1],[1,1,2,2,3,2],[1,2,1,3,2,1],[2,1,2,2,1,2],[2,2,1,2,2,3],[1,1,3,1,1,1],[2,2,3,1,2,2]],[0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[9,15],[7,8]],"d2":0.3446244477172312,"phase":"Suối băng","goal":"Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu D2→D3.","tier":4,"wins":9,"total":14},"18":{"key":[5,6,2,4,11,false,[[3,9,4,9,4],[3,4,3,2,1],[1,3,3,1,3],[4,1,13,1,1],[3,2,13,13,4],[3,2,1,2,4]],[[4,4,3,4,4],[1,2,1,2,3],[3,4,3,3,4],[1,3,3,4,3],[4,1,3,4,1],[2,4,2,2,2],[2,1,2,2,4],[2,1,1,1,3],[4,2,3,1,2],[3,3,4,4,4],[1,1,4,3,3],[2,3,4,1,1],[4,2,3,1,3],[1,4,3,4,1],[2,3,2,1,3],[1,3,3,3,3],[4,1,1,4,3],[1,2,1,2,2],[1,4,2,3,4],[1,2,1,4,3],[4,2,2,2,1],[3,2,1,3,3],[3,2,2,3,1],[3,3,3,4,3],[3,4,1,4,3],[1,1,4,2,3],[2,3,3,4,4],[1,1,3,1,1],[1,1,3,2,2],[3,4,3,3,2],[2,2,1,2,1],[3,2,3,1,1],[2,3,1,3,3],[2,4,4,2,2],[2,1,3,3,3],[3,2,1,2,1],[4,1,3,3,2],[4,3,3,4,1],[2,1,1,4,4],[4,4,1,3,3]],[0,0,0,0,0,0,0,0,0,2,4,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[23,24],[11,12],[6,7],[1,6]],"d2":0.3566121842496285,"phase":"Suối băng","goal":"Thử thách. Đưa băng đến D2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D. Đường mẫu bắt đầu D5→E5.","tier":4,"wins":10,"total":14},"19":{"key":[6,7,3,4,15,false,[[9,4,3,9,4,9],[1,1,3,2,2,3],[1,3,1,4,4,2],[4,1,3,1,3,3],[2,1,4,13,1,13],[13,3,2,4,4,2],[1,3,1,4,3,1]],[[1,4,1,1,2,3],[2,1,4,3,3,2],[3,1,3,1,1,3],[4,2,4,3,1,3],[3,2,4,3,3,1],[2,4,3,1,1,1],[1,2,1,3,4,1],[1,2,4,2,2,4],[4,3,1,4,1,2],[4,1,4,1,1,1],[1,4,1,3,3,1],[3,4,2,4,4,1],[3,1,4,4,1,4],[1,3,2,2,1,3],[2,1,2,2,4,1],[4,2,1,1,1,2],[4,3,4,4,2,4],[1,4,3,1,1,2],[2,2,3,2,4,3],[2,1,1,4,2,2],[4,1,3,4,1,4],[4,4,4,4,3,3],[3,4,1,2,3,4],[4,3,1,4,1,2],[1,3,2,3,4,4],[1,3,1,4,1,1],[3,1,4,3,3,2],[4,2,4,3,4,1],[2,3,2,4,4,3],[1,3,1,1,2,4],[2,4,3,3,4,1],[4,2,3,2,3,2],[2,3,4,3,1,2],[3,4,4,1,4,3],[4,2,1,1,3,2],[2,1,1,3,2,3],[3,4,3,4,1,1],[1,2,3,4,4,2],[1,1,3,3,2,2],[3,4,3,1,2,2]],[0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,3,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[26,32],[14,15],[15,21],[15,21],[2,8]],"d2":0.3365983971504898,"phase":"Suối băng","goal":"Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu C5→C6.","tier":4,"wins":9,"total":16},"20":{"key":[6,5,3,3,6,false,[[9,3,9,2,9,2],[2,1,2,1,3,2],[3,2,3,2,1,1],[2,2,3,12,13,3],[2,3,1,2,1,2]],[[2,1,1,1,2,3],[1,1,3,3,1,2],[1,2,2,2,2,1],[3,1,2,2,1,3],[1,1,3,3,1,1],[1,3,3,3,2,2],[2,2,1,2,2,1],[2,1,3,1,2,2],[2,1,3,1,1,1],[1,2,2,2,1,2],[3,3,3,1,2,3],[3,3,1,1,1,3],[2,1,2,1,1,2],[3,2,3,3,1,2],[2,3,3,1,1,3],[3,2,2,1,1,1],[2,2,1,1,1,3],[3,2,1,1,2,1],[2,2,1,3,1,3],[1,3,1,3,1,3],[3,1,3,1,3,1],[1,2,1,3,2,3],[1,1,2,3,2,2],[3,2,1,2,1,1],[1,2,3,1,2,3],[2,2,3,2,2,3],[2,3,2,1,1,2],[2,1,2,1,1,2],[1,1,2,2,1,3],[3,3,1,1,2,1],[3,1,3,1,1,2],[1,1,3,3,2,1],[3,1,1,1,3,1],[3,2,2,3,2,3],[3,2,2,2,3,1],[1,1,3,1,3,1],[1,3,2,1,1,1],[3,3,2,3,3,1],[2,3,2,2,3,3],[2,3,2,1,2,2]],[0,0,0,0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[19,20],[1,2],[1,7]],"d2":0.40974825923942154,"phase":"Suối băng","goal":"Thử thách. Đưa băng đến E2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E. Đường mẫu bắt đầu B4→C4.","tier":4,"wins":9,"total":16},"21":{"key":[6,6,2,3,6,false,[[9,3,1,1,9,1],[1,1,2,2,3,2],[2,1,2,2,3,1],[2,3,1,1,27,3],[3,2,2,3,3,1],[3,2,2,3,1,1]],[[1,1,1,1,1,3],[3,2,3,3,3,3],[1,2,1,3,1,2],[1,3,2,1,3,3],[1,1,3,1,1,1],[3,3,2,3,2,3],[3,1,3,1,1,1],[2,3,1,3,3,3],[1,3,3,1,1,2],[3,1,3,3,1,1],[1,2,1,1,1,2],[3,2,1,2,1,3],[1,3,2,2,2,1],[3,3,3,3,1,1],[1,1,2,2,3,2],[1,2,2,1,2,3],[1,1,1,3,2,1],[1,1,2,3,2,2],[3,3,1,2,3,3],[3,1,2,3,1,2],[2,3,2,1,2,2],[3,2,2,3,1,1],[1,1,1,3,1,3],[3,3,3,3,1,2],[1,1,1,3,2,2],[1,2,1,3,2,3],[1,1,3,3,2,1],[1,1,3,3,3,3],[1,3,2,2,1,3],[2,3,2,2,3,2],[2,1,2,3,1,3],[1,2,2,1,2,3],[1,2,2,2,2,2],[3,2,2,3,1,1],[2,1,3,3,1,1],[2,3,3,1,3,3],[1,2,2,3,3,3],[2,1,1,1,3,3],[3,2,1,2,1,3],[1,3,1,1,2,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[16,22],[6,7]],"d2":0.3005464480874317,"phase":"Đường sọc","goal":"Vận dụng. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, E. Đường mẫu bắt đầu E3→E4.","tier":3,"wins":9,"total":15},"22":{"key":[6,6,3,4,19,false,[[9,4,9,3,9,1],[3,2,2,1,2,1],[1,3,2,13,4,3],[4,1,3,3,1,4],[4,12,19,2,4,2],[1,4,1,2,2,4]],[[4,3,3,3,4,4],[3,4,4,2,3,3],[2,1,4,4,2,3],[2,3,3,2,3,2],[2,4,2,3,3,4],[2,1,4,3,4,2],[4,2,4,1,3,1],[1,4,1,1,3,4],[4,4,4,1,2,2],[1,4,3,1,4,2],[4,2,2,1,1,3],[4,4,1,1,1,1],[4,2,4,2,1,3],[4,1,3,3,4,4],[3,3,4,4,1,1],[4,2,2,4,1,3],[2,1,4,4,4,3],[1,2,2,1,2,4],[1,1,4,1,4,3],[4,3,1,2,1,3],[3,1,2,1,1,4],[3,3,3,4,1,2],[3,3,1,1,2,3],[4,3,2,4,2,4],[4,4,3,3,3,4],[3,4,1,1,2,4],[1,3,4,2,2,2],[2,3,3,2,3,1],[4,1,3,1,4,3],[2,3,3,2,4,3],[4,2,3,2,3,3],[1,1,1,4,4,1],[4,2,4,1,3,3],[1,1,1,1,1,3],[1,4,3,4,3,2],[4,4,4,3,1,1],[3,4,1,4,2,1],[2,2,2,4,3,2],[1,4,1,4,3,4],[2,1,1,4,4,1]],[0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[5,11],[10,11],[2,8]],"d2":0.18061115897227994,"phase":"Đường sọc","goal":"Luyện tập. Đưa mật ong đến B2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu F1→F2.","tier":2,"wins":10,"total":10},"23":{"key":[6,6,2,4,11,false,[[3,9,1,9,3,2],[4,1,1,2,2,4],[2,4,4,3,1,4],[3,3,4,1,12,2],[2,3,2,28,4,4],[1,1,3,1,3,4]],[[1,3,2,1,4,3],[2,2,3,1,2,2],[1,1,3,2,2,2],[1,2,4,2,1,4],[2,2,2,3,3,4],[2,4,3,2,1,2],[4,2,2,3,4,2],[4,4,1,3,4,2],[3,4,2,1,4,3],[3,1,2,4,1,3],[1,2,4,1,1,1],[4,3,4,1,1,3],[4,1,4,1,4,2],[2,1,3,1,4,1],[4,2,1,4,3,4],[3,4,2,1,2,2],[3,1,1,4,3,2],[4,4,2,3,1,3],[3,4,2,2,1,2],[3,4,3,2,2,2],[1,3,2,4,3,3],[1,2,1,1,3,1],[1,2,1,3,3,1],[1,1,4,4,4,1],[2,4,4,3,1,4],[2,1,2,1,3,4],[2,4,2,2,3,3],[4,4,2,1,4,1],[2,1,1,3,4,2],[1,2,2,4,4,2],[2,1,2,4,1,2],[4,1,1,2,4,1],[4,3,1,3,3,3],[4,4,2,1,4,1],[2,4,4,3,3,2],[4,2,1,1,2,4],[3,1,4,3,1,2],[3,1,4,4,4,4],[2,2,2,3,2,2],[2,4,3,4,1,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[2,8],[27,33],[8,9]],"d2":0.2773117874627683,"phase":"Đường sọc","goal":"Vận dụng. Đưa mật ong đến E3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu C1→C2.","tier":3,"wins":10,"total":13},"24":{"key":[6,5,3,3,4,false,[[9,3,2,9,3,9],[2,1,1,2,1,3],[2,2,1,1,3,2],[3,1,3,19,2,3],[2,2,3,1,2,2]],[[3,1,2,2,1,1],[3,3,2,3,2,3],[1,3,3,1,2,2],[3,1,2,2,2,1],[3,3,1,2,2,3],[3,2,2,2,3,1],[3,1,2,2,2,2],[2,3,3,1,3,1],[2,3,2,2,2,2],[1,2,1,2,1,1],[3,3,1,3,1,2],[2,1,2,3,2,3],[3,2,3,2,3,1],[1,2,3,3,3,2],[1,1,3,1,2,3],[3,2,3,1,1,2],[3,3,1,3,3,2],[3,1,1,3,2,1],[2,1,2,3,1,1],[2,3,2,3,1,1],[3,1,3,3,3,1],[3,1,2,1,3,1],[1,2,1,1,3,2],[2,1,1,3,1,2],[1,2,3,2,3,2],[3,2,2,2,3,1],[2,3,3,1,3,1],[2,3,2,1,1,3],[1,2,2,1,2,2],[1,2,3,3,1,2],[3,3,3,2,2,2],[1,2,1,3,1,3],[3,1,1,3,1,2],[1,1,2,3,2,2],[1,1,2,1,2,2],[1,1,2,3,2,3],[1,1,2,1,3,2],[1,2,3,2,3,2],[3,2,2,1,2,2],[3,3,1,2,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[11,17],[15,16]],"d2":0.391304347826087,"phase":"Đường sọc","goal":"Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu F2→F3.","tier":4,"wins":9,"total":18},"25":{"key":[6,7,3,4,11,false,[[9,2,1,9,9,4],[4,3,1,2,4,4],[13,2,3,2,1,1],[3,3,1,4,4,2],[3,1,3,1,19,4],[2,13,13,12,1,2],[2,2,4,1,4,2]],[[3,4,2,1,2,4],[4,2,1,3,2,1],[1,4,1,2,2,1],[3,1,2,4,3,3],[4,2,2,1,1,4],[4,1,1,4,4,3],[4,2,3,2,3,2],[4,2,2,2,1,2],[4,4,3,3,2,2],[3,4,4,1,4,3],[1,4,2,3,4,2],[1,2,1,1,3,4],[4,4,1,4,3,2],[4,3,2,2,2,3],[4,4,2,1,4,1],[3,2,4,1,4,2],[3,4,4,1,3,2],[1,1,2,4,1,2],[4,4,4,1,2,1],[3,1,1,2,2,1],[3,1,2,4,4,1],[1,3,3,2,2,2],[2,4,4,4,4,4],[1,1,3,2,4,1],[4,2,4,4,3,2],[2,1,4,1,4,4],[4,1,3,2,3,1],[1,3,1,2,4,2],[4,1,3,4,2,1],[3,4,2,1,4,4],[3,1,2,4,2,3],[2,1,3,2,4,2],[4,3,2,4,3,2],[4,4,3,2,4,1],[1,2,2,2,2,4],[4,2,3,4,1,1],[4,2,1,4,3,3],[1,1,3,2,1,3],[4,4,2,3,1,2],[3,3,1,1,1,1]],[0,0,0,0,0,0,0,0,2,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,4],[15,16],[9,15],[12,13]],"d2":0.35912482186268757,"phase":"Đường sọc","goal":"Thử thách. Đưa băng đến A5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu D1→E1.","tier":4,"wins":9,"total":18},"26":{"key":[6,6,3,3,6,false,[[1,9,3,9,3,9],[3,1,1,2,2,3],[1,2,3,1,2,2],[1,27,3,1,3,2],[2,3,2,20,1,1],[2,1,2,2,3,2]],[[1,3,3,2,1,3],[2,1,2,2,3,1],[3,1,3,2,2,2],[2,2,1,1,1,1],[2,1,3,1,1,3],[3,3,2,3,3,2],[2,3,2,1,1,1],[3,3,2,1,2,1],[3,1,2,3,1,1],[2,2,1,3,2,2],[1,3,1,3,1,2],[1,2,3,3,1,2],[2,2,3,2,1,1],[2,2,3,1,2,1],[1,3,3,2,1,2],[2,3,1,1,1,2],[2,3,3,1,2,1],[3,2,1,2,3,2],[2,2,3,1,2,2],[3,1,2,2,3,2],[3,3,1,2,2,1],[2,1,2,1,1,2],[1,1,3,3,2,3],[1,2,3,2,1,2],[3,3,2,2,1,1],[3,1,1,3,3,1],[1,2,3,1,2,3],[3,2,3,3,1,1],[3,1,3,1,1,3],[3,2,2,3,1,2],[2,3,2,2,1,3],[3,2,1,3,3,2],[3,3,2,2,3,3],[3,1,2,1,2,2],[2,3,1,3,2,1],[2,3,3,1,2,1],[2,1,2,1,2,2],[2,2,1,1,3,3],[3,3,2,1,3,3],[3,1,2,3,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[9,10],[0,6]],"d2":0.2937853107344633,"phase":"Đường sọc","goal":"Vận dụng. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D2→E2.","tier":3,"wins":10,"total":12},"27":{"key":[7,5,3,3,6,false,[[2,9,3,9,1,9,1],[1,1,3,3,2,1,2],[1,2,1,20,12,1,3],[3,3,13,1,2,2,3],[1,1,3,2,2,1,2]],[[1,3,1,2,1,3,2],[1,2,1,3,1,3,3],[1,2,1,3,2,3,3],[2,1,3,2,3,3,3],[3,3,3,2,1,3,3],[2,3,3,3,3,3,3],[2,2,1,1,1,3,1],[3,2,1,3,2,3,1],[3,3,1,2,3,2,1],[3,3,2,3,3,2,3],[1,1,2,3,1,3,1],[2,1,2,3,1,2,3],[1,2,3,1,1,3,2],[3,1,1,2,1,1,1],[3,3,1,3,1,2,1],[2,3,2,1,3,2,2],[3,2,2,2,3,2,1],[3,3,1,2,2,2,1],[1,1,3,1,3,3,1],[2,3,2,2,3,2,3],[3,1,1,1,1,3,3],[1,1,1,1,2,3,3],[2,3,1,1,1,2,1],[1,1,3,2,1,2,1],[1,1,1,1,3,2,2],[1,3,3,1,2,3,1],[3,1,1,3,1,2,3],[3,3,1,2,2,3,2],[3,3,3,1,1,2,3],[3,1,1,3,2,1,1],[1,1,2,3,3,2,3],[3,2,1,2,1,2,2],[1,3,1,1,3,1,1],[1,2,3,2,2,2,2],[3,1,1,3,3,1,2],[1,1,3,2,1,3,1],[1,2,1,2,1,1,2],[3,1,1,3,1,3,1],[2,1,1,3,2,1,3],[1,3,2,2,1,1,2]],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[6,13]],"d2":0.18953903051116103,"phase":"Đường sọc","goal":"Luyện tập. Đưa mật ong đến E3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu G1→G2.","tier":2,"wins":10,"total":13},"28":{"key":[6,7,2,4,8,false,[[2,2,9,1,9,3],[1,3,2,2,3,1],[2,4,4,3,4,3],[3,29,3,3,29,3],[4,1,1,13,3,12],[4,2,2,4,1,4],[1,1,2,1,4,4]],[[2,3,2,3,3,4],[3,4,2,4,3,4],[1,1,3,4,4,4],[3,2,4,3,1,3],[1,2,4,2,3,1],[4,4,1,4,4,2],[2,2,3,1,3,2],[3,4,1,2,2,2],[4,1,2,3,3,1],[4,4,3,3,3,2],[4,4,4,3,2,1],[4,2,4,2,1,1],[2,3,1,2,1,4],[1,4,4,3,1,1],[1,4,1,4,4,2],[1,3,3,2,4,4],[1,4,3,3,1,3],[3,4,2,1,1,3],[4,3,3,2,4,2],[2,3,1,1,3,4],[4,4,4,4,4,2],[2,1,1,2,3,2],[2,1,4,4,4,1],[3,4,2,3,1,1],[1,3,3,3,3,4],[1,1,2,1,2,2],[1,1,1,4,1,1],[4,1,3,1,2,4],[4,1,2,1,1,3],[3,2,4,2,2,3],[3,1,4,1,4,3],[2,3,2,2,3,3],[2,1,3,4,3,1],[3,4,1,1,1,4],[4,1,4,3,1,3],[1,2,3,3,3,4],[3,1,1,3,2,4],[4,3,4,3,3,2],[4,3,1,2,3,1],[3,2,3,3,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[16,22],[2,3]],"d2":0.2562771777247861,"phase":"Đường sọc","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu E3→E4.","tier":3,"wins":8,"total":16},"29":{"key":[7,6,4,4,13,false,[[9,2,9,2,9,1,9],[1,4,2,3,2,3,1],[3,2,1,2,4,4,3],[1,12,2,13,2,3,3],[1,3,29,4,27,2,1],[2,3,2,4,4,1,1]],[[4,1,2,3,4,2,4],[3,1,3,1,3,3,2],[1,1,1,2,1,4,2],[1,3,4,4,2,4,2],[4,3,1,2,2,4,1],[1,2,4,1,2,3,1],[3,2,3,3,1,2,2],[4,1,1,2,3,4,4],[3,2,2,1,1,1,1],[4,2,4,1,4,3,3],[3,1,2,3,2,3,3],[4,3,2,1,3,1,4],[1,4,2,3,4,2,1],[3,3,3,4,2,4,1],[3,1,1,4,2,4,1],[1,1,4,4,3,3,1],[2,2,1,2,1,4,2],[3,4,1,1,1,4,1],[1,2,3,2,4,2,1],[3,4,2,4,1,2,2],[4,2,4,4,1,4,3],[1,3,3,2,3,4,1],[3,3,3,2,3,3,3],[2,2,4,2,3,4,4],[4,3,2,3,2,2,4],[1,4,2,2,4,3,3],[3,2,4,4,1,1,3],[3,4,2,3,1,3,3],[4,1,3,3,4,1,4],[2,1,1,3,2,4,2],[1,4,1,4,4,3,3],[3,1,2,3,4,4,1],[3,2,1,2,2,3,2],[1,4,3,2,4,2,2],[3,4,4,2,1,2,2],[4,1,1,3,2,2,3],[2,1,2,1,2,4,1],[4,2,1,2,2,3,2],[4,3,3,4,3,3,1],[3,4,1,2,4,1,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[21,28],[24,25]],"d2":0.16994528565975314,"phase":"Đường sọc","goal":"Luyện tập. Đưa băng đến D3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu A4→A5.","tier":2,"wins":9,"total":16},"30":{"key":[6,6,3,4,10,false,[[9,4,2,9,9,2],[4,1,2,3,1,3],[13,1,21,4,3,1],[1,2,2,4,4,13],[4,3,4,13,1,3],[3,4,1,2,3,1]],[[1,4,2,2,3,2],[1,3,1,4,1,1],[4,2,4,2,2,4],[4,3,2,1,3,3],[4,4,3,1,3,1],[2,3,4,3,2,4],[3,1,3,1,1,2],[2,4,4,3,1,3],[4,1,1,1,1,1],[2,3,4,3,2,3],[2,4,4,2,3,1],[2,1,3,3,2,2],[2,1,1,2,4,2],[1,1,4,2,3,1],[1,1,4,1,3,1],[3,1,3,2,3,2],[1,4,1,4,4,4],[3,3,4,4,3,2],[1,3,3,3,2,1],[4,3,3,2,3,4],[2,4,1,3,2,3],[2,1,1,3,1,1],[1,4,3,4,1,3],[2,1,1,3,4,3],[4,4,2,1,3,4],[2,4,3,3,4,3],[2,4,3,3,1,4],[4,1,4,2,3,2],[2,4,1,4,2,4],[2,3,1,3,2,3],[1,2,1,1,1,4],[3,1,4,4,4,2],[3,3,4,4,1,2],[1,1,1,3,2,4],[1,3,2,1,4,2],[4,2,2,4,1,4],[2,1,3,4,2,1],[2,4,3,1,2,4],[1,4,2,4,4,2],[3,3,4,3,4,2]],[0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[14,15],[2,8],[2,3],[7,8]],"d2":0.37874648289361007,"phase":"Đường sọc","goal":"Thử thách. Đưa băng đến A4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu C3→D3.","tier":4,"wins":10,"total":14},"31":{"key":[6,6,2,3,7,false,[[2,9,3,9,3,3],[3,3,1,2,1,1],[2,3,1,3,3,2],[3,1,15,1,2,2],[1,2,3,2,3,3],[1,2,3,1,2,1]],[[1,1,3,3,2,2],[1,3,3,2,1,3],[1,3,1,3,2,3],[3,1,2,1,3,3],[1,3,1,2,1,2],[2,2,1,3,3,2],[3,2,1,1,1,3],[1,1,3,3,3,3],[3,3,2,2,1,1],[3,2,1,3,1,1],[1,2,1,2,3,1],[2,1,1,3,2,2],[3,1,1,1,1,1],[1,1,3,2,1,2],[3,3,2,1,2,2],[3,3,1,1,1,3],[2,3,2,1,1,1],[3,1,2,3,2,2],[2,3,1,2,2,2],[3,3,2,1,2,2],[2,3,2,2,1,1],[3,1,1,3,3,3],[2,3,1,2,1,3],[3,2,2,1,3,1],[3,3,3,1,2,1],[1,1,1,3,1,1],[2,3,1,2,3,1],[1,2,3,2,3,1],[3,2,3,1,2,2],[1,1,1,1,1,2],[2,1,3,1,3,2],[2,1,1,3,1,2],[3,1,1,1,3,2],[1,1,2,1,1,2],[1,1,2,3,1,3],[1,3,3,3,2,3],[2,1,1,1,1,3],[3,1,1,1,2,3],[3,3,2,3,2,3],[3,1,1,2,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[19,20],[15,16]],"d2":0.2867307385971433,"phase":"Đầm thạch","goal":"Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D. Đường mẫu bắt đầu B4→C4.","tier":3,"wins":9,"total":16},"32":{"key":[6,7,2,4,11,false,[[4,9,2,4,9,4],[4,1,4,3,3,1],[2,3,2,1,4,1],[2,3,2,3,3,2],[1,15,3,2,4,3],[2,4,28,1,15,3],[2,4,2,2,3,1]],[[2,4,3,1,4,3],[1,4,2,2,4,4],[1,2,1,2,3,1],[2,3,4,2,2,3],[3,4,4,1,3,1],[4,4,4,2,2,4],[3,3,1,4,2,1],[3,2,4,1,4,1],[3,1,3,2,4,3],[4,2,2,1,4,1],[1,2,3,4,4,3],[1,4,1,3,2,1],[4,2,3,1,4,4],[2,3,2,4,1,2],[1,2,1,1,1,1],[3,4,4,3,4,2],[3,3,3,4,2,3],[1,2,4,1,3,3],[3,2,4,4,1,4],[3,2,4,4,1,4],[4,1,4,4,3,2],[3,4,3,3,3,4],[2,1,2,2,1,4],[1,4,2,3,4,2],[4,2,2,3,2,4],[4,1,3,1,2,2],[4,1,4,4,1,1],[2,2,3,2,4,3],[4,3,1,4,3,4],[1,3,4,1,1,2],[3,3,4,3,1,2],[2,2,3,1,4,1],[3,2,2,1,1,3],[3,1,2,2,1,3],[1,4,1,4,2,4],[3,4,1,1,4,4],[4,1,3,3,2,1],[1,3,3,2,1,3],[4,2,1,4,4,2],[3,3,4,1,4,4]],[0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[14,15],[20,26],[14,15],[8,14],[20,26]],"d2":0.4051035603086503,"phase":"Đầm thạch","goal":"Thử thách. Đưa thạch hồng đến E2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, E. Đường mẫu bắt đầu C3→D3.","tier":4,"wins":7,"total":18},"33":{"key":[6,6,2,4,10,false,[[3,9,4,3,9,1],[4,3,3,1,4,2],[1,1,2,2,3,4],[1,4,2,1,15,3],[4,3,1,19,3,4],[3,4,1,2,4,3]],[[2,3,1,2,1,2],[3,4,4,1,2,2],[3,2,3,1,2,4],[4,1,2,2,1,4],[1,4,4,3,3,4],[4,2,1,3,2,2],[1,4,2,3,2,4],[4,1,4,4,2,3],[4,1,3,1,4,3],[1,3,4,1,3,4],[4,3,3,1,1,1],[3,3,3,1,2,4],[2,1,3,2,4,4],[2,3,2,1,1,3],[1,4,1,3,4,1],[4,3,2,1,1,2],[3,1,2,1,3,2],[2,2,1,1,1,4],[4,4,1,4,4,4],[2,4,1,4,3,1],[3,2,4,2,1,4],[1,2,2,1,4,3],[4,2,1,4,3,4],[1,1,1,1,2,3],[3,4,1,1,1,2],[3,3,3,2,4,4],[2,4,3,2,4,2],[4,2,1,4,1,1],[1,2,2,3,4,2],[2,2,2,1,2,2],[2,4,3,3,2,1],[3,1,2,3,4,1],[3,4,2,4,4,4],[2,3,1,2,3,4],[3,2,2,3,4,3],[2,2,3,4,3,3],[2,1,1,2,1,4],[4,3,2,3,3,4],[2,3,3,1,2,3],[1,1,4,2,3,4]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[27,33],[6,7],[27,33]],"d2":0.30728376327769347,"phase":"Đầm thạch","goal":"Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E. Đường mẫu bắt đầu D5→D6.","tier":3,"wins":8,"total":17},"34":{"key":[7,6,3,4,6,false,[[1,9,3,9,4,9,1],[1,2,1,3,4,2,2],[2,4,2,4,1,2,2],[2,1,15,13,15,1,1],[3,2,4,3,3,2,2],[1,2,1,4,4,3,1]],[[4,3,3,4,4,4,4],[2,4,3,3,3,4,1],[4,4,2,1,4,3,4],[4,2,1,2,2,1,4],[3,1,1,3,1,3,3],[3,1,3,2,1,3,3],[1,4,2,3,4,2,4],[1,4,1,4,2,3,1],[3,2,3,4,2,4,2],[4,4,2,2,3,4,3],[1,1,1,1,4,4,1],[3,2,1,1,3,1,1],[3,1,1,2,1,4,2],[1,4,4,1,3,3,2],[1,2,4,3,4,2,3],[3,1,2,1,3,3,1],[3,1,2,1,3,4,3],[2,3,3,2,4,3,1],[4,3,2,2,4,1,3],[3,1,4,4,2,1,3],[1,4,4,3,1,2,3],[1,3,4,3,3,2,4],[4,1,2,4,4,3,2],[4,2,3,2,3,2,1],[1,1,4,1,1,1,4],[3,1,1,3,4,1,4],[4,1,2,2,4,1,3],[4,1,3,1,2,2,3],[4,2,4,3,3,3,1],[2,2,2,3,3,1,2],[2,4,3,2,1,1,1],[1,3,4,3,4,2,1],[2,3,3,1,1,2,1],[1,2,4,4,4,3,1],[4,1,2,3,2,2,2],[4,1,2,3,1,2,1],[4,3,1,2,3,3,1],[3,4,3,1,2,3,1],[2,1,1,3,1,3,3],[2,2,3,2,2,1,4]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[14,15],[2,9],[9,10],[11,12]],"d2":0.49430403621274993,"phase":"Đầm thạch","goal":"Thử thách. Đưa băng đến D3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu A3→B3.","tier":4,"wins":4,"total":26},"35":{"key":[7,6,3,4,19,false,[[2,9,9,3,3,9,2],[3,3,1,2,4,3,3],[1,2,3,20,2,2,4],[2,15,2,1,4,15,3],[2,4,4,13,1,2,1],[3,2,3,3,1,1,3]],[[2,3,1,4,3,3,2],[3,4,2,4,1,3,1],[2,3,3,3,3,3,1],[2,2,3,2,2,1,4],[1,2,1,2,1,3,2],[2,2,2,4,2,2,3],[3,1,3,1,1,4,3],[3,2,1,1,1,2,2],[3,1,2,1,1,3,1],[2,2,4,2,2,1,2],[3,1,3,2,2,1,2],[3,2,4,3,3,4,3],[3,4,4,4,4,1,2],[4,4,1,2,4,3,2],[3,2,4,1,1,3,3],[3,2,1,3,2,3,2],[4,1,3,2,3,4,1],[3,1,1,4,1,1,3],[1,4,2,1,2,4,1],[4,3,1,3,4,1,2],[2,2,1,4,2,2,3],[4,2,4,3,3,3,4],[2,3,3,3,3,3,3],[4,1,2,1,2,2,1],[1,2,4,3,2,3,2],[4,2,1,1,4,1,1],[3,1,1,2,3,4,4],[3,2,3,1,2,1,2],[1,2,3,4,3,4,4],[4,4,3,2,2,3,2],[3,1,1,1,4,3,3],[4,4,4,4,1,4,4],[4,3,2,4,2,1,1],[2,3,4,4,2,3,3],[4,3,2,2,2,3,4],[3,1,2,4,3,3,2],[1,1,1,1,4,1,4],[3,2,2,1,3,4,3],[3,1,4,2,2,3,1],[1,4,2,3,4,3,2]],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[0,1],[9,16],[11,18],[2,3]],"d2":0.24055478086717264,"phase":"Đầm thạch","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu A1→B1.","tier":3,"wins":10,"total":11},"36":{"key":[6,7,3,4,11,false,[[9,3,9,3,1,9],[2,2,3,4,3,3],[3,2,3,1,3,4],[4,4,2,20,4,2],[2,13,15,13,3,3],[2,2,3,2,15,1],[1,3,1,3,1,1]],[[3,2,3,3,2,3],[1,1,1,1,3,1],[3,3,3,4,1,3],[3,3,4,4,4,3],[4,3,3,3,4,2],[4,4,4,3,3,4],[4,1,4,1,2,3],[3,3,4,4,4,1],[1,2,2,1,2,2],[2,3,2,2,4,1],[1,1,1,3,3,3],[4,2,4,1,4,4],[3,2,4,1,3,2],[2,1,4,3,2,1],[1,3,1,1,4,3],[4,1,2,2,1,3],[4,4,1,3,2,3],[4,3,2,1,4,1],[4,1,3,4,2,2],[1,2,4,2,2,2],[4,1,3,1,3,3],[2,4,3,1,1,1],[1,1,3,4,1,1],[2,1,3,1,1,1],[2,4,1,2,1,2],[4,2,1,1,4,2],[1,2,1,2,4,4],[3,2,1,1,2,2],[2,3,2,1,3,4],[1,3,4,1,4,4],[2,3,2,4,3,2],[1,4,4,4,3,1],[2,3,2,2,4,1],[3,4,4,3,2,2],[1,3,4,1,3,1],[1,4,3,1,3,1],[1,4,2,3,4,2],[2,4,1,2,2,4],[4,4,1,3,4,1],[3,1,2,3,3,1]],[0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,4,4,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[7,8],[6,7],[27,28],[1,2]],"d2":0.34434697056653274,"phase":"Đầm thạch","goal":"Thử thách. Đưa thạch hồng đến C3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, F. Đường mẫu bắt đầu B2→C2.","tier":4,"wins":7,"total":22},"37":{"key":[7,6,4,4,12,false,[[1,9,9,1,9,9,1],[4,3,3,2,3,1,4],[1,4,4,2,2,3,4],[13,3,15,29,1,3,13],[3,3,2,2,15,2,4],[2,1,2,1,2,1,3]],[[2,3,1,4,3,4,4],[1,2,4,1,1,4,4],[2,2,1,2,4,1,3],[1,4,1,3,1,4,1],[3,3,2,2,3,1,2],[1,1,4,4,3,2,4],[3,3,2,2,3,4,4],[2,3,3,3,1,1,1],[2,1,1,2,1,3,3],[1,3,3,3,3,1,3],[1,4,4,3,2,2,3],[4,4,2,2,4,3,1],[3,1,3,2,2,3,3],[2,1,2,2,3,2,4],[4,2,1,3,4,3,4],[4,3,1,3,2,3,4],[4,1,3,3,2,1,4],[4,3,3,1,3,1,2],[1,4,4,1,2,3,3],[2,4,1,4,1,3,4],[1,1,2,2,4,4,2],[3,2,2,1,4,1,3],[4,2,3,2,1,4,2],[3,2,3,3,4,3,4],[4,3,2,4,4,4,1],[2,3,4,2,1,2,2],[4,2,2,4,3,2,4],[3,1,4,4,3,2,3],[1,2,3,3,2,3,1],[3,2,4,4,4,2,4],[1,1,4,3,1,2,2],[1,3,1,4,2,1,2],[1,1,2,2,2,2,4],[2,3,2,2,3,3,1],[4,3,3,3,3,3,1],[3,2,4,3,3,2,4],[2,3,2,2,1,4,1],[3,4,1,2,3,1,1],[4,1,1,3,3,2,3],[2,1,1,2,3,2,2]],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,2,0,3,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,17],[8,9],[15,16],[3,10]],"d2":0.33665899206958305,"phase":"Đầm thạch","goal":"Thử thách. Đưa thạch hồng đến C3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, C, E, F. Đường mẫu bắt đầu D2→D3.","tier":4,"wins":8,"total":17},"38":{"key":[6,7,2,4,7,false,[[1,1,3,9,9,1],[1,4,1,2,2,1],[4,2,3,4,1,4],[1,3,15,15,3,4],[3,29,3,2,28,1],[1,2,1,1,2,4],[1,2,1,4,3,2]],[[1,2,3,2,2,4],[1,4,4,1,2,3],[4,4,2,4,3,3],[3,1,2,3,2,1],[4,3,3,2,3,4],[4,1,1,3,1,4],[2,1,2,2,2,1],[2,1,2,3,4,3],[4,3,2,2,4,2],[4,2,1,4,3,3],[4,2,4,2,2,2],[3,3,3,1,1,2],[3,4,4,3,2,1],[3,1,3,4,2,4],[4,1,3,3,3,2],[4,4,4,1,4,2],[1,2,3,1,4,4],[3,4,3,4,3,3],[2,1,4,4,4,2],[2,1,3,4,2,1],[4,3,2,3,2,3],[4,2,3,3,2,4],[3,1,4,3,4,2],[1,3,2,1,1,3],[4,2,2,3,3,2],[2,3,2,3,1,3],[4,1,3,3,2,3],[3,2,2,2,4,2],[1,1,1,1,2,4],[3,4,4,1,3,2],[4,2,4,2,1,2],[1,2,2,2,3,4],[2,4,3,4,2,2],[3,4,2,4,3,2],[1,1,3,4,2,1],[1,2,2,2,4,3],[2,3,1,2,4,3],[3,2,2,3,2,4],[1,2,2,2,2,3],[3,3,3,4,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[13,19],[6,7],[8,9]],"d2":0.38735562310030397,"phase":"Đầm thạch","goal":"Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E. Đường mẫu bắt đầu B3→B4.","tier":4,"wins":7,"total":23},"39":{"key":[6,5,3,3,6,false,[[9,1,9,2,9,2],[2,1,2,3,3,2],[1,2,1,2,18,3],[15,15,1,3,3,1],[1,1,3,2,1,3]],[[3,3,3,2,2,1],[1,3,3,2,1,1],[1,2,2,3,2,1],[2,1,2,1,1,3],[3,3,1,2,1,1],[3,3,1,1,2,2],[2,3,2,2,1,2],[1,3,3,3,2,3],[1,3,3,3,3,1],[3,3,2,1,1,3],[1,3,1,2,2,1],[3,3,1,1,3,1],[2,3,1,1,2,2],[3,2,3,2,3,1],[3,2,2,1,3,1],[1,2,2,2,1,2],[3,1,2,3,3,1],[1,2,3,1,3,1],[3,3,3,2,2,1],[2,2,3,1,3,2],[2,2,1,3,1,2],[1,1,2,3,2,1],[2,3,2,2,3,3],[3,2,2,2,1,1],[1,2,1,1,2,3],[3,2,2,1,1,1],[2,1,1,1,3,2],[3,2,2,2,3,3],[2,1,3,1,2,2],[2,2,1,2,2,1],[2,2,2,3,2,3],[1,1,1,3,3,3],[2,3,2,3,3,3],[2,3,1,2,2,3],[2,2,3,3,2,3],[1,1,2,3,2,2],[3,2,1,3,1,2],[2,2,3,3,3,2],[3,2,3,1,3,3],[1,3,1,2,2,2]],[0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[1,2],[3,9]],"d2":0.3088235294117647,"phase":"Đầm thạch","goal":"Vận dụng. Đưa thạch hồng đến A2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E. Đường mẫu bắt đầu B1→C1.","tier":3,"wins":8,"total":18},"40":{"key":[6,6,3,3,6,false,[[1,9,2,9,2,9],[2,1,2,2,3,1],[3,2,1,16,2,2],[1,1,35,1,3,1],[3,2,1,1,2,2],[3,2,3,3,2,2]],[[3,1,1,3,3,3],[1,1,3,2,2,1],[2,3,1,2,3,1],[3,2,2,1,1,1],[1,1,2,2,3,2],[3,2,2,1,1,2],[1,2,2,2,3,1],[3,2,1,2,1,1],[3,2,3,1,3,2],[1,3,3,3,2,2],[1,2,1,2,2,2],[3,1,2,2,2,2],[3,2,2,3,2,1],[3,3,2,3,2,3],[3,2,1,2,3,1],[3,2,3,3,1,1],[1,1,2,3,1,3],[3,2,3,3,3,2],[1,3,3,2,2,1],[2,1,2,1,1,1],[2,2,2,2,3,3],[2,2,3,3,1,2],[1,1,1,2,2,3],[1,3,2,2,3,3],[2,3,2,2,1,2],[2,3,2,1,1,3],[1,2,1,1,1,3],[1,3,3,2,3,1],[2,2,2,3,3,3],[3,2,2,1,3,2],[1,3,2,1,1,1],[1,2,1,3,2,1],[3,3,3,3,3,3],[3,2,1,1,2,3],[3,2,3,3,1,1],[2,2,3,1,1,1],[3,1,2,1,2,2],[3,2,3,2,3,3],[3,1,1,1,2,2],[3,3,2,2,2,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[7,13],[0,1]],"d2":0.3076923076923077,"phase":"Đầm thạch","goal":"Vận dụng. Đưa rêu đến D4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B2→B3.","tier":3,"wins":10,"total":17},"41":{"key":[6,6,2,3,6,false,[[2,1,9,2,9,3],[1,3,2,2,1,2],[1,2,2,1,1,3],[2,1,36,3,2,2],[3,2,2,34,1,2],[2,1,3,1,2,3]],[[2,2,3,1,1,3],[3,3,2,1,1,2],[3,1,2,1,2,1],[2,1,2,2,3,1],[3,2,1,1,1,3],[3,3,2,1,1,1],[3,1,1,2,3,3],[2,3,2,3,1,1],[2,1,1,2,3,2],[2,3,2,3,3,1],[3,2,2,3,3,1],[2,1,3,1,1,2],[3,1,1,2,2,3],[1,3,2,3,3,3],[1,3,1,1,2,3],[2,2,2,3,3,3],[1,3,2,2,1,2],[2,2,3,3,2,1],[3,2,3,1,1,2],[3,2,3,3,2,2],[1,1,1,2,1,1],[3,3,3,3,1,2],[3,1,3,1,1,2],[2,2,3,3,3,3],[2,2,2,1,1,2],[1,1,3,2,2,2],[2,2,1,1,1,3],[1,3,2,2,1,3],[2,3,2,2,2,2],[1,1,1,1,3,2],[1,2,2,1,2,2],[3,2,2,2,2,1],[2,1,1,1,2,3],[1,2,3,3,2,1],[1,1,1,1,1,2],[3,2,3,2,3,1],[2,1,3,2,1,2],[3,2,3,1,3,2],[2,1,1,3,3,3],[2,2,2,1,2,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,11]],"d2":0.17880794701986755,"phase":"Vườn pháo hoa","goal":"Luyện tập. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu E2→F2.","tier":2,"wins":10,"total":12},"42":{"key":[6,7,3,3,6,false,[[9,2,1,9,9,2],[3,3,2,3,2,3],[1,1,3,2,2,1],[3,2,2,1,3,3],[1,34,2,3,36,2],[1,2,16,13,1,2],[3,2,3,1,1,3]],[[2,1,2,3,2,2],[3,3,3,2,3,3],[2,3,3,1,2,1],[3,3,3,1,2,3],[3,1,2,2,2,3],[1,2,2,3,1,1],[3,3,2,3,2,1],[2,3,1,2,3,2],[1,2,3,2,2,1],[1,1,1,3,1,3],[2,3,2,1,3,3],[1,3,3,2,3,1],[1,2,2,1,1,3],[1,3,2,3,3,1],[2,1,1,1,3,1],[3,3,3,2,1,3],[1,1,1,3,2,1],[2,3,1,3,1,2],[3,1,1,1,2,3],[2,3,2,3,2,1],[3,2,2,3,2,1],[1,1,1,3,1,2],[1,3,1,1,1,1],[2,3,2,1,3,1],[3,3,3,3,2,3],[1,1,1,1,1,1],[2,1,1,1,3,2],[3,3,3,2,2,3],[2,2,2,1,2,3],[3,1,1,2,1,2],[1,3,2,2,1,1],[2,3,1,1,1,1],[3,3,2,3,3,3],[3,3,1,2,1,2],[1,1,3,2,1,2],[1,1,2,3,2,1],[3,1,2,3,1,1],[1,3,2,3,2,1],[2,3,1,1,1,3],[3,2,1,2,2,2]],[0,0,0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,24],[13,19]],"d2":0.3228155339805825,"phase":"Vườn pháo hoa","goal":"Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu A4→A5.","tier":4,"wins":8,"total":15},"43":{"key":[6,7,2,4,7,false,[[2,9,2,9,2,4],[4,2,4,4,2,3],[4,2,2,4,4,3],[2,1,34,3,2,2],[2,28,1,16,2,1],[1,2,4,1,13,3],[3,2,1,3,2,2]],[[3,1,1,1,2,1],[3,3,2,3,4,2],[4,1,3,4,2,1],[3,1,1,2,3,1],[3,2,4,3,4,3],[1,2,4,3,4,1],[4,4,4,3,1,4],[3,1,1,1,3,4],[2,3,4,1,3,1],[3,3,4,2,3,3],[4,1,1,3,2,1],[4,2,3,3,2,4],[2,4,3,2,3,3],[4,4,4,4,1,1],[3,2,3,1,1,4],[4,1,3,3,1,4],[1,4,4,4,4,3],[2,4,2,4,4,3],[1,3,3,3,4,1],[2,2,2,3,2,1],[4,3,3,3,2,2],[1,3,3,1,1,2],[2,1,2,4,2,2],[1,2,1,1,1,4],[1,2,2,3,2,3],[1,4,4,1,3,2],[2,3,4,2,3,2],[1,3,4,1,3,1],[1,4,1,2,2,1],[1,4,4,2,2,3],[1,4,2,3,4,4],[1,1,3,3,1,4],[1,3,2,4,3,1],[3,2,1,1,4,3],[2,2,3,1,1,2],[1,3,2,3,4,4],[1,1,3,4,2,1],[1,4,3,3,2,4],[3,1,4,4,3,4],[4,3,2,4,2,4]],[0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[8,9],[1,7]],"d2":0.29069273268168294,"phase":"Vườn pháo hoa","goal":"Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D. Đường mẫu bắt đầu C2→D2.","tier":3,"wins":8,"total":17},"44":{"key":[7,7,3,4,20,false,[[9,3,3,9,1,9,4],[1,3,4,3,3,1,3],[3,2,2,4,3,1,2],[1,1,13,1,13,2,4],[2,15,3,4,4,16,1],[2,2,4,36,4,3,4],[1,4,3,4,2,4,3]],[[3,2,3,2,1,3,3],[2,1,2,2,3,3,4],[4,3,3,4,3,2,1],[2,1,1,4,3,4,4],[4,3,3,1,1,1,1],[4,1,2,2,4,4,3],[3,1,2,3,3,1,3],[2,1,2,4,3,2,2],[1,1,2,4,2,1,4],[1,4,4,2,4,3,1],[4,1,2,3,2,4,3],[2,3,2,3,1,3,3],[4,2,4,1,2,1,3],[4,2,1,1,4,3,3],[1,1,3,2,1,2,1],[1,4,2,3,2,4,4],[4,3,3,1,4,2,3],[1,4,1,3,4,3,1],[2,4,4,2,1,4,4],[2,3,1,4,2,3,2],[1,2,1,1,4,3,1],[2,4,2,2,4,2,3],[2,2,3,1,3,4,1],[1,2,4,1,1,3,2],[4,3,2,2,3,3,4],[1,1,3,4,3,4,3],[3,1,3,2,2,3,4],[3,2,4,1,2,3,4],[3,2,3,1,2,2,2],[4,3,1,2,4,1,2],[3,3,2,4,2,3,1],[2,4,1,3,2,2,2],[3,2,4,3,4,4,2],[4,2,2,1,1,2,2],[1,2,1,4,4,3,2],[4,2,1,1,4,2,1],[1,4,1,2,4,1,3],[4,4,2,1,1,1,4],[3,1,2,2,2,3,3],[1,1,4,1,1,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3,0,0,0,4,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,4],[18,25],[14,15],[1,2]],"d2":0.2218867924528302,"phase":"Vườn pháo hoa","goal":"Luyện tập. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu D1→E1.","tier":2,"wins":10,"total":12},"45":{"key":[6,6,2,4,16,false,[[4,9,1,1,9,3],[2,4,4,3,4,3],[1,4,3,2,2,4],[4,16,36,1,3,4],[1,4,4,1,4,13],[3,4,4,3,1,2]],[[4,3,3,4,3,4],[4,2,2,3,3,1],[2,4,2,1,2,2],[2,1,2,1,1,1],[4,2,4,4,4,4],[1,2,4,3,4,3],[4,4,3,1,1,2],[4,4,4,1,4,2],[2,2,3,3,1,4],[3,2,4,1,1,4],[1,2,2,2,1,4],[1,1,4,3,2,4],[2,2,4,3,2,3],[2,4,1,2,1,3],[1,4,2,2,3,3],[1,1,4,1,2,4],[4,1,3,1,1,4],[4,3,1,4,2,4],[2,4,4,1,2,3],[3,3,4,1,2,2],[2,4,3,3,4,1],[4,3,3,2,2,4],[4,1,3,1,3,2],[3,2,1,4,4,3],[2,2,1,1,2,3],[2,4,1,2,2,2],[3,2,4,2,2,4],[1,3,3,3,2,2],[2,1,2,1,1,3],[4,3,1,4,4,3],[4,4,4,1,2,3],[3,3,1,3,4,1],[1,3,4,2,4,2],[1,1,2,3,2,3],[4,4,2,1,1,4],[3,2,2,2,3,3],[3,1,1,3,1,3],[1,4,4,4,1,2],[4,2,3,1,2,1],[1,2,1,2,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[26,27],[15,21],[2,8]],"d2":0.2186548733559244,"phase":"Vườn pháo hoa","goal":"Luyện tập. Đưa băng đến F2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu C5→D5.","tier":2,"wins":10,"total":11},"46":{"key":[7,7,3,4,18,false,[[1,9,4,9,4,9,4],[1,1,4,3,1,3,1],[3,2,3,3,1,1,4],[3,16,2,1,2,15,1],[4,1,13,34,13,4,4],[4,3,3,4,4,1,3],[1,4,4,3,3,2,1]],[[4,1,3,1,1,2,4],[4,4,1,3,2,1,1],[4,2,3,2,2,3,2],[3,3,1,3,3,3,1],[1,3,4,2,3,2,1],[4,1,2,1,3,3,1],[2,3,4,2,4,4,4],[3,4,2,2,2,3,3],[1,1,4,3,3,4,1],[2,1,2,2,1,2,4],[1,2,3,4,3,2,3],[3,4,1,2,1,4,2],[3,3,3,3,1,1,1],[1,1,2,2,4,4,1],[2,2,2,4,1,3,1],[3,3,3,1,2,1,2],[4,4,2,4,3,1,1],[2,1,2,2,4,3,3],[1,3,4,4,1,2,3],[3,1,3,3,2,4,4],[3,1,1,4,1,3,3],[1,4,1,3,4,3,3],[2,1,3,2,1,2,3],[2,4,2,4,1,2,2],[1,3,4,2,2,3,4],[4,3,2,3,2,3,2],[1,3,4,3,3,2,2],[3,3,3,1,1,3,4],[3,1,3,3,1,1,3],[1,4,4,4,3,1,4],[4,1,4,4,4,2,3],[3,1,3,1,1,2,1],[1,2,4,4,2,3,3],[4,1,4,3,3,1,4],[4,3,4,2,2,4,3],[1,2,1,1,4,4,3],[1,2,1,4,4,4,3],[1,4,4,2,3,3,1],[3,2,3,1,2,1,1],[2,2,3,2,4,1,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,2,0,0,0,2,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,10],[2,3]],"d2":0.14024449403318132,"phase":"Vườn pháo hoa","goal":"Luyện tập. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu D1→D2.","tier":2,"wins":10,"total":14},"47":{"key":[7,6,3,4,13,false,[[3,9,2,9,4,9,1],[2,4,4,3,3,1,3],[4,4,3,2,2,3,1],[1,3,4,37,1,4,3],[1,2,16,3,4,15,1],[4,2,2,1,3,1,3]],[[2,2,1,2,1,2,1],[4,1,1,3,2,1,1],[4,3,2,3,1,3,1],[3,3,4,4,4,4,2],[2,2,2,3,1,1,1],[2,4,1,4,1,1,3],[3,2,3,3,1,3,2],[1,1,1,1,2,2,2],[4,1,3,1,1,4,4],[2,4,3,4,3,3,3],[4,4,2,4,4,4,4],[1,4,1,2,4,3,1],[1,3,2,1,2,3,4],[1,4,1,4,4,2,2],[1,1,3,2,2,3,1],[2,1,3,2,2,2,2],[1,1,4,3,2,3,3],[4,2,4,3,3,2,1],[4,3,2,3,2,3,2],[2,4,4,4,3,4,2],[2,1,2,3,1,4,1],[4,3,4,3,3,1,4],[1,1,3,3,1,3,2],[2,4,2,1,3,3,1],[4,3,3,3,3,2,2],[3,2,1,2,3,4,2],[4,2,3,1,3,3,4],[2,4,2,3,1,3,1],[1,4,2,3,2,2,3],[2,1,3,1,1,1,3],[1,2,1,1,4,2,4],[1,3,2,3,2,3,1],[4,1,4,4,4,2,4],[4,1,2,3,1,2,1],[2,1,2,1,4,3,2],[2,4,4,3,2,1,3],[3,3,4,3,4,3,2],[4,1,1,3,4,3,4],[1,3,4,1,2,3,1],[3,1,1,2,3,1,2]],[0,0,0,0,0,0,0,0,0,4,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[11,18],[16,23],[15,16],[9,10]],"d2":0.3052900794184951,"phase":"Vườn pháo hoa","goal":"Vận dụng. Đưa thạch hồng đến F2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu E2→E3.","tier":3,"wins":10,"total":17},"48":{"key":[6,8,3,4,20,false,[[9,1,9,2,9,1],[4,4,1,3,3,4],[1,2,4,2,2,3],[1,2,1,4,2,13],[2,4,28,1,1,2],[3,13,2,16,3,3],[4,3,1,4,36,2],[4,1,1,2,4,3]],[[1,3,3,3,1,3],[3,2,3,3,4,4],[3,4,3,4,2,1],[4,4,1,4,4,1],[2,1,3,2,3,2],[1,3,3,1,4,2],[2,3,3,3,2,2],[4,2,1,3,3,1],[4,3,1,1,2,4],[2,2,3,2,4,2],[2,1,4,1,3,3],[2,3,1,2,2,1],[2,3,2,4,4,4],[3,2,3,4,1,4],[4,2,1,2,1,2],[2,1,2,3,1,3],[3,4,1,4,1,3],[4,4,1,1,1,1],[4,1,4,4,2,2],[2,1,3,1,3,1],[4,1,2,2,3,4],[2,3,4,3,1,2],[4,2,4,4,3,4],[1,1,1,4,4,2],[4,2,3,2,1,1],[2,3,2,1,3,4],[2,2,1,1,2,1],[3,3,2,2,1,2],[3,1,4,3,2,1],[1,3,3,1,1,3],[2,3,1,2,2,2],[2,3,1,2,1,3],[4,3,2,2,2,1],[2,4,2,1,4,2],[3,3,1,3,3,1],[3,3,4,1,4,4],[2,3,4,4,2,3],[4,2,1,3,4,2],[2,1,2,3,3,2],[1,4,1,4,2,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[22,23],[3,4],[6,12],[8,14]],"d2":0.22518430262863953,"phase":"Vườn pháo hoa","goal":"Luyện tập. Đưa băng đến F5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E4→F4.","tier":2,"wins":10,"total":14},"49":{"key":[7,6,4,4,12,false,[[9,3,9,4,9,3,9],[1,2,2,1,3,2,1],[4,1,4,4,19,3,3],[1,4,37,2,2,13,4],[2,15,3,4,15,3,2],[4,1,1,3,1,2,2]],[[2,2,3,4,1,2,1],[3,2,1,3,4,1,1],[3,4,1,4,4,4,4],[2,1,2,1,1,1,2],[4,4,2,4,3,2,1],[4,4,2,3,1,3,1],[1,3,3,4,1,2,3],[3,4,2,4,2,3,2],[1,3,2,1,4,3,2],[3,2,1,4,3,2,2],[2,1,1,2,1,4,2],[4,4,1,1,4,1,2],[1,4,3,1,3,1,3],[3,1,2,2,4,2,3],[4,2,4,2,1,2,1],[2,3,2,3,2,1,3],[4,3,1,1,1,3,4],[4,2,3,2,2,3,2],[4,3,2,4,4,4,3],[2,2,2,3,2,2,1],[1,4,4,3,2,2,4],[2,1,1,3,1,3,2],[1,4,1,3,4,4,1],[1,2,1,4,4,2,4],[2,1,3,1,1,2,4],[3,2,1,4,1,1,3],[1,3,2,3,1,2,2],[3,4,1,4,3,1,2],[4,2,2,2,3,1,2],[2,3,2,3,4,1,4],[2,2,1,2,1,3,2],[3,3,2,4,1,4,3],[4,2,3,2,1,4,1],[2,1,2,2,1,1,4],[1,2,2,1,3,3,3],[3,2,3,2,3,1,4],[4,2,3,3,4,3,1],[1,4,3,1,2,4,2],[2,2,4,3,2,3,2],[3,1,3,4,1,3,4]],[0,0,0,0,0,0,0,0,1,0,0,3,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[14,21],[32,33],[3,10],[3,4],[1,8]],"d2":0.3741410027996946,"phase":"Vườn pháo hoa","goal":"Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu A3→A4.","tier":4,"wins":8,"total":15},"50":{"key":[7,6,4,3,10,false,[[9,1,9,3,9,3,9],[1,2,2,1,1,3,1],[3,1,1,36,3,2,1],[3,3,2,2,15,15,3],[1,3,2,18,1,3,3],[3,2,3,1,3,3,1]],[[1,2,3,3,2,3,1],[2,3,2,1,3,2,2],[1,2,1,2,2,2,1],[1,2,2,1,2,1,3],[1,2,2,1,3,2,1],[1,1,1,3,1,1,3],[3,1,2,1,1,1,3],[2,1,2,1,2,3,2],[2,1,3,3,2,2,1],[1,1,1,1,3,1,3],[2,1,3,3,1,1,3],[2,1,3,1,2,1,3],[1,3,2,3,3,3,2],[3,1,1,2,3,3,1],[2,3,3,1,1,3,2],[2,1,3,3,1,1,2],[1,2,2,3,3,1,2],[2,3,1,2,1,3,2],[3,2,3,1,3,2,3],[1,3,1,2,1,2,2],[2,1,3,2,2,1,2],[2,2,2,2,1,1,2],[1,2,2,2,2,2,2],[3,1,2,2,3,2,3],[1,3,1,2,1,1,3],[2,3,1,1,3,2,2],[2,2,3,1,1,2,2],[1,2,1,3,3,1,1],[2,1,1,3,2,3,3],[1,3,2,2,3,3,3],[3,2,3,2,1,3,2],[3,3,1,2,1,2,1],[1,3,1,3,1,1,2],[3,3,3,1,1,1,2],[1,1,3,1,2,3,1],[2,2,2,3,3,1,1],[2,1,1,2,2,2,2],[2,3,1,1,1,2,2],[1,1,1,2,3,3,1],[2,3,2,3,3,3,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[33,34],[6,13]],"d2":0.21234960910069753,"phase":"Vườn pháo hoa","goal":"Luyện tập. Đưa thạch hồng đến F3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu F5→G5.","tier":2,"wins":10,"total":11},"51":{"key":[7,6,3,4,8,false,[[4,9,3,9,1,9,1],[3,3,1,4,1,4,4],[2,4,3,1,3,3,1],[2,3,3,2,2,1,2],[4,20,1,10,2,3,1],[2,2,1,3,3,1,2]],[[4,3,2,2,2,3,2],[3,2,3,4,3,4,2],[3,2,4,3,1,3,4],[1,3,4,4,4,2,3],[3,1,1,1,2,2,4],[4,2,4,1,4,2,2],[4,2,3,2,3,3,1],[2,3,4,4,1,4,1],[2,4,3,4,3,4,2],[1,3,3,4,3,3,2],[4,2,1,4,3,1,4],[3,3,4,1,3,4,2],[1,1,3,1,1,2,3],[1,3,4,4,3,3,4],[1,2,1,1,2,3,1],[2,2,4,1,2,4,1],[1,3,2,3,2,1,1],[4,4,3,3,3,4,1],[3,1,3,1,4,2,3],[4,1,2,3,1,4,3],[1,3,1,3,1,3,4],[1,1,1,3,1,2,3],[2,4,4,2,1,1,4],[1,1,2,1,4,3,4],[1,4,4,4,4,2,2],[1,3,1,1,4,4,4],[3,3,1,4,1,4,3],[4,1,3,4,3,3,2],[3,3,1,3,1,4,1],[2,1,3,4,2,1,4],[3,1,2,2,1,2,2],[1,1,3,2,4,3,4],[3,3,1,2,1,1,2],[1,3,4,2,1,1,1],[4,1,1,4,4,1,1],[1,1,2,3,3,2,4],[3,3,1,2,2,3,2],[1,2,1,2,2,4,1],[3,2,2,3,3,1,4],[1,3,1,3,4,4,4]],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[24,31],[12,13],[0,7]],"d2":0.3422558957600483,"phase":"Cổng gỗ","goal":"Thử thách. Đưa thùng gỗ đến D2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D4→D5.","tier":4,"wins":9,"total":20},"52":{"key":[7,7,3,4,13,false,[[1,4,9,1,9,3,9],[4,4,1,2,3,4,2],[3,1,3,2,1,3,4],[2,4,3,3,2,2,10],[4,2,2,13,2,13,1],[4,2,15,2,4,4,2],[1,1,4,1,4,1,2]],[[4,3,3,3,2,2,3],[3,3,4,4,1,2,3],[3,4,3,1,2,1,1],[2,4,3,4,3,4,2],[4,3,4,3,2,1,3],[3,2,1,2,4,4,2],[3,3,3,4,3,1,1],[4,4,3,3,3,4,3],[2,1,1,4,4,1,4],[4,3,4,3,3,3,2],[1,1,4,2,3,4,3],[3,2,4,3,4,3,1],[1,1,3,4,1,3,2],[2,1,3,4,3,2,1],[3,4,2,3,3,3,1],[2,4,2,3,1,1,4],[2,1,3,2,1,4,2],[1,4,3,2,2,2,3],[4,3,3,3,1,3,2],[3,1,1,3,1,4,2],[1,2,1,1,2,1,2],[2,4,1,1,2,1,2],[3,4,1,1,2,2,2],[2,3,1,4,4,3,2],[1,2,1,4,3,4,1],[2,4,3,3,4,2,4],[3,1,4,3,3,4,3],[3,2,1,3,4,2,4],[1,3,1,3,1,1,4],[3,4,4,1,3,2,3],[4,1,4,1,4,2,2],[3,1,2,1,3,4,3],[1,2,3,2,1,3,1],[4,4,1,1,4,3,3],[4,3,2,1,4,3,3],[2,3,4,3,2,2,4],[2,1,4,2,3,4,4],[2,1,3,3,4,2,4],[4,2,4,4,3,1,3],[4,3,4,2,1,3,3]],[0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,4,0,2,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[24,31],[25,32],[17,18],[12,13],[9,16]],"d2":0.36928791855650855,"phase":"Cổng gỗ","goal":"Thử thách. Đưa thùng gỗ đến G4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột C, E, G. Đường mẫu bắt đầu D4→D5.","tier":4,"wins":4,"total":26},"53":{"key":[7,6,3,3,6,false,[[1,9,3,9,3,9,1],[2,1,2,1,2,1,2],[1,2,3,3,10,2,3],[1,3,3,26,3,2,3],[2,3,10,1,3,3,2],[3,2,3,2,2,3,1]],[[3,3,2,3,1,3,3],[1,3,3,3,2,2,2],[2,1,2,1,1,1,2],[3,3,3,2,1,3,2],[2,3,2,3,3,3,3],[1,2,2,3,1,1,1],[2,1,2,1,2,3,3],[3,3,2,2,1,1,3],[3,1,1,3,2,3,3],[3,3,2,3,1,2,1],[3,3,1,1,2,2,3],[1,3,2,3,2,1,3],[3,2,3,2,1,1,1],[1,3,2,1,1,3,3],[1,1,2,3,3,1,2],[1,2,2,3,2,3,3],[3,3,1,3,2,2,3],[3,3,3,1,1,1,1],[3,3,1,2,3,3,1],[3,3,3,1,1,2,3],[2,2,3,2,3,1,1],[1,2,2,1,2,2,3],[1,3,3,3,2,1,2],[2,3,3,3,1,3,1],[2,1,1,3,3,1,3],[2,2,3,3,2,3,2],[3,2,2,3,3,3,3],[1,2,1,2,1,1,2],[3,2,3,1,2,2,3],[1,3,2,1,2,3,1],[2,2,2,1,2,1,3],[1,3,3,1,1,2,3],[1,3,2,2,1,3,2],[3,1,3,3,2,3,1],[2,3,1,1,2,1,2],[1,2,2,1,2,1,1],[1,3,1,3,3,3,2],[1,2,2,3,1,2,3],[1,3,1,3,1,1,1],[3,3,1,3,3,2,1]],[0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,19],[10,17]],"d2":0.2992874109263658,"phase":"Cổng gỗ","goal":"Vận dụng. Đưa thùng gỗ đến E4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu E3→F3.","tier":3,"wins":9,"total":16},"54":{"key":[6,7,2,4,17,false,[[4,9,2,1,9,3],[3,15,3,4,2,3],[2,3,3,2,4,2],[3,27,2,1,4,3],[1,2,13,13,10,3],[3,3,4,3,1,1],[4,1,2,2,1,1]],[[1,3,1,2,3,1],[2,3,4,4,2,3],[4,1,3,3,4,3],[2,2,2,1,4,2],[1,4,4,1,2,3],[1,1,3,3,4,1],[2,4,3,3,4,4],[4,3,1,4,4,4],[1,3,1,4,3,2],[4,3,3,1,2,1],[2,2,1,2,2,2],[4,3,3,1,3,1],[1,2,4,3,2,1],[4,1,4,2,4,4],[2,3,1,2,3,1],[4,1,4,1,1,2],[1,2,2,1,1,3],[1,4,3,4,4,4],[4,3,2,2,4,3],[3,1,3,4,3,2],[1,3,1,3,2,1],[1,3,1,4,3,4],[2,3,2,3,3,3],[3,4,3,2,1,3],[3,1,2,1,1,2],[1,3,1,4,1,3],[1,3,3,3,3,3],[2,1,4,3,1,2],[4,4,2,3,3,3],[4,1,4,4,2,1],[1,4,4,4,4,1],[3,1,1,3,3,1],[3,1,4,2,3,1],[3,2,1,1,3,4],[2,4,4,4,3,3],[4,3,3,2,3,1],[4,1,1,2,4,2],[2,4,4,1,4,1],[2,3,2,1,3,1],[1,2,3,1,4,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[24,30],[24,25],[33,34],[26,27],[21,27],[2,8]],"d2":0.3536714828076363,"phase":"Cổng gỗ","goal":"Thử thách. Đưa thạch hồng đến B6 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, E. Đường mẫu bắt đầu A5→A6.","tier":4,"wins":7,"total":19},"55":{"key":[7,8,3,3,10,false,[[1,9,1,9,1,9,3],[1,2,3,1,3,1,2],[3,1,2,2,3,3,1],[2,1,2,10,1,2,2],[1,2,3,2,10,1,3],[3,13,1,15,1,13,3],[1,2,3,2,3,2,2],[1,2,1,2,2,3,2]],[[2,3,1,1,3,1,2],[3,3,2,2,1,1,2],[2,2,1,1,2,1,1],[3,3,2,3,1,2,2],[2,3,3,1,1,1,1],[2,1,3,1,2,3,2],[2,1,1,3,2,2,3],[3,2,3,1,1,2,2],[3,1,2,2,1,3,3],[2,2,1,1,3,2,2],[2,3,3,1,2,2,3],[2,3,1,3,3,2,2],[3,1,1,1,1,3,3],[1,2,2,3,1,2,2],[2,1,2,3,2,3,2],[1,2,2,1,1,1,2],[2,1,3,3,2,2,3],[3,2,2,2,1,1,3],[3,1,3,3,1,3,1],[2,1,1,2,1,3,3],[2,1,2,3,1,2,2],[2,2,3,1,1,3,3],[1,1,2,1,2,1,2],[2,1,3,2,3,2,3],[2,3,2,3,1,2,2],[1,2,1,1,3,3,3],[1,2,2,3,3,1,1],[3,1,2,2,1,3,3],[1,2,1,1,2,1,2],[2,3,1,3,3,2,1],[1,1,2,1,2,2,3],[2,1,2,2,1,1,1],[3,3,1,3,2,3,1],[1,3,1,3,2,2,2],[2,2,3,1,1,2,2],[2,1,2,3,2,3,3],[3,2,2,2,2,1,2],[3,3,1,1,1,3,2],[1,2,3,3,3,3,3],[3,3,3,3,2,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,3,0,1,0,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[1,2],[9,16],[1,2]],"d2":0.3125714424690517,"phase":"Cổng gỗ","goal":"Vận dụng. Đưa thùng gỗ đến D5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B1→C1.","tier":3,"wins":9,"total":17},"56":{"key":[7,6,4,3,7,false,[[9,1,9,3,1,9,9],[3,3,1,2,2,1,3],[1,1,2,3,20,2,1],[3,2,3,35,3,2,3],[1,1,20,1,2,1,2],[3,3,1,1,3,2,3]],[[3,1,1,2,2,2,2],[3,2,2,3,3,1,3],[3,1,2,3,1,1,3],[2,3,2,2,3,1,1],[2,1,3,1,3,3,2],[1,1,3,1,1,2,3],[1,1,3,1,2,2,3],[2,1,1,2,1,1,3],[1,2,2,2,1,1,2],[2,3,2,1,2,1,3],[2,2,2,3,2,2,2],[3,2,3,1,2,2,2],[2,1,3,3,2,1,3],[3,3,3,3,1,2,1],[1,2,3,2,1,3,1],[3,1,2,3,3,2,3],[3,3,2,2,3,1,2],[2,1,3,1,3,1,2],[1,2,3,2,1,3,3],[2,2,3,2,2,2,1],[1,3,1,1,2,3,1],[3,2,1,1,2,1,3],[3,3,1,2,3,2,1],[3,3,3,2,3,1,1],[1,3,3,3,1,1,1],[1,1,1,2,3,3,2],[3,1,2,2,3,2,3],[1,2,1,2,1,2,2],[2,3,2,2,2,1,2],[1,1,1,1,3,1,2],[2,2,1,1,1,1,2],[1,1,3,3,2,2,3],[1,3,3,3,1,1,2],[1,2,3,3,2,2,1],[1,3,1,2,1,2,2],[2,2,3,1,1,1,3],[2,1,2,2,2,1,3],[2,1,1,1,2,2,1],[2,3,3,3,3,1,2],[1,2,2,1,2,3,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[5,12]],"d2":0.15856777493606136,"phase":"Cổng gỗ","goal":"Luyện tập. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, F, G. Đường mẫu bắt đầu F1→F2.","tier":2,"wins":10,"total":13},"57":{"key":[7,6,2,4,13,false,[[1,1,9,1,1,9,1],[4,2,1,13,3,2,4],[2,13,2,1,2,1,2],[4,3,27,3,3,29,3],[3,4,3,10,1,1,2],[3,2,4,4,3,1,2]],[[1,4,2,3,3,4,4],[2,1,2,2,2,2,1],[3,1,1,1,1,4,2],[4,3,1,3,4,2,3],[4,1,2,1,4,1,3],[1,2,2,4,1,4,3],[2,3,4,4,3,1,4],[3,2,3,3,3,2,4],[1,4,1,4,1,3,3],[2,2,3,1,3,4,1],[2,4,3,4,2,4,3],[3,1,2,4,1,3,1],[1,1,1,1,3,3,1],[3,1,2,1,2,3,4],[4,2,1,3,1,2,2],[2,4,1,2,3,3,4],[1,4,2,4,3,3,3],[1,3,1,4,2,1,3],[1,3,1,3,1,3,3],[4,1,2,1,1,4,4],[4,2,2,1,4,2,2],[2,3,3,4,4,2,3],[2,4,3,2,1,3,2],[1,1,1,1,2,2,2],[4,4,2,3,2,1,4],[4,4,2,4,3,1,2],[1,3,3,4,2,2,2],[3,4,1,4,4,4,2],[1,1,4,3,4,3,4],[1,1,3,3,4,2,3],[3,4,4,1,2,4,1],[3,3,1,1,1,3,3],[1,4,2,2,4,2,2],[1,4,4,4,2,2,2],[3,4,1,1,2,1,4],[3,2,4,2,3,3,1],[4,4,4,1,3,3,1],[2,3,2,1,1,4,2],[3,1,3,3,4,4,4],[3,4,2,3,4,3,3]],[0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[19,20],[29,30]],"d2":0.1789748743718593,"phase":"Cổng gỗ","goal":"Luyện tập. Đưa băng đến D5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột C, F. Đường mẫu bắt đầu F3→G3.","tier":2,"wins":9,"total":13},"58":{"key":[7,7,3,4,15,false,[[2,9,9,2,1,9,2],[4,4,3,1,1,4,4],[4,3,3,2,4,3,2],[3,2,4,1,4,21,2],[1,15,3,10,1,15,3],[3,1,13,3,13,1,3],[3,4,2,4,2,1,2]],[[1,4,2,2,2,4,2],[1,3,4,1,1,4,3],[4,3,1,4,4,3,1],[4,3,1,1,2,1,4],[1,4,2,1,1,4,4],[1,1,1,1,2,3,1],[3,4,1,1,2,1,2],[3,1,2,2,1,4,4],[4,1,2,2,1,2,3],[4,3,4,2,3,2,3],[1,1,3,4,1,3,1],[3,2,2,3,1,1,2],[3,2,3,2,1,2,3],[4,1,3,1,2,1,3],[4,1,4,1,3,2,2],[2,4,1,1,4,2,2],[3,3,2,1,1,4,3],[2,1,3,3,2,3,4],[2,1,2,1,4,3,1],[4,2,3,2,3,1,2],[4,2,2,1,2,1,2],[1,4,3,2,1,4,2],[1,1,4,4,2,3,3],[3,1,3,3,4,2,3],[1,3,1,4,2,2,2],[2,2,2,1,2,4,2],[4,2,1,3,2,4,4],[4,3,4,1,3,2,4],[4,1,4,4,1,1,1],[3,1,1,1,3,1,2],[1,2,1,3,4,4,2],[4,4,4,3,1,4,3],[4,2,1,2,3,1,1],[3,4,4,2,2,2,2],[1,2,3,1,1,2,3],[2,1,2,1,4,2,2],[2,3,1,4,2,1,1],[4,3,4,3,4,1,4],[3,1,1,4,4,3,3],[4,1,2,4,3,3,1]],[0,0,0,0,0,0,0,0,0,4,0,3,0,0,0,3,0,2,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[32,39],[23,24],[11,18],[2,9],[1,2]],"d2":0.34507042253521125,"phase":"Cổng gỗ","goal":"Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu E5→E6.","tier":4,"wins":9,"total":17},"59":{"key":[7,6,4,4,15,false,[[9,1,9,4,9,1,9],[4,10,2,1,3,1,2],[2,3,3,21,4,2,4],[1,4,4,1,10,4,4],[1,4,4,36,1,3,2],[3,2,2,3,4,1,2]],[[4,2,4,1,4,1,1],[1,1,4,1,3,1,3],[1,3,1,4,1,1,1],[2,1,2,2,3,4,2],[3,1,3,3,2,1,4],[1,4,4,4,1,2,1],[1,1,2,3,3,4,2],[2,2,2,3,2,3,2],[2,1,1,3,3,3,4],[4,2,4,4,4,4,1],[4,4,4,4,1,1,3],[1,4,1,1,4,2,1],[4,3,3,4,4,3,4],[4,2,4,4,3,2,3],[4,1,3,2,3,4,3],[4,4,1,1,4,2,1],[2,1,4,2,1,1,2],[2,1,4,3,1,1,3],[4,3,3,4,3,4,2],[4,4,3,2,3,3,2],[1,2,2,3,3,3,1],[2,1,1,1,4,2,2],[3,3,3,2,3,4,4],[2,1,2,1,2,2,1],[3,3,1,4,4,2,1],[2,1,1,2,4,4,4],[4,2,2,3,4,3,1],[3,4,4,4,4,1,3],[2,1,1,1,3,4,3],[3,3,1,4,2,3,1],[2,4,3,3,1,2,4],[1,4,2,4,1,3,3],[3,3,2,4,2,4,1],[3,2,4,1,3,1,3],[1,4,3,2,2,3,2],[3,2,2,4,2,3,1],[2,2,4,2,4,1,3],[1,3,1,1,1,3,3],[2,4,2,2,4,1,2],[4,2,1,1,2,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,11],[3,10],[5,12],[11,12]],"d2":0.2851995099334566,"phase":"Cổng gỗ","goal":"Vận dụng. Đưa thùng gỗ đến B5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D2→E2.","tier":3,"wins":9,"total":15},"60":{"key":[7,7,3,4,16,false,[[3,9,1,2,1,9,9],[4,4,3,3,2,4,1],[3,1,3,3,1,2,2],[3,3,2,1,2,1,2],[17,2,1,35,2,4,13],[4,1,10,1,10,1,1],[2,1,4,4,3,4,3]],[[2,2,3,3,2,1,3],[3,1,2,4,1,1,3],[1,1,4,4,1,1,2],[1,2,1,4,2,2,1],[2,4,4,4,4,3,2],[3,3,1,2,2,2,1],[2,4,3,2,4,1,3],[4,1,4,4,2,2,3],[1,3,1,4,3,2,3],[2,2,1,1,2,4,2],[2,1,2,2,4,4,1],[3,4,3,4,3,2,3],[1,3,2,1,4,1,3],[3,3,4,2,4,4,1],[4,2,3,2,1,1,4],[2,4,3,3,1,1,3],[1,2,4,1,3,4,1],[2,4,3,1,4,4,1],[1,3,1,2,1,1,3],[2,2,3,4,2,3,3],[4,4,1,1,2,1,3],[4,2,3,1,4,4,1],[4,4,2,1,3,1,2],[4,4,3,4,2,2,1],[3,3,2,3,2,1,3],[3,2,3,3,4,1,3],[4,3,1,2,1,3,1],[4,2,4,4,4,1,2],[3,3,1,4,3,4,2],[3,2,2,2,2,3,4],[3,3,4,4,3,4,3],[2,1,4,4,1,4,1],[2,3,4,4,2,1,1],[3,4,1,1,4,1,4],[2,3,4,3,4,3,3],[3,1,4,2,4,3,3],[1,4,3,3,1,4,3],[1,4,3,3,1,3,1],[2,2,2,2,4,4,3],[4,4,4,1,1,3,3]],[0,0,0,0,0,0,0,0,0,3,0,3,0,0,4,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[32,39],[18,17],[4,11]],"d2":0.2118268666275284,"phase":"Cổng gỗ","goal":"Luyện tập. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, F, G. Đường mẫu bắt đầu E5→E6.","tier":2,"wins":9,"total":17},"61":{"key":[7,6,3,3,4,false,[[3,9,1,9,2,9,3],[3,1,3,1,1,2,1],[1,2,20,2,20,17,1],[2,13,1,3,1,3,3],[2,1,1,36,2,2,3],[1,3,3,2,3,1,1]],[[3,1,1,3,1,3,1],[2,2,1,3,3,2,2],[3,3,1,2,2,2,2],[2,2,3,1,2,1,2],[1,2,1,1,3,3,2],[3,3,3,1,2,2,3],[2,3,3,3,3,3,2],[1,1,3,2,2,1,1],[3,3,2,2,2,2,1],[2,2,3,3,1,2,3],[3,2,1,3,1,2,2],[1,3,3,3,1,1,2],[2,2,2,3,3,2,3],[1,3,2,3,1,3,1],[2,2,3,2,1,3,1],[1,1,3,3,1,2,2],[3,3,1,1,1,2,3],[1,3,3,1,2,2,3],[2,3,3,3,2,2,1],[2,3,2,1,3,3,3],[3,3,2,1,3,2,3],[3,1,2,2,3,3,2],[3,1,2,1,2,2,3],[2,3,3,3,2,3,3],[1,2,3,1,1,2,3],[1,1,3,2,2,2,3],[1,2,1,3,3,1,3],[2,1,3,3,2,1,3],[2,3,1,1,2,2,1],[3,1,1,2,1,1,1],[3,2,2,3,2,1,2],[3,2,3,1,3,3,2],[2,1,3,2,1,3,3],[1,3,1,3,1,1,1],[2,3,1,1,1,1,3],[1,1,1,2,2,1,3],[1,3,3,3,1,2,2],[2,3,2,3,2,3,3],[2,2,2,3,2,1,2],[3,3,3,3,1,3,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[23,24],[1,8]],"d2":0.41660543717854515,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Đưa cam thảo đến F4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu C4→D4.","tier":4,"wins":9,"total":13},"62":{"key":[7,6,4,4,12,false,[[4,9,2,9,9,9,2],[1,3,4,3,10,4,1],[1,4,4,3,1,2,2],[3,4,28,2,27,4,3],[17,2,4,4,2,3,13],[2,3,4,1,1,4,2]],[[3,3,3,4,3,4,2],[3,4,4,2,4,1,3],[2,4,4,2,2,2,3],[1,3,4,1,4,4,1],[1,1,4,1,1,4,1],[1,4,1,2,3,1,3],[4,1,1,3,4,2,2],[2,4,2,4,1,2,1],[2,4,2,1,3,3,3],[1,4,3,1,3,1,2],[2,2,3,1,1,4,1],[4,1,1,1,3,2,2],[4,3,4,3,1,1,2],[3,3,3,2,1,3,4],[3,2,2,4,4,1,4],[4,4,4,2,3,4,4],[4,1,2,1,3,2,1],[3,4,2,1,1,1,2],[2,4,4,4,4,1,1],[3,2,4,4,1,4,3],[4,4,3,1,3,2,2],[2,1,1,3,4,1,1],[1,2,1,3,1,4,4],[1,3,2,4,1,3,2],[1,2,1,3,4,2,1],[4,4,1,4,2,4,2],[2,2,3,2,1,2,4],[2,2,4,4,2,4,1],[4,2,1,3,1,4,3],[1,1,4,1,2,2,3],[1,4,2,2,1,4,1],[4,4,3,1,1,1,1],[2,4,1,4,2,3,2],[2,2,3,2,3,1,4],[4,4,4,3,1,2,4],[1,3,4,1,1,3,2],[1,4,3,1,4,1,4],[1,4,1,3,4,2,3],[1,4,1,2,4,3,3],[3,3,4,2,2,1,1]],[0,0,0,0,0,0,0,3,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[25,26],[9,10],[21,22],[2,9]],"d2":0.3247583643122676,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Đưa thùng gỗ đến E5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, E, F. Đường mẫu bắt đầu E4→F4.","tier":4,"wins":5,"total":24},"63":{"key":[7,7,3,4,17,false,[[3,9,1,1,9,9,3],[3,2,4,4,2,1,3],[1,3,3,2,3,2,4],[3,2,17,35,13,2,1],[2,15,1,1,4,15,1],[3,3,4,10,2,1,2],[3,2,2,1,4,1,2]],[[4,4,1,1,4,2,3],[2,4,2,2,1,1,1],[3,1,1,1,1,2,3],[1,1,3,2,4,3,4],[3,4,2,1,2,3,3],[2,4,3,3,2,1,4],[1,2,1,1,2,2,4],[3,2,1,4,2,4,4],[3,3,4,4,4,4,2],[1,3,1,1,4,2,1],[1,4,1,4,1,2,4],[4,2,3,1,2,1,3],[3,1,3,3,1,3,4],[2,4,1,1,4,3,3],[3,3,1,1,1,3,1],[3,1,4,2,4,3,2],[1,1,4,2,3,3,1],[1,3,3,4,3,3,3],[3,4,1,4,3,1,1],[2,3,4,3,3,1,3],[1,2,3,3,4,2,4],[4,2,1,4,2,4,4],[3,2,4,3,2,1,3],[1,2,3,2,3,4,1],[3,3,4,4,2,2,1],[2,4,4,3,2,3,4],[4,1,4,3,1,3,3],[4,1,4,2,2,1,2],[4,3,4,2,3,3,4],[2,2,3,2,1,1,2],[1,2,1,1,1,1,1],[2,4,3,1,2,4,4],[4,2,2,4,3,1,4],[3,4,3,1,4,1,3],[4,2,4,3,2,1,1],[2,4,2,3,4,3,3],[2,4,2,3,4,3,2],[1,2,4,2,3,2,4],[1,4,4,2,4,2,3],[3,1,4,4,4,4,4]],[0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,2,0,0,0,3,0,0,0,3,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[39,40],[31,32],[18,25],[17,18],[9,10]],"d2":0.31533222502279185,"phase":"Lễ hội rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, F. Đường mẫu bắt đầu E6→F6.","tier":3,"wins":9,"total":16},"64":{"key":[6,6,3,4,10,false,[[1,9,1,9,3,9],[1,17,2,1,4,3],[3,4,4,1,3,3],[2,2,20,2,4,1],[1,3,3,15,1,13],[4,3,1,3,3,4]],[[2,4,4,4,3,4],[4,2,3,1,4,3],[4,1,4,2,1,4],[1,1,2,4,4,1],[2,3,2,1,4,2],[1,4,3,3,3,1],[2,3,4,3,3,3],[4,3,2,2,2,1],[3,2,2,2,4,3],[4,2,2,3,1,2],[1,4,4,2,4,3],[1,4,3,3,1,1],[3,4,4,2,4,4],[1,1,3,1,3,4],[3,1,2,3,1,4],[1,3,1,1,1,1],[1,2,4,3,2,3],[1,3,2,1,2,4],[2,2,4,1,2,2],[3,2,4,3,1,3],[3,3,2,1,4,4],[4,4,4,4,2,1],[1,3,4,3,3,3],[1,1,4,4,4,4],[1,4,1,3,1,4],[4,3,3,4,2,3],[2,4,1,2,3,2],[4,4,1,4,4,3],[3,1,1,3,2,4],[2,1,1,4,1,2],[4,4,2,2,1,2],[1,1,2,4,3,4],[4,2,1,3,1,4],[2,4,4,4,3,2],[4,3,1,1,4,2],[3,4,1,4,2,2],[2,2,1,3,3,3],[4,1,1,1,2,3],[2,3,4,4,3,1],[3,3,4,1,4,1]],[0,0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[1,2],[6,12],[16,17],[1,2]],"d2":0.3879907621247113,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Đưa cam thảo đến B5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B1→C1.","tier":4,"wins":9,"total":17},"65":{"key":[7,8,3,4,14,false,[[1,9,3,9,1,9,4],[4,4,2,3,3,2,2],[2,3,4,4,3,4,2],[1,2,1,4,1,2,3],[10,27,4,3,4,27,4],[2,1,3,17,10,4,3],[4,2,1,1,2,2,3],[3,1,4,1,3,2,2]],[[4,3,3,4,4,3,4],[4,2,1,2,2,4,2],[3,1,1,3,2,2,1],[3,3,3,3,4,3,2],[3,3,1,1,2,2,3],[1,3,3,4,1,4,2],[3,1,2,4,2,1,2],[4,4,4,3,4,4,4],[4,2,3,1,3,1,2],[3,3,3,3,4,1,2],[2,4,2,2,1,2,3],[4,3,4,3,2,1,2],[3,3,4,4,2,1,1],[1,2,4,3,4,2,2],[2,1,1,2,3,4,1],[4,2,1,1,3,2,3],[3,1,1,2,3,4,1],[2,2,1,3,4,2,1],[4,1,3,4,2,4,2],[1,1,3,4,2,1,2],[4,2,1,3,1,3,1],[2,4,1,1,2,2,3],[2,3,1,3,1,1,1],[2,2,2,1,4,4,3],[2,2,2,1,2,3,4],[3,4,2,4,3,2,1],[3,1,2,2,1,3,1],[2,4,2,4,3,1,3],[2,1,4,2,1,2,1],[3,3,2,4,3,4,4],[4,4,2,3,4,4,4],[4,2,1,4,4,2,2],[1,2,3,2,4,1,1],[4,2,3,2,3,3,3],[3,3,3,3,2,3,3],[1,3,1,3,4,3,4],[4,2,4,3,3,1,2],[3,2,1,2,3,1,4],[4,3,1,3,3,3,2],[2,1,3,4,1,4,4]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[8,15],[1,8],[3,10]],"d2":0.2271844660194175,"phase":"Lễ hội rừng xanh","goal":"Luyện tập. Đưa thùng gỗ đến A4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu B2→B3.","tier":2,"wins":10,"total":13},"66":{"key":[7,7,4,4,18,false,[[3,9,9,9,3,9,4],[2,2,4,1,2,4,4],[4,3,4,4,3,1,2],[4,3,3,1,3,2,4],[15,13,2,18,2,17,1],[1,4,3,2,15,3,4],[1,3,3,1,3,1,4]],[[3,2,4,1,4,3,1],[1,1,1,4,2,1,3],[2,2,1,3,4,3,4],[4,4,2,2,2,2,1],[4,1,1,3,4,3,4],[1,4,3,2,1,2,2],[2,1,4,4,2,3,4],[4,4,4,4,3,1,4],[4,3,3,1,2,1,3],[1,4,2,3,4,1,1],[2,1,3,1,4,1,3],[3,2,4,1,1,1,2],[3,3,4,2,1,3,2],[1,3,3,2,3,2,4],[1,3,3,1,2,4,3],[2,1,1,1,4,1,1],[3,3,4,4,4,3,3],[2,4,4,1,3,1,1],[4,3,2,1,3,3,4],[4,4,4,4,1,2,2],[4,3,3,4,3,2,4],[3,1,1,2,2,2,4],[2,2,4,4,4,1,2],[2,3,1,2,3,4,1],[2,2,1,2,1,1,1],[2,2,3,2,4,4,3],[2,3,1,1,2,4,3],[4,4,4,2,2,2,3],[1,2,3,2,2,4,3],[1,3,4,3,4,2,3],[4,4,1,4,1,3,1],[4,4,2,1,1,1,3],[1,2,4,3,4,2,2],[2,3,2,3,3,2,1],[3,2,1,3,2,3,4],[3,4,3,4,2,3,2],[1,1,3,4,1,4,3],[3,2,2,1,1,1,2],[2,3,1,4,4,2,4],[1,3,1,2,2,3,1]],[0,0,0,0,0,0,0,0,0,0,0,3,0,0,3,4,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,17],[1,8],[19,26]],"d2":0.19891745602165087,"phase":"Lễ hội rừng xanh","goal":"Luyện tập. Đưa thạch hồng đến A3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, C, D, F. Đường mẫu bắt đầu D2→D3.","tier":2,"wins":10,"total":13},"67":{"key":[7,8,4,4,13,false,[[9,1,9,3,9,1,9],[1,3,3,1,2,3,3],[2,1,4,4,2,4,4],[2,4,2,3,1,1,4],[4,3,26,4,27,2,1],[4,15,4,10,4,15,1],[1,2,13,4,1,2,17],[1,3,1,3,1,4,3]],[[1,1,2,4,2,3,1],[1,4,3,1,1,1,4],[3,2,3,2,2,2,1],[2,1,2,2,2,4,1],[1,1,1,4,3,1,2],[3,4,4,3,1,1,3],[4,4,4,4,3,1,3],[1,3,3,2,1,2,4],[1,4,1,1,1,2,2],[4,1,4,3,2,1,1],[2,1,4,1,4,2,2],[3,2,4,1,1,4,2],[4,1,2,1,1,2,4],[2,4,2,4,2,4,2],[2,4,1,1,4,4,1],[2,1,3,3,2,4,2],[1,3,3,1,2,2,4],[3,4,2,2,4,2,3],[1,1,3,1,2,1,2],[1,4,4,1,1,4,1],[2,2,4,2,4,2,1],[2,3,4,3,1,4,3],[1,3,1,2,4,2,4],[3,2,2,1,4,1,4],[3,2,4,1,2,2,3],[1,1,2,1,1,3,2],[3,1,3,2,1,3,3],[3,1,1,1,2,1,1],[1,4,3,3,2,2,3],[1,2,1,2,1,4,4],[2,4,1,2,1,3,4],[4,3,2,3,3,4,3],[1,4,4,4,1,4,1],[4,4,2,1,1,3,1],[4,4,3,3,1,4,4],[4,1,3,4,2,4,4],[1,3,3,2,2,3,4],[4,2,3,3,4,4,2],[4,1,1,4,1,4,4],[4,4,4,4,2,1,1]],[0,0,0,0,0,0,0,0,0,4,0,0,0,4,0,2,0,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[25,32],[33,34],[7,8],[1,8],[18,19],[4,5]],"d2":0.4114532685035116,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Đưa băng đến C2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu E4→E5.","tier":4,"wins":5,"total":22},"68":{"key":[7,6,3,3,6,false,[[9,2,9,1,9,3,3],[3,17,3,3,2,2,1],[1,3,1,1,19,2,1],[3,3,1,35,1,13,3],[3,1,20,3,1,2,3],[1,1,3,1,2,1,2]],[[3,2,3,3,3,1,2],[3,2,1,3,1,2,2],[3,3,2,2,3,2,1],[1,1,3,2,1,2,2],[2,1,3,1,1,2,3],[3,1,3,3,3,2,3],[1,2,1,2,1,3,3],[1,2,2,3,1,2,2],[1,1,3,1,1,3,3],[1,1,1,1,1,1,1],[3,3,1,1,3,3,3],[2,3,2,1,2,1,3],[1,1,3,2,3,3,3],[3,2,3,2,1,3,1],[3,1,1,2,2,1,1],[2,1,1,2,2,2,1],[3,3,1,2,1,1,1],[1,1,3,1,2,2,2],[2,2,1,3,1,3,2],[3,2,2,1,1,3,1],[2,3,3,3,1,3,2],[3,1,3,2,1,3,1],[3,2,3,2,2,2,3],[1,2,1,3,1,1,1],[2,1,1,2,1,2,1],[1,2,1,1,1,2,2],[2,1,3,1,2,3,3],[3,1,3,2,2,1,3],[1,1,2,2,2,1,2],[3,2,2,2,3,2,3],[1,1,1,2,1,1,3],[2,3,1,2,3,1,3],[3,3,3,2,1,3,2],[2,1,3,2,2,3,2],[3,3,1,3,2,1,3],[1,3,1,2,1,3,1],[3,3,2,2,1,2,2],[1,2,2,2,1,2,1],[1,1,1,3,2,1,2],[3,3,3,2,3,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[17,18]],"d2":0.18226290042606913,"phase":"Lễ hội rừng xanh","goal":"Luyện tập. Đưa cam thảo đến B5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu D3→E3.","tier":2,"wins":10,"total":11},"69":{"key":[7,6,3,4,7,false,[[2,9,2,9,3,9,2],[2,1,1,4,1,2,1],[4,1,3,1,1,4,2],[2,2,34,10,37,1,3],[2,13,2,4,3,17,2],[3,2,2,1,4,4,3]],[[3,1,3,1,3,3,4],[4,2,1,4,2,1,3],[2,1,3,2,1,2,2],[3,3,4,4,4,4,1],[1,1,2,1,1,2,4],[1,1,4,4,4,4,3],[3,2,4,1,2,2,4],[3,2,3,2,4,3,4],[4,2,1,2,2,2,4],[1,3,2,2,2,3,3],[3,1,2,4,4,1,2],[1,2,2,2,3,2,4],[2,4,1,1,3,2,2],[1,1,3,1,4,4,1],[4,2,4,1,4,4,4],[2,4,4,1,1,2,1],[3,2,1,1,3,3,4],[1,3,3,3,3,2,3],[1,3,2,4,2,3,3],[4,4,2,4,2,2,3],[2,2,2,1,1,4,1],[3,1,4,1,4,1,1],[3,1,3,3,1,2,3],[2,2,1,3,1,1,3],[1,3,4,4,2,3,1],[4,2,4,2,1,1,3],[3,4,1,4,2,2,4],[1,1,3,3,4,3,2],[3,2,1,4,4,2,3],[2,4,2,2,1,3,4],[2,1,1,4,1,2,3],[4,3,4,3,4,3,2],[4,3,4,3,4,1,2],[4,2,2,3,2,2,4],[3,2,1,1,1,4,2],[3,3,3,3,3,2,1],[3,3,2,1,2,2,4],[3,1,3,3,2,1,4],[2,4,1,3,1,3,1],[3,2,4,2,3,1,4]],[0,0,0,0,0,0,0,0,3,0,0,0,3,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,19],[22,23],[0,7]],"d2":0.3795333145909474,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Đưa thùng gỗ đến D3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu E3→F3.","tier":4,"wins":8,"total":17},"70":{"key":[7,7,5,4,13,false,[[1,9,9,9,9,1,9],[3,1,4,4,1,2,2],[1,1,2,1,1,4,4],[2,4,21,2,2,1,2],[3,3,13,36,4,2,1],[4,15,3,3,19,15,11],[4,1,1,2,3,2,1]],[[2,1,1,1,1,1,1],[2,2,2,3,4,1,2],[3,3,4,1,4,2,1],[4,1,2,2,3,3,4],[1,2,3,2,2,2,4],[2,4,2,4,3,2,3],[2,4,2,4,3,4,3],[1,3,3,1,1,4,1],[2,4,1,2,2,2,2],[2,2,4,1,3,2,2],[1,2,1,4,2,2,2],[4,4,4,1,1,1,1],[2,3,2,2,3,4,3],[4,1,2,2,2,4,3],[4,3,3,4,3,4,1],[3,1,4,4,2,3,2],[1,4,4,3,4,2,3],[3,1,4,1,3,1,4],[4,3,2,1,4,3,2],[3,4,4,3,1,2,4],[4,3,4,1,2,4,4],[2,3,1,3,3,1,4],[4,2,2,4,1,2,3],[4,1,2,4,2,3,2],[3,1,3,1,2,2,3],[2,2,1,4,1,2,4],[3,4,2,3,2,3,1],[1,2,1,1,3,3,1],[2,2,4,3,1,1,4],[1,3,2,4,2,3,2],[1,4,2,1,4,2,3],[4,2,4,2,3,3,3],[4,3,3,2,4,3,4],[2,1,4,4,1,2,3],[2,3,3,4,1,4,1],[2,1,2,1,3,1,4],[1,3,4,1,4,4,4],[1,4,4,2,4,3,2],[2,2,2,3,4,3,1],[1,1,4,1,2,3,2]],[0,0,0,0,0,0,0,0,2,0,0,0,4,4,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[11,18],[17,18],[3,10],[5,6],[3,4]],"d2":0.36365206803266453,"phase":"Lễ hội rừng xanh","goal":"Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, D, E, G. Đường mẫu bắt đầu E2→E3.","tier":4,"wins":4,"total":23},"71":{"key":[7,6,2,3,7,false,[[2,9,3,2,2,9,2],[3,3,1,1,3,2,2],[3,2,1,2,3,1,1],[1,28,3,2,2,26,1],[1,2,2,13,11,2,3],[3,2,2,3,1,2,1]],[[2,1,3,3,1,3,2],[3,3,2,2,1,2,1],[2,2,1,1,3,2,3],[3,1,1,2,3,2,2],[2,2,1,2,1,1,2],[1,2,2,3,1,3,1],[3,3,3,3,2,2,1],[2,3,1,2,1,1,2],[1,2,1,1,2,1,1],[3,3,1,3,2,1,3],[3,2,3,2,1,1,1],[2,1,1,2,1,3,3],[1,3,3,1,3,3,1],[2,3,3,2,3,3,3],[2,2,2,2,3,3,3],[2,3,3,1,1,1,3],[2,3,1,3,3,1,1],[3,1,2,3,2,2,1],[2,3,3,1,1,2,3],[1,1,2,1,1,3,1],[3,2,2,3,2,3,1],[2,3,1,1,2,3,3],[2,3,2,3,1,3,3],[1,1,2,1,2,1,2],[2,2,2,2,2,2,2],[1,2,2,1,3,2,2],[1,1,2,1,1,3,1],[1,3,1,1,3,2,3],[3,1,2,3,2,1,1],[1,1,2,1,1,1,3],[2,1,2,1,2,3,1],[3,1,2,2,1,3,2],[1,3,1,2,3,2,1],[3,2,2,3,1,3,3],[1,3,2,1,3,3,1],[3,3,3,2,2,1,3],[3,2,1,3,2,1,1],[3,2,1,3,3,3,1],[2,3,2,1,1,1,3],[3,1,1,2,2,2,1]],[0,0,0,0,0,0,0,0,0,0,3,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[16,17],[0,7]],"d2":0.2841589548176374,"phase":"Hai bờ suối","goal":"Vận dụng. Đưa băng đến D2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, F. Đường mẫu bắt đầu C3→D3.","tier":3,"wins":10,"total":13},"72":{"key":[6,6,3,3,7,false,[[3,3,9,9,1,9],[1,1,3,3,2,1],[1,2,2,1,1,2],[3,13,19,1,11,2],[2,3,1,35,3,1],[1,2,2,3,2,1]],[[2,1,2,2,1,2],[1,3,1,3,2,2],[1,2,2,1,2,3],[2,1,2,1,2,2],[3,1,2,2,3,3],[3,1,1,3,2,2],[1,2,1,3,2,3],[2,2,2,2,1,3],[3,2,3,2,3,2],[1,3,3,1,2,1],[2,1,3,1,3,1],[3,2,1,2,1,3],[2,3,1,1,2,1],[2,3,2,2,2,1],[1,3,1,2,2,1],[1,2,3,1,3,2],[1,2,2,3,3,1],[2,3,3,3,3,3],[1,2,2,1,1,3],[3,2,3,3,3,1],[3,1,3,2,3,2],[1,3,3,1,3,2],[2,2,2,3,2,2],[2,3,1,3,2,1],[3,1,3,3,2,1],[1,2,2,1,2,2],[1,1,2,3,1,2],[1,3,3,3,1,1],[2,1,3,1,3,2],[1,2,2,2,2,1],[1,1,1,2,2,2],[3,2,3,3,1,2],[1,3,2,3,2,1],[3,2,1,1,2,3],[1,2,2,2,2,1],[3,1,3,3,3,1],[2,2,2,3,3,2],[1,1,3,1,3,1],[1,1,2,1,1,2],[1,3,3,1,2,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[3,9],[2,3]],"d2":0.2876931273308471,"phase":"Hai bờ suối","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, F. Đường mẫu bắt đầu D1→D2.","tier":3,"wins":10,"total":11},"73":{"key":[7,6,3,4,16,false,[[9,2,4,9,2,3,9],[4,4,2,2,4,1,3],[28,2,3,3,4,1,26],[2,13,1,15,2,2,1],[3,3,1,4,11,1,2],[4,2,3,2,4,2,3]],[[2,3,1,2,3,3,4],[2,2,1,1,3,2,1],[3,3,2,2,3,1,3],[2,3,4,4,1,2,1],[3,4,2,4,3,3,1],[4,1,2,3,2,2,3],[4,4,2,4,2,2,4],[2,3,1,3,1,4,2],[3,3,4,1,4,2,2],[1,4,1,2,1,2,1],[1,2,1,2,3,3,1],[2,3,2,3,1,3,3],[3,4,3,4,1,3,2],[3,4,4,1,4,1,4],[3,1,3,2,2,4,3],[2,3,4,1,4,4,4],[3,4,1,1,3,1,3],[2,1,4,2,3,3,1],[4,1,4,3,1,3,4],[4,3,3,3,2,1,1],[1,4,2,4,3,3,2],[1,3,4,1,1,2,3],[4,2,4,3,2,3,1],[2,1,2,2,4,4,3],[3,2,4,1,3,1,2],[3,3,1,4,2,1,3],[4,3,3,1,4,2,4],[3,3,1,1,3,2,3],[1,4,2,2,3,4,2],[4,4,1,1,4,4,4],[3,4,1,4,3,3,3],[3,1,4,4,4,4,2],[1,4,3,4,2,1,1],[4,1,1,4,2,4,3],[1,2,3,2,4,3,3],[1,4,4,3,4,4,4],[3,2,2,2,1,3,3],[4,2,4,2,1,4,3],[3,3,4,2,2,1,4],[4,3,4,2,2,1,4]],[0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[2,9],[13,20],[26,27],[4,11]],"d2":0.26280885656219916,"phase":"Hai bờ suối","goal":"Vận dụng. Đưa băng đến B3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, D, G. Đường mẫu bắt đầu C1→C2.","tier":3,"wins":8,"total":19},"74":{"key":[6,7,2,4,15,false,[[4,3,4,9,9,3],[4,4,3,3,2,1],[1,2,4,2,3,3],[2,4,21,1,28,3],[4,15,2,11,1,4],[2,2,4,4,3,3],[4,4,2,4,4,2]],[[4,3,3,3,1,1],[1,1,4,3,3,2],[2,4,1,2,3,1],[3,4,2,4,3,4],[3,2,4,2,3,2],[1,4,4,3,2,4],[2,3,2,2,2,3],[2,3,4,3,4,1],[2,1,2,1,4,1],[2,4,4,2,1,2],[3,3,3,4,1,2],[3,2,3,4,2,4],[2,1,1,3,1,2],[4,1,1,4,2,4],[4,2,3,2,1,2],[4,4,4,2,4,1],[2,1,4,3,4,3],[3,2,1,1,3,4],[1,1,1,3,1,2],[3,2,4,3,3,3],[3,1,3,4,4,2],[4,4,4,2,3,4],[1,1,2,1,3,4],[3,3,2,3,1,3],[1,1,4,4,3,4],[1,2,3,2,2,3],[3,4,3,1,3,3],[2,4,1,3,4,2],[4,1,2,1,3,2],[4,3,1,3,2,2],[2,2,4,1,1,1],[2,3,3,4,3,3],[2,2,1,1,2,4],[2,3,3,4,3,4],[3,3,3,2,1,3],[2,2,4,2,4,4],[3,2,1,4,4,2],[4,2,4,2,3,1],[3,2,2,3,3,4],[3,4,1,4,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[31,32],[2,8]],"d2":0.15334256578119101,"phase":"Hai bờ suối","goal":"Luyện tập. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E. Đường mẫu bắt đầu B6→C6.","tier":2,"wins":10,"total":10},"75":{"key":[7,7,3,4,14,false,[[2,2,3,9,9,3,9],[4,3,4,2,2,3,1],[3,2,3,3,2,1,3],[3,26,1,3,1,3,2],[4,15,1,1,35,4,15],[2,4,3,11,4,2,4],[2,3,1,3,1,4,2]],[[2,3,1,3,4,1,1],[4,4,3,2,3,1,4],[3,1,1,2,3,1,2],[4,2,4,1,1,3,2],[1,4,2,4,4,4,2],[3,1,3,3,2,1,2],[2,1,1,3,1,3,1],[1,3,1,4,3,2,3],[2,3,1,3,1,4,1],[3,4,2,1,4,4,1],[3,3,2,1,3,3,3],[3,3,2,2,4,4,2],[3,2,3,2,2,2,2],[3,3,3,4,4,4,3],[2,2,1,2,4,4,1],[1,2,2,1,2,3,1],[1,1,1,1,3,4,2],[2,1,3,1,2,4,4],[1,4,1,3,1,4,4],[1,2,3,1,1,3,3],[1,4,2,1,3,1,3],[4,2,1,2,1,4,1],[1,4,2,3,1,1,3],[2,3,2,3,3,4,3],[3,1,3,2,1,1,3],[4,2,3,1,3,3,1],[2,4,4,2,1,3,3],[4,3,1,3,1,1,2],[3,3,4,3,3,1,1],[3,4,1,3,3,4,2],[3,1,1,1,4,2,3],[2,4,1,3,1,2,2],[4,4,4,1,1,4,1],[4,2,2,1,1,2,2],[3,4,1,3,2,2,2],[4,1,2,2,4,3,2],[2,4,2,4,3,2,3],[1,3,2,2,2,1,4],[4,3,3,4,1,3,1],[1,1,1,2,2,1,1]],[0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,4,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[29,36],[5,12],[4,5],[18,25]],"d2":0.29426751592356687,"phase":"Hai bờ suối","goal":"Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E, G. Đường mẫu bắt đầu B5→B6.","tier":3,"wins":9,"total":21},"76":{"key":[7,6,3,3,6,false,[[2,2,9,9,3,9,3],[1,3,3,1,1,2,2],[2,2,1,18,3,2,2],[3,2,15,36,2,3,3],[1,11,2,3,3,13,1],[3,1,1,2,3,1,1]],[[1,3,2,1,3,2,1],[3,2,2,2,3,2,1],[1,2,3,2,1,1,2],[1,3,2,1,3,2,1],[2,3,1,2,1,1,1],[2,3,3,3,3,1,1],[1,3,1,2,2,2,2],[2,2,3,3,3,1,1],[3,3,1,3,1,3,3],[1,3,2,2,1,2,2],[2,1,2,1,1,1,1],[3,3,2,3,3,3,1],[2,3,1,1,2,3,3],[2,3,3,3,2,2,2],[1,1,3,1,1,1,3],[2,3,1,1,2,1,3],[1,2,3,1,2,3,3],[2,3,2,2,1,3,3],[3,2,3,1,2,1,3],[3,2,3,1,1,1,3],[3,2,1,1,1,2,3],[1,2,2,3,2,1,2],[2,1,2,1,2,3,2],[3,1,1,2,3,2,2],[1,1,1,2,3,1,3],[3,3,2,3,3,1,2],[3,2,1,2,3,1,3],[3,2,1,2,2,3,1],[2,2,3,1,3,2,1],[2,3,2,2,1,3,1],[2,2,1,1,1,1,2],[1,2,1,3,2,2,1],[2,1,1,1,2,2,3],[3,2,1,3,3,3,2],[1,3,2,1,3,1,1],[2,2,3,2,1,3,3],[1,2,1,2,3,2,3],[2,3,1,2,3,3,1],[2,1,2,2,3,1,2],[3,3,1,1,2,2,1]],[0,0,0,0,0,0,0,0,3,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,19],[3,10]],"d2":0.3296906264429737,"phase":"Hai bờ suối","goal":"Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, F. Đường mẫu bắt đầu E3→F3.","tier":4,"wins":8,"total":14},"77":{"key":[7,6,4,4,14,false,[[9,9,2,1,9,3,9],[2,1,1,20,1,4,2],[2,27,1,4,1,28,2],[4,3,11,4,2,13,4],[3,2,1,3,1,2,2],[2,2,1,2,1,1,3]],[[2,4,1,1,4,1,2],[2,2,3,4,1,1,4],[1,3,2,1,4,4,4],[1,3,2,1,3,1,3],[3,2,4,1,1,4,3],[1,3,1,2,3,2,2],[1,3,4,4,4,4,3],[3,1,3,1,4,1,2],[2,1,4,1,4,3,4],[3,4,4,1,3,4,3],[4,3,2,1,3,1,1],[2,2,1,3,3,1,1],[2,2,4,1,4,1,4],[3,3,2,3,1,4,2],[4,3,2,3,3,4,4],[4,2,3,3,4,2,2],[1,3,1,1,1,2,2],[1,2,4,4,2,3,1],[2,1,3,1,4,2,2],[2,4,3,4,3,4,4],[4,1,3,4,2,1,1],[2,2,2,1,1,1,4],[4,1,3,3,3,2,3],[4,3,1,2,2,2,2],[4,1,4,1,2,1,1],[2,3,3,3,1,4,3],[4,4,4,1,2,3,4],[1,2,4,4,3,1,3],[4,1,1,4,4,3,3],[4,2,3,2,2,3,4],[1,1,2,2,4,1,4],[2,4,1,4,1,3,1],[1,2,2,3,4,2,4],[3,2,3,2,2,2,2],[4,3,1,3,1,2,4],[3,4,3,3,2,4,2],[1,2,3,3,3,3,3],[2,4,1,4,1,1,1],[1,3,4,3,4,2,4],[4,1,1,3,2,4,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[2,3],[11,12],[3,4]],"d2":0.23432979749276758,"phase":"Hai bờ suối","goal":"Vận dụng. Đưa băng đến F3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, B, E, G. Đường mẫu bắt đầu C1→D1.","tier":3,"wins":5,"total":25},"78":{"key":[7,8,3,4,8,false,[[9,4,4,9,9,2,3],[3,4,3,3,4,1,3],[2,3,3,4,2,4,2],[26,1,4,1,3,3,2],[15,4,1,3,34,15,1],[4,3,3,10,1,4,3],[3,3,11,4,13,2,1],[4,4,2,2,3,2,2]],[[1,4,3,1,1,4,1],[2,4,2,3,1,1,1],[2,1,4,3,1,1,2],[1,2,2,1,2,4,3],[1,1,1,1,3,2,3],[4,1,4,3,1,1,4],[1,2,2,4,4,3,4],[1,4,3,4,2,2,1],[1,2,1,3,3,1,1],[1,3,2,2,2,1,2],[3,4,1,4,3,2,4],[4,4,2,2,2,3,1],[1,1,2,2,4,3,1],[4,4,2,1,4,4,4],[3,3,4,4,2,3,1],[3,1,3,1,4,1,1],[3,3,3,2,4,3,1],[4,1,1,3,2,1,2],[1,4,4,4,2,4,1],[1,2,2,2,4,2,3],[1,4,1,4,1,4,2],[2,1,4,4,1,4,2],[3,4,4,4,4,4,3],[3,4,4,4,3,4,2],[4,4,3,1,4,3,2],[3,4,3,4,1,1,3],[2,3,1,3,1,2,1],[4,4,4,3,2,3,2],[4,1,2,1,1,4,4],[1,2,4,1,3,3,1],[2,4,1,3,4,4,1],[3,1,2,2,1,2,1],[1,3,3,4,4,1,3],[4,3,2,4,3,4,3],[4,2,4,2,1,1,4],[3,3,1,3,4,2,1],[4,1,2,4,2,3,2],[4,2,3,1,2,2,2],[1,2,1,4,2,1,2],[1,3,4,4,3,4,1]],[0,0,0,0,0,0,0,0,0,1,0,4,0,0,0,0,0,4,0,0,0,3,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[24,31],[3,4]],"d2":0.2772921703552167,"phase":"Hai bờ suối","goal":"Vận dụng. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu D4→D5.","tier":3,"wins":5,"total":22},"79":{"key":[7,7,4,4,13,false,[[9,9,4,3,9,9,4],[1,2,2,4,2,4,1],[2,1,4,1,1,4,1],[1,2,13,1,11,3,4],[15,36,3,15,4,10,2],[3,2,3,1,3,1,1],[1,4,4,3,1,4,4]],[[3,3,2,3,3,3,1],[1,1,4,3,1,4,4],[2,2,3,2,3,1,4],[1,4,3,2,2,1,1],[3,1,2,3,4,4,1],[4,4,3,3,4,3,2],[2,4,2,2,1,1,4],[2,1,1,3,1,3,3],[4,4,4,4,2,4,4],[2,3,1,3,1,2,1],[1,2,1,2,3,3,3],[3,1,1,1,2,2,3],[4,1,3,1,3,4,3],[1,4,1,1,4,4,4],[1,4,1,4,2,4,4],[1,4,1,2,2,1,1],[2,1,4,2,1,4,2],[4,2,3,3,4,3,4],[1,1,3,1,1,3,4],[2,4,2,1,3,2,4],[4,3,4,1,4,3,3],[4,4,1,1,4,3,2],[3,1,1,2,1,2,2],[2,1,1,1,3,2,3],[1,1,3,2,2,3,4],[2,3,3,3,3,2,4],[1,3,2,1,2,3,3],[3,1,4,3,2,3,3],[3,4,3,2,4,4,3],[3,3,2,3,4,4,1],[2,2,1,1,4,3,1],[4,1,2,1,2,4,3],[4,4,2,3,3,4,1],[4,3,1,1,3,1,4],[2,2,1,1,1,2,4],[1,4,3,1,3,4,1],[1,2,2,1,4,1,3],[2,4,4,3,2,2,4],[4,1,3,2,1,3,2],[3,3,3,4,4,3,4]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,4,0,3,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[28,29],[3,10],[8,15],[12,13],[3,4]],"d2":0.36526276556093923,"phase":"Hai bờ suối","goal":"Thử thách. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, B, E, F. Đường mẫu bắt đầu A5→B5.","tier":4,"wins":4,"total":26},"80":{"key":[7,6,3,4,12,false,[[9,3,9,4,9,1,3],[1,2,4,4,3,2,1],[3,13,1,2,19,1,4],[27,3,14,1,2,13,3],[2,2,1,2,4,1,1],[4,2,3,2,2,1,2]],[[3,2,2,3,1,2,2],[3,4,4,4,1,2,3],[4,2,2,3,1,1,2],[3,1,3,3,3,4,4],[3,4,1,1,2,2,4],[4,4,4,3,2,4,3],[2,4,2,1,3,4,2],[3,1,4,4,1,3,2],[2,2,2,1,1,1,1],[4,3,3,1,2,2,1],[4,4,4,2,2,4,4],[4,3,2,1,2,2,4],[4,1,2,3,1,4,1],[4,2,3,2,2,2,1],[3,1,1,2,2,2,3],[3,2,1,1,1,2,3],[3,3,3,1,3,3,4],[4,2,2,1,1,1,2],[1,3,3,1,3,4,1],[2,4,4,1,4,1,1],[4,2,2,3,4,1,1],[4,3,3,2,1,4,2],[2,2,3,3,4,3,2],[3,3,4,3,1,3,2],[2,2,2,1,1,2,4],[2,3,4,4,2,4,2],[3,1,3,3,3,3,3],[2,3,2,4,3,4,1],[1,1,4,2,4,3,1],[4,2,1,4,1,2,4],[3,3,1,3,2,2,3],[2,1,3,4,3,1,4],[4,3,3,2,1,2,4],[1,3,3,2,2,3,3],[3,4,3,3,4,4,1],[2,1,2,1,4,2,1],[4,3,1,3,2,4,2],[2,1,4,3,1,4,1],[3,1,4,1,1,4,1],[3,2,4,2,2,2,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,4,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[32,33],[5,6],[1,8]],"d2":0.26239281339322174,"phase":"Hai bờ suối","goal":"Vận dụng. Đưa băng đến B4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E5→F5.","tier":3,"wins":5,"total":25},"81":{"key":[7,7,3,4,12,false,[[2,9,4,9,1,9,4],[3,4,1,3,1,1,3],[3,13,1,4,2,4,2],[4,2,3,34,1,13,2],[2,4,14,3,15,3,3],[4,4,2,19,3,4,1],[4,1,4,4,1,4,2]],[[2,2,3,4,1,1,1],[4,4,3,1,3,1,4],[1,4,3,2,2,4,3],[1,3,4,4,3,4,4],[2,1,1,1,2,1,4],[2,1,4,4,3,1,2],[4,1,4,3,2,1,3],[1,4,3,2,4,3,2],[2,1,2,4,4,4,2],[3,4,4,3,1,3,3],[1,2,4,3,1,3,2],[2,3,1,1,3,2,2],[1,4,1,1,4,4,1],[4,1,4,1,4,1,1],[3,2,1,2,2,3,2],[3,3,2,1,3,2,4],[3,1,1,1,1,2,2],[1,1,3,4,3,3,3],[2,2,4,3,4,2,2],[1,2,4,2,4,2,2],[3,2,2,1,4,3,4],[4,1,3,2,2,2,1],[1,2,3,4,4,2,3],[3,1,2,2,1,2,4],[4,2,3,4,3,3,3],[4,1,1,2,1,1,1],[3,2,4,1,3,4,2],[1,1,1,2,2,2,3],[2,1,4,1,4,4,1],[1,3,1,3,3,2,2],[3,4,2,4,4,4,2],[2,3,2,4,3,4,2],[4,1,1,3,3,1,3],[2,1,1,3,2,2,3],[2,1,4,3,4,3,4],[2,3,4,3,4,1,4],[2,2,1,3,3,4,1],[3,1,3,1,1,4,4],[1,4,3,1,3,4,1],[3,4,3,4,1,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,4,0,0,0,0,0,0,0,3,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[23,24],[1,8],[18,25],[12,13]],"d2":0.330412587146177,"phase":"Thác liên hoàn","goal":"Thử thách. Đưa băng đến B5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu C4→D4.","tier":4,"wins":4,"total":25},"82":{"key":[7,7,4,4,8,false,[[9,4,9,3,9,3,9],[4,3,1,2,3,3,2],[4,3,2,21,4,2,4],[26,4,4,1,4,2,1],[4,13,15,4,15,14,4],[1,3,2,2,3,2,4],[3,1,2,1,4,4,1]],[[3,1,1,3,3,3,2],[4,4,4,1,2,2,4],[3,3,1,3,3,2,1],[4,1,3,2,1,1,3],[4,2,1,3,3,3,4],[1,4,2,4,2,2,4],[3,1,1,3,4,3,3],[2,3,2,3,3,2,1],[2,3,1,3,1,1,2],[4,3,4,3,2,1,2],[3,3,3,2,2,1,4],[1,1,4,2,1,2,2],[2,2,2,4,4,3,3],[4,4,2,4,1,3,3],[3,3,4,4,1,3,2],[3,3,3,2,4,3,2],[2,4,2,3,4,1,1],[3,3,1,4,4,4,4],[3,3,1,1,3,1,2],[3,2,1,4,2,2,2],[3,1,1,2,4,3,1],[4,2,1,2,3,4,1],[2,4,3,4,1,3,3],[2,3,2,2,1,3,3],[2,3,1,4,3,4,2],[2,1,1,3,4,1,4],[3,2,1,3,1,4,2],[1,4,2,1,3,1,1],[3,4,3,2,2,3,3],[3,4,1,1,4,4,3],[2,4,2,2,2,3,4],[3,2,2,4,4,3,3],[2,3,4,1,1,1,3],[3,1,2,4,4,3,2],[1,3,4,1,2,4,3],[3,3,1,1,4,2,1],[2,3,2,4,1,2,1],[3,4,3,1,1,2,1],[2,1,1,2,3,3,1],[4,4,2,3,3,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,1,0,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[24,31],[16,23],[10,17]],"d2":0.3491686460807601,"phase":"Thác liên hoàn","goal":"Thử thách. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D4→D5.","tier":4,"wins":3,"total":24},"83":{"key":[7,6,3,3,6,false,[[1,9,3,9,2,9,1],[1,2,2,3,1,1,3],[2,3,1,19,1,13,3],[14,1,35,1,36,3,2],[3,1,3,2,3,2,2],[2,3,3,2,2,3,1]],[[3,1,1,3,3,2,2],[3,3,2,2,1,1,1],[2,2,1,1,1,1,3],[1,2,2,3,2,2,1],[2,3,2,2,3,3,1],[1,2,2,2,3,1,2],[1,2,1,1,2,3,2],[3,3,3,2,3,2,3],[3,2,2,3,3,2,2],[2,1,2,3,3,3,3],[3,1,1,2,2,3,3],[1,3,1,1,3,1,1],[3,3,3,2,3,1,3],[1,2,2,3,1,3,3],[3,2,2,1,3,3,2],[3,1,1,1,1,3,3],[2,1,2,2,1,2,3],[3,3,3,3,2,3,3],[1,1,2,1,3,3,2],[3,1,3,2,2,1,1],[3,2,2,3,1,2,1],[1,2,2,3,1,1,3],[1,2,1,2,2,3,3],[3,3,1,1,3,2,1],[3,1,1,1,1,3,3],[2,1,1,2,2,2,1],[1,2,1,1,1,1,1],[2,1,3,1,2,3,1],[1,2,1,3,2,3,2],[2,3,2,1,3,3,2],[1,3,3,2,2,1,2],[2,2,1,1,3,2,2],[3,1,2,3,1,2,3],[3,1,1,3,1,2,3],[2,3,3,1,2,3,1],[3,3,3,3,1,3,2],[1,1,2,1,2,3,2],[2,2,1,1,1,1,3],[3,2,3,3,1,3,3],[1,2,1,2,2,1,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[17,24],[17,18]],"d2":0.3101642572617822,"phase":"Thác liên hoàn","goal":"Vận dụng. Đưa băng đến F4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D3→D4.","tier":3,"wins":5,"total":21},"84":{"key":[6,7,3,4,10,false,[[9,2,9,4,9,2],[3,3,4,4,3,3],[4,4,3,1,2,13],[1,4,19,2,1,2],[3,14,4,1,29,1],[3,1,1,13,4,2],[1,3,1,2,3,3]],[[2,1,4,3,3,1],[4,1,1,4,3,2],[2,3,2,4,3,2],[3,4,4,2,2,3],[3,3,3,1,2,2],[2,3,1,1,3,4],[3,2,3,3,3,1],[4,1,4,4,3,4],[4,3,2,4,2,4],[1,3,2,1,4,4],[4,1,2,1,2,2],[1,4,4,4,3,2],[2,3,4,4,2,4],[3,3,1,4,1,4],[1,2,3,3,1,2],[1,3,2,1,4,2],[3,3,4,1,2,2],[4,3,4,3,1,2],[3,1,3,4,4,2],[2,3,1,3,1,1],[4,1,1,4,4,1],[3,1,2,4,2,3],[3,2,2,2,3,4],[2,1,2,3,1,1],[3,1,1,4,2,2],[1,2,1,3,1,4],[4,1,3,1,4,2],[2,2,4,3,3,2],[4,2,3,3,2,1],[4,4,4,1,2,3],[2,1,3,4,2,3],[2,3,4,3,1,4],[4,3,3,1,3,1],[1,3,1,1,2,1],[3,2,3,1,1,4],[2,1,4,1,4,4],[2,1,4,3,2,3],[4,3,4,3,2,2],[3,1,4,3,4,2],[1,2,3,3,4,4]],[0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[16,22],[9,15],[6,7]],"d2":0.29604193023676123,"phase":"Thác liên hoàn","goal":"Vận dụng. Đưa băng đến F5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E3→E4.","tier":3,"wins":5,"total":23},"85":{"key":[7,7,5,4,14,false,[[9,9,1,9,3,9,9],[4,2,2,3,2,2,4],[2,1,4,4,1,4,2],[1,18,13,2,1,19,3],[4,2,1,37,3,14,4],[2,3,3,1,1,4,4],[2,1,1,3,3,4,1]],[[3,1,4,2,3,4,4],[4,4,3,3,3,2,1],[4,4,4,4,1,2,4],[3,3,4,4,3,1,1],[2,2,4,4,4,2,1],[3,2,2,1,3,4,4],[1,4,1,4,3,3,4],[4,4,4,3,3,3,3],[2,2,4,1,2,1,4],[2,4,3,3,3,4,2],[2,2,2,3,1,4,1],[4,2,3,4,2,3,3],[1,4,4,3,3,3,4],[4,1,3,4,3,1,4],[2,4,2,2,3,3,1],[3,1,2,3,2,2,3],[3,1,4,2,1,4,4],[4,4,3,2,1,3,2],[3,3,4,1,2,3,1],[2,3,3,2,1,2,2],[1,3,2,4,3,2,3],[1,3,4,3,2,1,4],[4,1,4,2,4,2,4],[2,1,2,1,3,4,1],[1,1,3,3,1,3,2],[4,1,2,2,4,1,2],[3,4,4,4,2,3,1],[4,4,1,4,1,1,3],[1,1,2,2,4,4,4],[4,2,3,4,1,4,3],[1,4,1,4,2,4,1],[2,3,3,3,3,4,2],[3,1,1,3,3,3,1],[2,3,3,1,1,4,1],[2,2,4,3,4,1,3],[1,3,1,2,2,1,1],[1,4,2,2,3,3,1],[3,3,4,2,2,2,3],[3,3,2,3,3,4,2],[1,1,3,1,3,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[33,34],[12,19],[10,11],[8,9]],"d2":0.2854155776267642,"phase":"Thác liên hoàn","goal":"Vận dụng. Đưa băng đến C4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, B, D, F, G. Đường mẫu bắt đầu F5→G5.","tier":3,"wins":4,"total":24},"86":{"key":[6,6,2,3,7,false,[[1,9,1,2,9,2],[3,3,2,1,3,1],[1,1,2,2,1,2],[3,35,1,13,34,1],[3,3,14,3,3,1],[1,3,1,1,3,3]],[[3,1,2,3,3,2],[2,1,3,2,1,1],[1,3,1,2,1,3],[3,2,1,1,3,1],[3,1,1,3,2,1],[3,1,1,2,2,2],[2,3,1,3,1,1],[2,2,3,2,3,1],[1,2,2,1,3,3],[3,2,2,3,2,1],[2,3,3,3,2,1],[1,2,1,1,3,3],[1,2,1,3,2,1],[3,1,2,2,2,1],[3,2,2,3,3,2],[2,3,2,3,1,3],[1,1,2,3,2,2],[3,1,3,2,3,1],[3,2,3,1,3,3],[2,2,1,3,1,3],[3,3,3,2,2,1],[1,1,1,2,2,3],[1,1,3,2,2,3],[2,1,3,3,2,1],[1,3,2,3,3,1],[1,1,3,2,1,1],[3,2,1,2,2,1],[1,3,2,3,3,3],[1,3,1,2,3,2],[2,2,3,2,3,2],[3,3,2,1,3,1],[2,1,2,1,2,1],[1,2,3,1,3,1],[2,2,2,3,2,2],[3,3,3,1,3,2],[3,2,1,1,3,3],[1,2,2,1,3,3],[1,3,1,1,3,1],[1,3,2,1,2,3],[3,1,3,2,3,2]],[0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[13,14],[0,1]],"d2":0.27215952667908405,"phase":"Thác liên hoàn","goal":"Vận dụng. Đưa dây leo gai đến C2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu B3→C3.","tier":3,"wins":7,"total":18},"87":{"key":[7,6,3,3,7,false,[[9,1,9,1,1,3,9],[3,3,1,3,1,1,3],[2,2,3,2,3,13,3],[1,1,20,13,3,1,27],[2,3,2,14,2,2,3],[2,2,1,3,3,1,1]],[[2,1,2,2,3,2,2],[3,3,2,2,3,2,3],[1,2,3,2,2,3,3],[2,2,1,3,3,1,1],[1,3,1,1,3,2,3],[3,3,1,3,2,1,1],[3,2,3,3,1,3,1],[1,3,3,1,2,2,3],[2,2,1,2,2,3,1],[2,2,2,1,3,3,3],[3,3,2,3,2,2,3],[3,2,2,3,1,3,2],[3,2,1,1,2,1,2],[1,2,3,3,2,3,3],[1,3,1,2,2,3,2],[1,1,1,1,3,2,2],[1,3,2,1,2,1,3],[2,3,2,1,3,2,3],[1,1,2,3,1,3,1],[2,2,3,2,3,1,3],[1,1,1,2,2,2,2],[3,3,1,1,2,1,3],[2,1,1,3,2,2,3],[1,2,1,1,2,3,2],[2,2,1,2,3,3,3],[1,2,3,1,3,3,2],[2,3,2,3,3,1,3],[1,1,3,1,2,2,2],[2,2,2,3,2,1,3],[2,3,3,1,2,3,3],[2,3,1,3,3,1,1],[1,3,3,3,3,1,3],[1,2,1,2,2,2,3],[1,3,3,3,2,3,2],[1,3,2,2,3,1,3],[2,2,3,3,1,2,1],[3,1,2,2,2,2,3],[3,3,3,1,3,2,1],[1,3,1,1,2,1,2],[2,2,1,3,1,3,1]],[0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[13,20],[18,25]],"d2":0.28104286345558993,"phase":"Thác liên hoàn","goal":"Vận dụng. Đưa băng đến D3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, G. Đường mẫu bắt đầu G2→G3.","tier":3,"wins":4,"total":22},"88":{"key":[7,6,3,4,14,false,[[1,9,4,9,3,3,9],[1,4,1,3,3,1,1],[4,28,3,4,1,29,2],[3,3,2,21,4,1,1],[2,4,14,2,15,4,3],[2,3,2,3,1,4,1]],[[2,2,3,1,3,3,3],[1,1,3,1,4,3,3],[2,1,2,2,4,1,3],[3,2,3,2,3,2,2],[2,2,1,4,3,3,2],[2,3,4,3,2,1,4],[4,3,2,1,2,4,4],[4,2,3,4,1,3,4],[4,2,2,2,1,4,1],[1,3,3,1,4,2,2],[2,3,1,3,1,1,1],[2,1,4,3,3,4,3],[4,1,1,1,4,3,4],[1,1,2,2,3,1,1],[2,2,4,1,1,1,3],[1,1,4,2,1,4,1],[2,1,4,1,2,2,1],[2,1,1,3,3,1,1],[3,1,3,2,3,1,4],[2,2,3,1,4,3,1],[2,2,3,3,2,1,3],[1,4,2,4,4,2,4],[2,1,2,3,4,3,4],[2,3,3,2,3,2,1],[1,3,4,3,2,1,3],[2,1,3,4,4,3,1],[3,4,1,3,3,1,1],[3,1,2,2,3,3,1],[4,1,1,3,1,1,2],[1,2,3,2,3,2,3],[1,4,1,4,2,3,4],[2,3,1,2,3,2,1],[2,2,3,4,1,2,4],[3,3,3,3,4,4,1],[1,4,2,4,1,2,1],[4,1,3,4,4,2,1],[1,4,4,3,4,4,4],[3,2,3,2,2,3,4],[2,3,3,1,1,4,1],[3,2,1,3,2,1,3]],[0,0,0,0,0,0,0,0,0,4,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,25],[24,17]],"d2":0.16489007328447702,"phase":"Thác liên hoàn","goal":"Luyện tập. Chuyển một khỉ sang cột G để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D, G. Đường mẫu bắt đầu E3→E4.","tier":2,"wins":7,"total":20},"89":{"key":[6,7,3,4,12,false,[[4,9,9,3,9,4],[1,3,2,3,2,3],[3,4,3,1,1,2],[1,4,4,3,18,3],[2,34,1,14,3,3],[13,1,4,3,2,13],[1,4,3,4,1,2]],[[4,2,2,2,1,1],[4,1,4,1,2,3],[4,3,3,2,1,2],[1,4,4,3,1,4],[4,3,3,2,3,2],[3,1,3,2,3,2],[2,4,4,1,4,3],[2,1,3,3,3,4],[4,3,4,3,4,4],[1,4,4,1,3,4],[3,4,3,2,3,4],[1,3,1,1,3,4],[2,4,2,2,4,3],[3,1,3,4,1,2],[4,4,1,1,4,3],[2,4,2,3,4,1],[4,4,1,1,3,4],[3,1,1,1,4,3],[4,4,1,1,1,2],[4,3,4,1,4,1],[3,4,4,2,3,3],[3,4,2,4,3,1],[1,4,3,1,2,2],[1,4,2,1,2,1],[4,1,4,4,4,1],[4,1,3,4,2,2],[1,1,4,2,4,2],[1,4,1,3,1,3],[4,3,3,3,4,3],[2,2,2,4,3,4],[3,3,1,1,3,2],[4,1,1,3,3,3],[4,3,4,4,2,2],[4,1,3,3,1,3],[2,1,4,1,3,1],[1,4,2,2,1,2],[4,3,3,3,1,2],[2,4,1,1,4,4],[1,3,3,1,2,1],[1,3,1,4,4,3]],[0,0,0,0,0,0,0,1,0,0,0,0,1,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[0,1],[4,10]],"d2":0.19104016477857877,"phase":"Thác liên hoàn","goal":"Luyện tập. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, E. Đường mẫu bắt đầu A1→B1.","tier":2,"wins":8,"total":19},"90":{"key":[7,7,4,4,9,false,[[9,2,4,9,4,9,9],[3,3,2,2,3,1,4],[4,4,1,3,2,3,4],[29,2,3,35,4,4,3],[12,4,3,3,19,15,4],[4,2,1,2,3,1,3],[2,2,1,4,2,4,3]],[[2,4,4,4,3,2,3],[2,2,4,3,2,2,2],[2,2,3,4,3,2,2],[1,4,3,1,4,1,3],[4,3,2,1,3,2,4],[3,1,4,4,2,1,2],[4,3,1,2,3,1,1],[4,3,4,2,4,3,4],[4,2,2,4,3,3,1],[3,1,2,1,3,1,3],[1,2,4,3,2,2,4],[1,2,4,1,1,2,4],[2,2,1,1,1,1,2],[1,1,1,1,2,1,2],[3,4,3,4,2,1,1],[1,4,1,1,1,3,4],[3,4,1,2,2,3,3],[3,4,3,2,4,2,4],[3,2,3,4,4,3,1],[1,4,3,1,1,3,1],[2,1,3,3,3,2,2],[3,4,2,1,4,2,2],[1,2,2,2,2,3,3],[3,4,4,4,4,1,3],[4,2,3,4,1,1,2],[3,1,1,1,3,3,2],[1,3,3,4,3,3,1],[2,2,3,1,4,2,1],[4,3,4,2,4,4,2],[2,1,2,3,2,4,3],[4,4,1,1,4,4,4],[2,1,1,3,1,3,3],[4,2,3,1,1,4,3],[2,4,1,4,3,2,2],[3,1,3,4,1,2,3],[2,1,4,2,4,3,4],[2,1,1,1,1,3,2],[1,1,2,1,4,1,1],[2,1,4,4,3,2,1],[4,4,4,4,3,3,1]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,11],[2,3],[8,9]],"d2":0.323244082266201,"phase":"Thác liên hoàn","goal":"Thử thách. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, D, F, G. Đường mẫu bắt đầu D2→E2.","tier":4,"wins":8,"total":18},"91":{"key":[7,6,3,4,9,false,[[1,9,3,2,9,2,9],[2,2,1,1,3,2,1],[2,1,21,3,20,4,2],[1,13,1,4,2,16,3],[1,3,1,35,4,3,3],[4,1,2,2,1,3,4]],[[2,4,1,3,4,1,2],[1,3,2,4,3,1,2],[3,2,4,3,4,3,2],[1,1,3,1,2,4,4],[4,2,4,3,3,2,2],[2,1,4,4,1,3,3],[3,2,4,1,4,3,3],[2,3,2,2,4,3,4],[3,1,4,2,1,4,4],[3,2,1,4,3,4,4],[1,2,1,4,1,3,4],[4,3,2,2,3,3,1],[3,2,3,3,3,2,4],[2,2,1,1,2,1,2],[2,2,2,3,3,1,1],[4,4,4,3,3,1,1],[4,1,4,4,4,2,4],[3,4,1,2,4,4,4],[4,1,4,3,3,4,1],[3,1,4,3,1,4,3],[2,2,4,4,4,2,4],[2,2,2,2,3,1,1],[1,2,2,2,2,2,3],[3,3,2,2,1,4,3],[3,2,2,4,2,1,3],[4,4,2,2,3,3,4],[4,2,3,3,2,1,4],[2,2,3,3,1,2,2],[4,2,1,4,2,1,3],[2,2,3,4,2,2,4],[3,2,4,1,1,3,3],[3,4,3,4,3,1,4],[3,3,3,3,2,2,1],[4,4,1,2,3,3,2],[4,3,1,2,4,4,1],[1,2,4,4,2,2,3],[1,2,1,1,1,2,3],[2,3,3,4,2,3,1],[3,1,2,4,3,3,4],[4,2,2,3,1,3,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[22,23],[9,10]],"d2":0.24283837056504604,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, G. Đường mẫu bắt đầu B4→C4.","tier":3,"wins":10,"total":17},"92":{"key":[7,7,4,4,14,false,[[4,9,9,3,4,9,9],[1,3,3,1,1,3,1],[4,3,3,2,4,1,1],[4,4,34,3,34,4,4],[2,1,17,18,13,4,3],[4,15,4,4,2,15,4],[1,2,1,2,2,3,4]],[[1,1,1,1,3,3,1],[3,3,3,1,3,4,4],[3,1,2,3,1,1,2],[4,3,1,3,1,4,3],[3,4,3,1,4,2,4],[3,2,2,1,3,1,2],[1,4,3,3,3,1,3],[1,3,1,1,4,1,2],[4,2,2,4,3,4,1],[1,3,1,1,2,3,4],[1,3,3,2,4,1,4],[2,3,3,3,4,4,4],[4,4,2,3,3,1,4],[3,4,3,3,2,1,1],[1,2,2,3,1,2,1],[1,3,3,4,3,1,4],[2,3,4,2,3,4,4],[3,3,4,2,2,3,2],[1,1,4,4,2,1,3],[1,2,4,2,1,3,2],[3,2,2,4,4,3,3],[3,2,3,4,4,3,4],[2,2,2,4,3,2,1],[4,4,3,2,2,1,1],[3,4,4,2,1,2,3],[1,4,1,2,4,2,2],[2,1,2,4,3,2,2],[2,4,1,3,1,3,2],[4,4,1,1,2,4,4],[2,3,3,2,4,3,4],[2,4,1,2,1,1,1],[2,4,3,1,3,2,3],[2,2,3,2,4,1,2],[4,2,1,3,2,3,2],[3,3,2,3,4,2,4],[2,4,4,1,2,2,3],[3,3,1,4,2,3,4],[2,2,4,1,4,1,4],[3,1,3,4,2,2,4],[4,4,2,2,2,4,2]],[0,0,0,0,0,0,0,0,3,0,0,0,1,0,0,0,3,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[23,24],[25,24],[1,2],[3,4]],"d2":0.2949912204993899,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột G để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F, G. Đường mẫu bắt đầu C4→D4.","tier":3,"wins":9,"total":16},"93":{"key":[7,8,3,4,11,false,[[2,9,9,2,1,9,1],[4,1,2,1,4,2,1],[1,1,4,2,4,2,2],[4,29,3,3,2,29,4],[4,3,4,10,3,3,2],[1,15,2,37,4,15,1],[3,4,11,1,13,1,3],[3,3,1,2,2,1,4]],[[4,4,1,1,4,2,4],[4,4,3,2,1,4,4],[4,2,2,1,2,4,4],[4,1,4,2,1,1,2],[3,1,1,2,2,2,1],[3,3,2,2,4,2,1],[3,1,2,2,4,4,1],[3,3,2,1,2,4,3],[2,4,3,3,2,1,3],[3,1,2,3,3,2,2],[1,1,4,3,3,4,4],[2,4,3,1,1,2,2],[2,4,1,2,2,3,4],[4,4,2,3,3,1,3],[1,4,2,1,3,3,1],[2,4,2,1,2,4,2],[1,3,4,3,3,4,1],[1,4,3,3,4,4,3],[3,4,1,4,4,4,4],[3,2,1,4,3,1,4],[3,4,2,2,1,4,4],[4,3,2,4,2,4,2],[1,1,4,1,4,1,1],[3,2,4,4,1,4,3],[1,3,2,1,2,2,1],[4,3,4,1,3,2,2],[1,2,2,3,3,4,1],[2,1,3,3,3,1,2],[4,2,3,3,1,2,3],[3,2,1,1,1,3,2],[1,2,3,4,1,2,4],[3,3,4,2,2,1,1],[2,4,4,1,3,3,4],[1,4,4,1,4,1,4],[4,1,4,4,3,4,3],[4,3,4,4,1,1,3],[1,4,2,2,2,4,1],[2,3,4,2,1,4,3],[3,3,1,4,2,2,3],[3,2,4,4,1,4,4]],[0,0,0,0,0,0,0,0,0,4,0,4,0,0,0,4,0,0,0,3,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[25,32],[3,4],[10,11]],"d2":0.2960869121002622,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu E4→E5.","tier":3,"wins":7,"total":22},"94":{"key":[7,7,4,4,14,false,[[2,2,9,9,9,3,9],[4,13,1,4,2,2,1],[4,4,2,3,4,2,2],[2,2,3,19,3,3,13],[14,37,1,2,10,3,2],[2,2,4,18,4,1,2],[4,2,1,2,2,4,1]],[[1,2,4,2,1,4,4],[3,1,1,2,1,2,2],[1,3,4,1,3,4,3],[4,2,1,2,4,4,1],[1,4,4,4,1,3,3],[1,2,3,3,4,1,1],[3,3,1,4,1,1,3],[3,1,4,2,2,4,4],[1,3,3,4,4,1,2],[2,2,2,1,3,3,3],[2,1,1,1,3,1,3],[2,3,3,3,2,1,3],[2,3,4,2,3,3,4],[4,1,2,3,1,2,1],[3,3,2,3,4,4,3],[4,1,3,2,4,1,3],[2,2,4,3,1,2,3],[4,3,2,3,2,4,2],[2,1,4,1,1,3,2],[1,1,3,3,2,4,4],[1,4,4,2,1,3,3],[3,1,3,4,3,4,2],[4,1,2,3,2,2,2],[1,2,3,4,2,1,3],[4,1,3,2,2,3,3],[1,3,2,4,1,4,1],[1,1,1,3,4,4,4],[3,2,2,4,2,1,1],[3,1,2,2,1,4,1],[2,1,4,4,4,3,3],[3,2,1,2,1,3,1],[3,2,4,2,1,4,4],[2,2,4,2,3,3,4],[4,4,3,1,2,2,3],[4,2,2,2,2,1,1],[1,4,2,4,2,4,4],[4,1,1,1,1,2,4],[4,3,3,2,4,3,4],[3,1,4,4,4,4,1],[2,2,1,4,3,4,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,4,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[23,24],[9,10],[22,23]],"d2":0.2422465960665658,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, E, G. Đường mẫu bắt đầu C4→D4.","tier":3,"wins":10,"total":14},"95":{"key":[7,6,3,4,8,false,[[9,1,3,9,4,9,3],[2,4,2,3,2,1,4],[4,3,3,12,4,4,3],[4,37,3,28,4,36,1],[2,3,15,4,15,3,4],[3,2,4,1,1,2,4]],[[3,4,4,2,1,3,3],[1,3,1,1,2,3,4],[4,2,2,1,1,4,4],[4,3,1,3,4,1,4],[2,4,3,2,2,2,2],[1,3,1,2,1,1,1],[1,1,2,4,2,4,2],[1,1,4,3,3,2,3],[2,4,2,2,1,4,2],[1,4,3,4,4,2,1],[1,4,2,4,3,2,2],[1,1,3,4,2,4,1],[3,3,1,3,1,1,3],[1,1,4,2,2,3,3],[3,2,3,1,3,2,1],[2,1,1,4,4,1,3],[1,2,4,1,3,1,3],[4,2,1,3,1,4,3],[4,1,2,3,2,2,3],[4,1,1,4,2,1,2],[1,3,1,3,3,4,2],[3,4,2,1,4,3,3],[4,4,1,2,4,3,2],[2,4,3,3,2,2,2],[1,1,3,4,4,3,1],[1,2,4,4,3,3,4],[4,1,3,1,1,3,2],[3,1,2,4,4,4,2],[3,1,4,4,2,1,2],[1,3,4,2,3,3,4],[1,3,4,2,4,2,3],[2,3,1,4,4,2,4],[4,3,4,4,3,4,1],[1,4,4,2,4,2,1],[1,1,1,4,2,2,3],[4,3,3,4,1,1,2],[4,2,1,2,1,2,2],[3,2,2,1,2,2,3],[3,2,1,1,4,2,3],[4,3,4,2,4,2,3]],[0,0,0,0,0,0,0,0,0,2,0,1,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[18,19],[22,23],[1,8]],"d2":0.3500635554748502,"phase":"Đỉnh rừng xanh","goal":"Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu E3→F3.","tier":4,"wins":7,"total":20},"96":{"key":[7,6,4,4,13,false,[[9,4,9,3,9,3,9],[4,3,2,21,3,3,2],[2,28,3,1,29,2,1],[16,2,4,3,4,1,13],[4,3,3,2,1,1,3],[2,3,2,4,3,3,2]],[[4,2,2,4,3,4,3],[3,4,3,1,1,2,3],[4,3,3,3,3,1,3],[2,1,1,1,3,3,3],[2,1,4,3,1,3,1],[3,1,3,4,4,2,3],[1,4,4,2,4,1,2],[2,4,1,1,2,4,2],[2,3,4,3,4,4,3],[2,2,1,3,2,2,1],[1,2,3,3,1,2,4],[1,4,2,4,1,1,4],[3,4,2,2,1,1,2],[3,1,2,2,1,4,4],[3,1,1,3,1,1,4],[2,1,3,1,1,4,3],[3,3,2,4,3,2,4],[4,2,3,3,1,3,3],[1,3,4,1,3,1,1],[1,4,4,4,2,4,4],[3,3,3,2,3,3,3],[1,1,4,2,1,1,1],[4,2,2,1,4,1,1],[2,1,2,4,1,4,3],[3,4,3,1,3,4,3],[4,2,4,4,2,3,3],[3,3,1,2,1,2,4],[3,3,2,3,1,3,4],[4,1,2,4,3,1,4],[2,1,2,3,3,1,2],[4,4,1,3,1,1,1],[1,2,2,1,1,4,4],[2,4,2,3,2,4,1],[3,3,3,3,3,2,1],[1,2,3,2,4,3,3],[1,3,3,4,2,2,4],[3,2,4,2,4,2,2],[1,1,2,3,3,1,3],[1,4,2,2,3,2,3],[4,3,4,3,3,4,2]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,17],[25,24],[5,12],[12,13]],"d2":0.3122975614427426,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D2→D3.","tier":3,"wins":8,"total":22},"97":{"key":[7,6,4,4,16,false,[[9,9,2,2,3,9,9],[2,4,4,2,4,2,4],[1,1,37,1,34,4,2],[15,2,3,20,1,4,17],[4,1,3,4,3,27,4],[4,1,4,4,3,2,2]],[[3,2,3,4,4,3,1],[3,3,2,1,3,3,1],[4,3,1,1,4,3,1],[3,3,3,1,2,4,1],[4,3,1,4,4,2,3],[3,3,2,4,1,4,4],[4,2,4,3,2,1,3],[4,4,2,2,3,2,4],[2,1,4,2,3,4,4],[4,2,4,3,1,1,4],[4,3,3,4,1,2,2],[3,3,2,3,1,2,1],[1,2,1,2,2,1,2],[3,2,3,4,2,3,1],[3,1,1,1,2,3,1],[4,3,3,4,1,1,4],[3,4,2,4,4,4,4],[3,2,3,3,4,1,3],[2,1,2,2,4,3,4],[2,3,2,3,3,4,1],[3,3,3,1,1,4,4],[4,1,1,1,3,1,4],[2,3,4,4,3,4,4],[4,4,1,3,2,3,2],[1,3,4,3,4,1,3],[1,3,3,2,1,4,1],[1,1,3,2,4,1,4],[4,4,2,2,3,2,2],[3,4,3,1,2,2,2],[2,3,2,1,3,3,2],[1,3,3,4,1,4,3],[1,4,2,2,1,1,4],[2,1,4,1,4,4,4],[1,2,4,4,4,3,4],[1,2,3,4,1,3,2],[1,1,4,2,3,4,3],[2,4,4,4,2,2,4],[4,4,1,3,1,1,3],[2,1,4,4,2,2,3],[3,1,1,4,4,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[26,33],[17,18],[10,11]],"d2":0.21290093081164402,"phase":"Đỉnh rừng xanh","goal":"Luyện tập. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, B, F, G. Đường mẫu bắt đầu F4→F5.","tier":2,"wins":10,"total":13},"98":{"key":[7,6,3,3,6,false,[[1,9,3,2,9,9,1],[3,3,1,1,3,2,3],[1,2,1,18,2,1,3],[1,13,35,2,34,11,2],[2,3,3,27,3,3,1],[1,1,3,1,2,2,1]],[[2,2,1,1,2,2,1],[1,3,2,3,1,3,2],[1,2,3,3,2,3,3],[2,1,2,3,3,2,2],[2,1,1,1,1,2,2],[2,2,1,1,2,1,2],[2,3,1,1,2,1,2],[1,1,3,2,1,1,3],[2,2,3,2,1,3,3],[2,2,2,1,2,3,2],[3,3,1,1,1,2,1],[2,3,3,1,2,2,3],[3,1,3,3,2,3,1],[2,1,2,1,1,2,1],[3,2,2,3,3,3,2],[3,1,3,2,2,2,2],[1,3,2,3,2,2,3],[2,3,1,3,2,2,1],[2,2,3,2,1,2,3],[2,2,3,2,1,1,2],[1,2,1,2,1,1,1],[3,1,3,1,2,2,3],[3,2,2,3,3,3,1],[1,2,2,3,2,1,2],[1,2,2,3,1,1,1],[1,2,3,3,2,3,3],[3,2,2,3,2,1,2],[1,3,3,2,2,2,1],[3,2,1,1,2,1,2],[2,1,2,1,2,1,2],[3,3,3,3,1,2,2],[1,1,1,2,3,3,1],[3,3,2,3,2,3,1],[3,2,2,1,1,2,2],[1,3,3,2,2,1,2],[1,2,2,1,1,1,1],[1,3,1,3,1,1,1],[2,1,2,2,2,1,3],[1,2,3,3,2,2,2],[1,3,1,1,3,2,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[10,11]],"d2":0.1939763757487544,"phase":"Đỉnh rừng xanh","goal":"Luyện tập. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, F. Đường mẫu bắt đầu D2→E2.","tier":2,"wins":10,"total":10},"99":{"key":[7,7,4,4,15,false,[[9,4,9,3,9,3,9],[4,3,1,2,3,2,3],[1,4,4,2,3,4,2],[29,1,2,14,4,2,26],[1,3,2,18,4,1,3],[1,2,13,4,13,1,3],[3,3,1,4,3,4,4]],[[2,2,4,2,1,4,2],[4,4,4,3,3,1,3],[2,4,3,2,2,4,4],[1,4,4,1,1,3,1],[1,1,3,4,4,4,2],[3,3,4,1,3,1,3],[2,3,2,4,3,2,4],[3,2,3,3,2,2,2],[1,4,2,4,1,4,1],[2,1,1,1,2,4,4],[1,3,3,1,4,4,2],[1,2,2,3,4,3,3],[1,4,3,1,2,4,3],[3,3,1,3,4,2,1],[1,1,1,3,4,2,1],[3,3,1,4,3,2,3],[4,2,3,1,3,4,4],[2,4,2,4,4,2,2],[2,2,2,4,2,3,4],[4,4,3,1,1,1,4],[3,1,4,3,4,3,3],[3,4,4,2,3,2,3],[3,3,1,2,2,1,1],[1,1,3,1,3,1,4],[1,3,3,3,4,3,2],[1,2,3,1,3,2,1],[4,3,4,4,4,3,1],[2,3,1,4,1,1,2],[2,1,2,1,1,4,4],[1,4,4,3,1,1,4],[1,1,1,4,4,2,4],[4,4,3,1,1,3,1],[1,1,4,4,2,3,1],[1,1,1,2,4,1,4],[3,3,1,4,4,2,2],[3,4,4,3,3,1,3],[1,3,4,2,1,1,3],[3,2,3,2,4,3,4],[4,4,2,2,2,3,1],[1,1,1,1,3,4,3]],[0,0,0,0,0,0,0,0,0,1,0,3,0,0,0,0,0,0,0,0,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[32,33],[28,29],[17,24],[1,8]],"d2":0.27963274041006053,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu E5→F5.","tier":3,"wins":7,"total":18},"100":{"key":[7,8,5,4,11,false,[[2,9,9,9,3,9,9],[1,4,3,3,2,1,3],[2,3,2,4,2,4,4],[27,2,3,2,4,1,26],[4,1,1,21,3,2,1],[4,15,12,37,13,15,3],[2,2,1,2,2,3,1],[1,3,3,2,2,4,3]],[[2,2,1,4,3,4,2],[2,4,2,3,1,1,3],[2,2,2,3,2,3,2],[3,4,3,4,1,1,3],[4,4,4,2,3,2,4],[2,2,2,3,3,3,1],[4,1,4,1,1,4,1],[4,3,2,3,1,1,4],[4,4,1,2,1,4,4],[3,3,1,3,2,2,3],[4,2,2,1,4,3,3],[3,2,3,2,3,3,4],[1,4,3,2,3,4,1],[4,4,3,3,1,2,1],[1,2,1,4,1,3,3],[1,4,2,4,3,1,3],[2,2,4,3,2,4,3],[1,2,3,3,3,3,3],[2,2,1,2,1,4,3],[4,2,2,2,3,1,2],[4,3,4,1,3,1,4],[1,4,2,4,4,1,3],[4,4,4,3,2,3,3],[1,2,3,2,4,3,2],[1,3,2,4,4,2,2],[2,3,3,1,1,4,1],[3,2,4,4,4,2,3],[2,4,1,3,4,4,4],[2,4,1,2,2,2,2],[2,4,1,3,1,4,3],[1,4,3,3,4,4,1],[1,2,3,3,1,4,2],[1,2,4,2,2,3,4],[4,1,3,2,2,4,4],[3,1,1,3,1,4,2],[2,3,1,3,3,1,4],[1,3,4,4,3,1,3],[1,2,3,4,4,4,3],[4,1,4,1,4,2,3],[1,1,1,1,1,1,3]],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,0,1,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"path":[[17,24],[7,14],[11,12]],"d2":0.282718988793458,"phase":"Đỉnh rừng xanh","goal":"Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, D, F, G. Đường mẫu bắt đầu D3→D4.","tier":3,"wins":6,"total":21}}
+let ref=null,report=null,auto=null,timer=null
+function findReport(l){
+ const v=catalog[l.level]
+ if(!v||!Number.isInteger(l.level))return null
+ const grid=l.gridRowsTopToBottomActiveWidth??Array.from({length:l.boardHeight},(_,y)=>l.gridCodes56BottomUp.slice((l.boardHeight-y-1)*7,(l.boardHeight-y-1)*7+l.boardWidth))
+ const layers=l.spawnLayersActiveWidth??l.spawnLayersBlockCodes7.map(x=>x.slice(0,l.boardWidth))
+ const k=[l.boardWidth,l.boardHeight,l.targetRockets,l.availableColorCount,l.moves,l.loopAuthoredSpawnLayers??false,grid,layers,l.underlyingFruitCodes56BottomUp]
+ return JSON.stringify(k)===JSON.stringify(v.key)?v:null
+}
+function pause(){clearInterval(timer);timer=null;txt('play','▶ Phát lời giải')}
+function selectRoute(useReport){
+ pause();r=useReport?report:auto
+ r.source=useReport?'report':'search'
+ status((auto.U?'Tự tìm được đường thắng sau '+auto.U+' lượt. ':auto.reason+' ')+auto.tested.toLocaleString('vi-VN')+' nước đã xét.'+(report?' Đã đối chiếu đường mẫu với báo cáo.':''),!r.U)
+ render()
+}
+$('reference').onclick=()=>selectRoute(true)
+$('automatic').onclick=()=>selectRoute(false)
+$('home').onclick=()=>frame(0)
+$('play').onclick=()=>{
+ if(timer)return pause()
+ if(!r?.U)return
+ if(index>=r.U)frame(0)
+ txt('play','Ⅱ Tạm dừng')
+ timer=setInterval(()=>{frame(index+1,true);if(index>=r.U)pause()},1750)
+}
+function explain(step,i){
+ const w=step.waves,desc=[],gain=step.rescued-(i?r.steps[i-1].rescued:0)
+ const dropped=w.reduce((sum,x)=>sum+x.normal+x.extra,0),locks=w.reduce((sum,x)=>sum+x.locks,0)
+ if(!w.length)desc.push('Đổi chỗ chuẩn bị')
+ if(w.length>1)desc.push(w.length+' đợt')
+ if(dropped)desc.push('hạ '+dropped+' hàng')
+ if(locks)desc.push('gỡ '+locks+' lớp khóa')
+ for(const v of w){
+  if(v.created.length)desc.push('tạo '+v.created.join(', '))
+  if(v.fired.length)desc.push('kích hoạt '+v.fired.join(', '))
+ }
+ if(!desc.length)desc.push('Ghép trái, chưa hạ khỉ')
+ const delta=step.to-step.from
+ return {dir:Math.abs(delta)===r.W?(delta>0?'lên':'xuống'):(delta>0?'phải':'trái'),text:desc.join(' · '),gain}
+}
+$('textSave').onclick=()=>{
+ if(!r?.U)return
+ const text=[$('name').textContent,$('source').textContent,'Độ khó tổng D2 = '+fmt(r.D2)+' · '+$('grade').textContent,'Lượt dùng / cấp = '+r.U+' / '+r.M,'A1 ở góc dưới trái. Vuốt từ ô đầu đến ô sau.',...r.steps.map((s,i)=>{const d=explain(s,i);return (i+1)+'. '+s.swap+' ('+d.dir+') · '+d.text+' · Đã cứu '+s.rescued+'/'+r.T+' khỉ'})].join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+text],{type:'text/plain;charset=utf-8'}));a.download='MonkeyCrush-'+r.source+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+function render(){
+ const {W,H,M,U,L,opening:o,map,space,route,move,D2,steps,skipped}=r
+ $('result').hidden=false
+ txt('name','Màn '+(Number.isInteger(raw.level)?raw.level:'tùy chỉnh')+' · '+W+' × '+H)
+ txt('fileName',fileLabel+' · '+L+' lớp bù')
+ txt('score',fmt(D2));txt('pressure',(U||'—')+' / '+M)
+ $('fill').style.width=(U?100*U/M:0)+'%'
+ txt('estimate',U?'Còn '+(M-U)+' lượt · Đã dùng '+(100*U/M).toFixed(1).replace('.',',')+'% ngân sách':'Chưa tính D2 vì thiếu đường thắng.')
+ txt('formula',U?'D2 = '+U+' / ('+U+' + '+M+' × '+fmt(map)+')':'D2 = U / (U + M × Gmap2)')
+ const official=r===report
+ txt('grade',U?(100*D2).toFixed(2).replace('.',',')+' / 100':'')
+ txt('source',official?'Theo lời giải mẫu trong báo cáo':U?'Theo đường tự tìm từ JSON':'Chưa có lời giải')
+ txt('solutionTitle',official?'Lời giải mẫu':'Lời giải mẫu · Tự tìm')
+ txt('verified',U?U+' lượt · '+r.T+'/'+r.T+' khỉ':'Chưa giải được')
+ $('intro').hidden=!report
+ if(report){
+  txt('intro',ref.phase+' · Mức '+ref.tier+' — '+['','Làm quen / nghỉ','Luyện tập','Vận dụng','Thử thách'][ref.tier]+'. '+ref.goal)
+  txt('reference','Báo cáo · '+report.U+' lượt')
+  txt('automatic',auto.U?'Tự tìm · '+auto.U+' lượt':'Tự tìm · chưa có')
+ }
+ $('choice').hidden=!report
+ $('reference').setAttribute('aria-pressed',String(official))
+ $('automatic').setAttribute('aria-pressed',String(!official))
+ txt('modeNote',report?'Cùng một màn có thể có nhiều đường thắng. D2 thay đổi theo số lượt của đường đang chọn.':'Không có bản báo cáo khớp cấu hình này. Chỉ dùng dữ liệu từ JSON.')
+ txt('routeTitle',U?'Chọn một lượt để xem bàn sau khi vuốt.':'Chưa có các bước để phát lại.')
+ $('quick').hidden=!U
+ $('route').replaceChildren()
+ if(U)steps.forEach((s,i)=>{
+  const b=document.createElement('button'),d=explain(s,i)
+  b.innerHTML='<i>'+(i+1)+'</i><strong>'+s.swap+'<br><small>Vuốt '+d.dir+'</small></strong><small>'+d.text+'</small><em>Đã cứu<br><b>'+s.rescued+'/'+r.T+'</b></em>'
+  b.onclick=()=>{frame(i+1);if(innerWidth<781)$('board').scrollIntoView({block:'center'})}
+  $('route').appendChild(b)
+ })
+ $('breakdown').innerHTML=''
+ if(report){
+   const line='Mức thiết kế '+ref.tier+'/4 · Mô phỏng gốc '+ref.wins+'/'+ref.total+' ván thắng.'
+   $('breakdown').innerHTML='<details><summary>Đối chiếu các báo cáo</summary><p>'+line+' Đây là thông số thiết kế và kết quả thử, không phải điểm D2.</p><p>Đường báo cáo · U = '+report.U+', D2 = '+fmt(report.D2)+'. '+(auto.U?'Đường tự tìm · U = '+auto.U+', D2 = '+fmt(auto.D2)+'.':'')+'</p><p>Đối chiếu với bảng Level Construction, phụ lục 100 màn và báo cáo Công thức V2.</p></details>'
+ }
+ txt('advice',U?(M===U?'Đường này dùng hết lượt. Thêm 1 lượt để thử tạo khoảng dự phòng.':('Thử giảm M xuống '+(M-1)+' lượt. Nếu giữ đường này, D2 sẽ là '+fmt(U/(U+(M-1)*map))+'.')):!o.P?'Kiểm tra các ô khóa và cặp có thể đổi.':'Thử mở rộng phạm vi tìm kiếm, tăng lượt hoặc bổ sung lớp bù rồi thử lại.')
+ txt('limits',[skipped.empty?'Cạn lớp bù: '+skipped.empty:'',skipped.random?'Cần chọn màu ngẫu nhiên: '+skipped.random:'',skipped.cap?'Chuỗi quá dài: '+skipped.cap:''].filter(Boolean).join(' · '))
+ $('stats').innerHTML=[['Ghép A',o.A],['Combo B',o.B],['Hợp lệ P',o.P],['Gspace',fmt(space)],['Groute',fmt(route)],['Gmove',fmt(move)]].map(([n,v])=>'<div><small>'+n+'</small><b>'+v+'</b></div>').join('')
+ txt('map','Gmap2 = '+fmt(map)+'　·　Gmove = ('+o.A+' + '+o.B+') / '+o.P)
+ $('effects').innerHTML=''
+ if(U){
+  let rows=[['Đợt đầu',0,0,0],['Đợt sau',0,0,0]]
+  for(let s of steps)s.waves.forEach((w,i)=>{let v=rows[+!!i];v[1]+=w.normal;v[2]+=w.extra;v[3]+=w.locks})
+  $('effects').innerHTML='<br>'+tab(['Tiến độ','Ghép','Nổ thêm','Lớp khóa'],rows)
+ }
+ frame(0)
+}
+function download(data,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+$('pick').onclick=()=>$('file').click()
+$('file').onchange=e=>{input([...e.target.files]);e.target.value=''}
+document.ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')}
+document.ondragleave=()=>$('drop').classList.remove('drag')
+document.ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');input([...e.dataTransfer.files])}
+$('sample').onclick=()=>{token++;$('width').value='12';load(demo,'level_49.json · Mẫu')}
+$('demoSave').onclick=()=>download(demo,'level_49')
+$('run').onclick=run;$('stop').onclick=()=>{clear();status('Đã dừng.')}
+$('budget').oninput=$('width').onchange=()=>{clear();status('Thông số đã thay đổi. Bấm Tìm đường thắng để tính lại.')}
+$('reset').onclick=()=>{if(raw)load(raw,fileLabel)}
+$('prev').onclick=()=>frame(index-1);$('next').onclick=()=>frame(index+1)
+$('save').onclick=()=>download({formula:'V2',source:fileLabel,level:{...raw,moves:r.M},analysis:r},'MonkeyCrush-V2-analysis')
+$('saveLevel').onclick=()=>download({...raw,moves:r.M},'MonkeyCrush-level')
+$('print').onclick=()=>window.print()
+$('sample').click()
+</script></body></html>

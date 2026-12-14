@@ -1,0 +1,3039 @@
+[
+  {
+    "level": 1,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Tập vuốt dọc một lần tại A4 → A3 để ghép ba trái và cứu khỉ. Bàn một cột giúp nhìn ngay quan hệ giữa bộ ghép và đường rơi.",
+    "change": null,
+    "kind": "tutorial",
+    "signature": "tutorial:0",
+    "target": 7.43801652892562,
+    "points": 7.43801652892562,
+    "oldMoves": 16,
+    "newMoves": 16,
+    "open": {
+      "P": 3,
+      "A": 1,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 0,
+      "normal": 3,
+      "extra": 0
+    },
+    "route": "A4→A3"
+  },
+  {
+    "level": 2,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Tập nhận ra một bộ ghép có thể dọn phần dưới nhiều cột trong cùng lượt. Theo dõi cột A, B. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "monkey",
+      "a": 30,
+      "b": 28
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 10.863509749303619,
+    "points": 11.080711354309166,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 27,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 0,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "D2→D3"
+  },
+  {
+    "level": 3,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Tập chọn nước dưới cột có khỉ và nhìn kết quả trước khi vuốt tiếp. Theo dõi cột B, C. Đường mẫu bắt đầu B1→C1.",
+    "change": {
+      "kind": "monkey",
+      "a": 31,
+      "b": 30
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 17.894736842105264,
+    "points": 17.94871794871795,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 35,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 0,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "B1→C1 C2→D2"
+  },
+  {
+    "level": 4,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu E3→E4.",
+    "change": {
+      "kind": "monkey",
+      "a": 30,
+      "b": 31
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 19.073569482288832,
+    "points": 19.209039548022602,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 34,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 2,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "E3→E4 A1→B1"
+  },
+  {
+    "level": 5,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, D. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "monkey",
+      "a": 29,
+      "b": 30
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 9.289617486338797,
+    "points": 9.138381201044385,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 35,
+      "A": 17,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 2,
+      "normal": 5,
+      "extra": 1
+    },
+    "route": "D2→D3"
+  },
+  {
+    "level": 6,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện chia sự chú ý giữa nhiều cột sau mỗi lần trái rơi. Theo dõi cột A, C, D. Đường mẫu bắt đầu B2→C2.",
+    "change": {
+      "kind": "monkey",
+      "a": 29,
+      "b": 28
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 16.87979539641944,
+    "points": 16.87979539641944,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 33,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 4,
+      "normal": 8,
+      "extra": 1
+    },
+    "route": "B2→C2 C1→D1"
+  },
+  {
+    "level": 7,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột B, C. Đường mẫu bắt đầu C2→C3.",
+    "change": {
+      "kind": "monkey",
+      "a": 38,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 8.8659793814433,
+    "points": 8.894878706199458,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 44,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 2,
+      "normal": 6,
+      "extra": 2
+    },
+    "route": "C2→C3"
+  },
+  {
+    "level": 8,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, E. Đường mẫu bắt đầu C1→C2.",
+    "change": {
+      "kind": "monkey",
+      "a": 29,
+      "b": 30
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 19.724770642201833,
+    "points": 19.575113808801213,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 43,
+      "A": 20,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 1,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "C1→C2 C1→C2"
+  },
+  {
+    "level": 9,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện chia sự chú ý giữa nhiều cột sau mỗi lần trái rơi. Theo dõi cột C, E, F. Đường mẫu bắt đầu E3→F3.",
+    "change": {
+      "kind": "monkey",
+      "a": 38,
+      "b": 40
+    },
+    "kind": "placement",
+    "signature": "placement:4",
+    "target": 15.588235294117647,
+    "points": 15.588235294117647,
+    "oldMoves": 14,
+    "newMoves": 14,
+    "open": {
+      "P": 53,
+      "A": 17,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 2,
+      "special": 3,
+      "normal": 6,
+      "extra": 6
+    },
+    "route": "E3→F3 E1→F1"
+  },
+  {
+    "level": 10,
+    "chapter": "Vườn đầu tiên",
+    "role": "Làm quen hoặc hồi sức",
+    "aim": "Làm quen hoặc hồi sức. Luyện nhận ra bộ ghép nối với đường rơi của khỉ. Theo dõi cột C, D. Đường mẫu bắt đầu B3→B4.",
+    "change": {
+      "kind": "monkey",
+      "a": 29,
+      "b": 30
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 9.289617486338797,
+    "points": 9.433962264150944,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 35,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 0,
+      "special": 2,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "B3→B4"
+  },
+  {
+    "level": 11,
+    "chapter": "Suối băng",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến C4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu D1→E1.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 23,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 29.761904761904763,
+    "points": 29.761904761904763,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 30,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 1,
+      "normal": 6,
+      "extra": 0
+    },
+    "route": "D1→E1 B2→C2"
+  },
+  {
+    "level": 12,
+    "chapter": "Suối băng",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D. Đường mẫu bắt đầu D1→E1.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 24.19730107026524,
+    "points": 24.024024024024026,
+    "oldMoves": 9,
+    "newMoves": 9,
+    "open": {
+      "P": 40,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 1,
+      "special": 1,
+      "normal": 7,
+      "extra": 1
+    },
+    "route": "D1→E1 A2→B2"
+  },
+  {
+    "level": 13,
+    "chapter": "Suối băng",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C. Đường mẫu bắt đầu C2→C3.",
+    "change": {
+      "kind": "monkey",
+      "a": 31,
+      "b": 30
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 18.726591760299627,
+    "points": 18.787250583052607,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 29,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 1,
+      "normal": 4,
+      "extra": 2
+    },
+    "route": "C2→C3"
+  },
+  {
+    "level": 14,
+    "chapter": "Suối băng",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến C5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu E5→F5.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 30,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 23.315186784306366,
+    "points": 23.435436190955404,
+    "oldMoves": 15,
+    "newMoves": 14,
+    "open": {
+      "P": 46,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 0,
+      "special": 2,
+      "normal": 8,
+      "extra": 0
+    },
+    "route": "E5→F5 D2→E2 B3→C3"
+  },
+  {
+    "level": 15,
+    "chapter": "Suối băng",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến E4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu B4→C4.",
+    "change": {
+      "kind": "blocker",
+      "a": 18,
+      "b": 25,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:6",
+    "target": 28.158982511923693,
+    "points": 27.92457589708015,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 41,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 4,
+      "normal": 11,
+      "extra": 1
+    },
+    "route": "B4→C4 E1→F1 C1→D1"
+  },
+  {
+    "level": 16,
+    "chapter": "Suối băng",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C. Đường mẫu bắt đầu C4→D4.",
+    "change": {
+      "kind": "monkey",
+      "a": 35,
+      "b": 36
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 29.45454545454546,
+    "points": 29.540481400437635,
+    "oldMoves": 10,
+    "newMoves": 7,
+    "open": {
+      "P": 36,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 0,
+      "special": 0,
+      "normal": 8,
+      "extra": 0
+    },
+    "route": "C4→D4 B1→B2"
+  },
+  {
+    "level": 17,
+    "chapter": "Suối băng",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 34.46244477172312,
+    "points": 34.46244477172312,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 39,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 0,
+      "special": 0,
+      "normal": 8,
+      "extra": 0
+    },
+    "route": "D2→D3 B2→C2"
+  },
+  {
+    "level": 18,
+    "chapter": "Suối băng",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến D2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D. Đường mẫu bắt đầu D5→E5.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 10,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:18",
+    "target": 35.66121842496285,
+    "points": 35.66121842496285,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 33,
+      "A": 5,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 0,
+      "special": 0,
+      "normal": 8,
+      "extra": 0
+    },
+    "route": "D5→E5 B3→C3 B2→C2 B1→B2"
+  },
+  {
+    "level": 19,
+    "chapter": "Suối băng",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu C5→C6.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 42
+    },
+    "kind": "placement",
+    "signature": "placement:4",
+    "target": 33.579335793357934,
+    "points": 33.659839715048975,
+    "oldMoves": 18,
+    "newMoves": 15,
+    "open": {
+      "P": 54,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 2,
+      "special": 3,
+      "normal": 12,
+      "extra": 3
+    },
+    "route": "C5→C6 C3→D3 D3→D4 D3→D4 C1→C2"
+  },
+  {
+    "level": 20,
+    "chapter": "Suối băng",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến E2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E. Đường mẫu bắt đầu B4→C4.",
+    "change": {
+      "kind": "blocker",
+      "a": 8,
+      "b": 11,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:18",
+    "target": 40.80791426215993,
+    "points": 40.974825923942156,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 34,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 2,
+      "special": 4,
+      "normal": 8,
+      "extra": 1
+    },
+    "route": "B4→C4 B1→C1 B1→B2"
+  },
+  {
+    "level": 21,
+    "chapter": "Đường sọc",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, E. Đường mẫu bắt đầu E3→E4.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 35
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 30.337078651685395,
+    "points": 30.05464480874317,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 55,
+      "A": 18,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 1,
+      "normal": 5,
+      "extra": 3
+    },
+    "route": "E3→E4 A2→B2"
+  },
+  {
+    "level": 22,
+    "chapter": "Đường sọc",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa mật ong đến B2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu F1→F2.",
+    "change": {
+      "kind": "blocker",
+      "a": 22,
+      "b": 8,
+      "code": 12
+    },
+    "kind": "placement",
+    "signature": "placement:21",
+    "target": 18.061115897227996,
+    "points": 18.061115897227996,
+    "oldMoves": 19,
+    "newMoves": 19,
+    "open": {
+      "P": 44,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 6,
+      "special": 5,
+      "normal": 9,
+      "extra": 3
+    },
+    "route": "F1→F2 E2→F2 C1→C2"
+  },
+  {
+    "level": 23,
+    "chapter": "Đường sọc",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa mật ong đến E3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D. Đường mẫu bắt đầu C1→C2.",
+    "change": {
+      "kind": "blocker",
+      "a": 16,
+      "b": 18,
+      "code": 12
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 27.73117874627683,
+    "points": 27.73117874627683,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 50,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 2,
+      "special": 2,
+      "normal": 3,
+      "extra": 5
+    },
+    "route": "C1→C2 D5→D6 C2→D2"
+  },
+  {
+    "level": 24,
+    "chapter": "Đường sọc",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu F2→F3.",
+    "change": {
+      "kind": "monkey",
+      "a": 29,
+      "b": 28
+    },
+    "kind": "placement",
+    "signature": "placement:16",
+    "target": 39.04761904761905,
+    "points": 39.130434782608695,
+    "oldMoves": 6,
+    "newMoves": 4,
+    "open": {
+      "P": 42,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 1,
+      "normal": 8,
+      "extra": 1
+    },
+    "route": "F2→F3 D3→E3"
+  },
+  {
+    "level": 25,
+    "chapter": "Đường sọc",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến A5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu D1→E1.",
+    "change": {
+      "kind": "blocker",
+      "a": 14,
+      "b": 28,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:15",
+    "target": 35.7309668379262,
+    "points": 35.912482186268754,
+    "oldMoves": 14,
+    "newMoves": 11,
+    "open": {
+      "P": 51,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 1,
+      "special": 2,
+      "normal": 14,
+      "extra": 1
+    },
+    "route": "D1→E1 D3→E3 D2→D3 A3→B3"
+  },
+  {
+    "level": 26,
+    "chapter": "Đường sọc",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D2→E2.",
+    "change": {
+      "kind": "monkey",
+      "a": 39,
+      "b": 40
+    },
+    "kind": "placement",
+    "signature": "placement:22",
+    "target": 29.37853107344633,
+    "points": 29.37853107344633,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 52,
+      "A": 21,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 7,
+      "special": 6,
+      "normal": 10,
+      "extra": 2
+    },
+    "route": "D2→E2 A1→A2"
+  },
+  {
+    "level": 27,
+    "chapter": "Đường sọc",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa mật ong đến E3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu G1→G2.",
+    "change": {
+      "kind": "blocker",
+      "a": 11,
+      "b": 18,
+      "code": 12
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 18.953903051116104,
+    "points": 18.953903051116104,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 41,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 4,
+      "normal": 6,
+      "extra": 3
+    },
+    "route": "G1→G2"
+  },
+  {
+    "level": 28,
+    "chapter": "Đường sọc",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu E3→E4.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 44
+    },
+    "kind": "placement",
+    "signature": "placement:4",
+    "target": 25.627717772478608,
+    "points": 25.627717772478608,
+    "oldMoves": 8,
+    "newMoves": 8,
+    "open": {
+      "P": 58,
+      "A": 13,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 1,
+      "normal": 6,
+      "extra": 4
+    },
+    "route": "E3→E4 C1→D1"
+  },
+  {
+    "level": 29,
+    "chapter": "Đường sọc",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa băng đến D3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu A4→A5.",
+    "change": {
+      "kind": "blocker",
+      "a": 19,
+      "b": 17,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 16.994528565975315,
+    "points": 16.994528565975315,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 53,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 3,
+      "normal": 12,
+      "extra": 4
+    },
+    "route": "A4→A5 D4→E4"
+  },
+  {
+    "level": 30,
+    "chapter": "Đường sọc",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến A4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu C3→D3.",
+    "change": {
+      "kind": "blocker",
+      "a": 14,
+      "b": 21,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:24",
+    "target": 37.874648289361005,
+    "points": 37.874648289361005,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 43,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 3,
+      "normal": 8,
+      "extra": 4
+    },
+    "route": "C3→D3 C1→C2 C1→D1 B2→C2"
+  },
+  {
+    "level": 31,
+    "chapter": "Đầm thạch",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D. Đường mẫu bắt đầu B4→C4.",
+    "change": {
+      "kind": "monkey",
+      "a": 39,
+      "b": 38
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 29.681201905459876,
+    "points": 28.673073859714332,
+    "oldMoves": 10,
+    "newMoves": 7,
+    "open": {
+      "P": 50,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 2,
+      "normal": 7,
+      "extra": 1
+    },
+    "route": "B4→C4 D3→E3"
+  },
+  {
+    "level": 32,
+    "chapter": "Đầm thạch",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thạch hồng đến E2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, E. Đường mẫu bắt đầu C3→D3.",
+    "change": {
+      "kind": "blocker",
+      "a": 18,
+      "b": 11,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:6",
+    "target": 40.092443729903536,
+    "points": 40.51035603086503,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 57,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 8,
+      "special": 7,
+      "normal": 9,
+      "extra": 1
+    },
+    "route": "C3→D3 C4→C5 C3→D3 C2→C3 C4→C5"
+  },
+  {
+    "level": 33,
+    "chapter": "Đầm thạch",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E. Đường mẫu bắt đầu D5→D6.",
+    "change": {
+      "kind": "monkey",
+      "a": 37,
+      "b": 36
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 30.728376327769347,
+    "points": 30.728376327769347,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 50,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 2,
+      "normal": 6,
+      "extra": 2
+    },
+    "route": "D5→D6 A2→B2 D5→D6"
+  },
+  {
+    "level": 34,
+    "chapter": "Đầm thạch",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến D3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu A3→B3.",
+    "change": {
+      "kind": "blocker",
+      "a": 10,
+      "b": 17,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:6",
+    "target": 49.590680100755655,
+    "points": 49.43040362127499,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 52,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 1,
+      "special": 1,
+      "normal": 12,
+      "extra": 0
+    },
+    "route": "A3→B3 C1→C2 C2→D2 E2→F2"
+  },
+  {
+    "level": 35,
+    "chapter": "Đầm thạch",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu A1→B1.",
+    "change": {
+      "kind": "monkey",
+      "a": 38,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 24.166171196225477,
+    "points": 24.055478086717265,
+    "oldMoves": 19,
+    "newMoves": 19,
+    "open": {
+      "P": 51,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 2,
+      "special": 6,
+      "normal": 11,
+      "extra": 1
+    },
+    "route": "A1→B1 C2→C3 E2→E3 C1→D1"
+  },
+  {
+    "level": 36,
+    "chapter": "Đầm thạch",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thạch hồng đến C3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, F. Đường mẫu bắt đầu B2→C2.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 16,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 34.155597722960145,
+    "points": 34.43469705665328,
+    "oldMoves": 14,
+    "newMoves": 11,
+    "open": {
+      "P": 50,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 3,
+      "special": 2,
+      "normal": 9,
+      "extra": 6
+    },
+    "route": "B2→C2 A2→B2 D5→E5 B1→C1"
+  },
+  {
+    "level": 37,
+    "chapter": "Đầm thạch",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thạch hồng đến C3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, C, E, F. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 16,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 33.66589920695831,
+    "points": 33.66589920695831,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 47,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 5,
+      "special": 5,
+      "normal": 13,
+      "extra": 3
+    },
+    "route": "D2→D3 B2→C2 B3→C3 D1→D2"
+  },
+  {
+    "level": 38,
+    "chapter": "Đầm thạch",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E. Đường mẫu bắt đầu B3→B4.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 38.279149352236615,
+    "points": 38.735562310030396,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 59,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 3,
+      "special": 2,
+      "normal": 10,
+      "extra": 0
+    },
+    "route": "B3→B4 A2→B2 C2→D2"
+  },
+  {
+    "level": 39,
+    "chapter": "Đầm thạch",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa thạch hồng đến A2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E. Đường mẫu bắt đầu B1→C1.",
+    "change": {
+      "kind": "blocker",
+      "a": 10,
+      "b": 7,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 30.612244897959183,
+    "points": 30.88235294117647,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 35,
+      "A": 13,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 5,
+      "special": 4,
+      "normal": 9,
+      "extra": 0
+    },
+    "route": "B1→C1 D1→D2"
+  },
+  {
+    "level": 40,
+    "chapter": "Đầm thạch",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa rêu đến D4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B2→B3.",
+    "change": {
+      "kind": "blocker",
+      "a": 10,
+      "b": 24,
+      "code": 16
+    },
+    "kind": "placement",
+    "signature": "placement:24",
+    "target": 30.76923076923077,
+    "points": 30.76923076923077,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 48,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 5,
+      "special": 6,
+      "normal": 8,
+      "extra": 4
+    },
+    "route": "B2→B3 A1→B1"
+  },
+  {
+    "level": 41,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, E. Đường mẫu bắt đầu E2→F2.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 17.880794701986755,
+    "points": 17.880794701986755,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 54,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 2,
+      "special": 0,
+      "normal": 4,
+      "extra": 4
+    },
+    "route": "E2→F2"
+  },
+  {
+    "level": 42,
+    "chapter": "Vườn pháo hoa",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu A4→A5.",
+    "change": {
+      "kind": "monkey",
+      "a": 44,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:13",
+    "target": 32.24568138195777,
+    "points": 32.28155339805825,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 57,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 7,
+      "special": 6,
+      "normal": 12,
+      "extra": 3
+    },
+    "route": "A4→A5 B3→B4"
+  },
+  {
+    "level": 43,
+    "chapter": "Vườn pháo hoa",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D. Đường mẫu bắt đầu C2→D2.",
+    "change": {
+      "kind": "monkey",
+      "a": 46,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 29.243266353142367,
+    "points": 29.069273268168295,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 57,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 1,
+      "normal": 3,
+      "extra": 7
+    },
+    "route": "C2→D2 B1→B2"
+  },
+  {
+    "level": 44,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu D1→E1.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 42
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 22.552852152657994,
+    "points": 22.18867924528302,
+    "oldMoves": 20,
+    "newMoves": 20,
+    "open": {
+      "P": 60,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 3,
+      "normal": 11,
+      "extra": 4
+    },
+    "route": "D1→E1 E3→E4 A3→B3 B1→C1"
+  },
+  {
+    "level": 45,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa băng đến F2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu C5→D5.",
+    "change": {
+      "kind": "blocker",
+      "a": 17,
+      "b": 12,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 21.83800257883015,
+    "points": 21.86548733559244,
+    "oldMoves": 16,
+    "newMoves": 16,
+    "open": {
+      "P": 47,
+      "A": 7,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 2,
+      "normal": 7,
+      "extra": 1
+    },
+    "route": "C5→D5 D3→D4 C1→C2"
+  },
+  {
+    "level": 46,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu D1→D2.",
+    "change": {
+      "kind": "fruit",
+      "a": 40
+    },
+    "kind": "colors",
+    "signature": "colors:17",
+    "target": 13.925148114252686,
+    "points": 14.024449403318132,
+    "oldMoves": 18,
+    "newMoves": 18,
+    "open": {
+      "P": 59,
+      "A": 13,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 2,
+      "special": 1,
+      "normal": 13,
+      "extra": 2
+    },
+    "route": "D1→D2 C1→D1"
+  },
+  {
+    "level": 47,
+    "chapter": "Vườn pháo hoa",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa thạch hồng đến F2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu E2→E3.",
+    "change": {
+      "kind": "blocker",
+      "a": 11,
+      "b": 12,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 30.4871491558232,
+    "points": 30.52900794184951,
+    "oldMoves": 16,
+    "newMoves": 13,
+    "open": {
+      "P": 54,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 2,
+      "normal": 10,
+      "extra": 2
+    },
+    "route": "E2→E3 C3→C4 B3→C3 C2→D2"
+  },
+  {
+    "level": 48,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa băng đến F5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E4→F4.",
+    "change": {
+      "kind": "blocker",
+      "a": 19,
+      "b": 33,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:9",
+    "target": 22.51843026286395,
+    "points": 22.51843026286395,
+    "oldMoves": 20,
+    "newMoves": 20,
+    "open": {
+      "P": 63,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 6,
+      "special": 5,
+      "normal": 12,
+      "extra": 6
+    },
+    "route": "E4→F4 D1→E1 A2→A3 C2→C3"
+  },
+  {
+    "level": 49,
+    "chapter": "Vườn pháo hoa",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu A3→A4.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 37.655296076506,
+    "points": 37.41410027996946,
+    "oldMoves": 17,
+    "newMoves": 12,
+    "open": {
+      "P": 49,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 5,
+      "special": 5,
+      "normal": 11,
+      "extra": 5
+    },
+    "route": "A3→A4 E5→F5 D1→D2 D1→E1 B1→B2"
+  },
+  {
+    "level": 50,
+    "chapter": "Vườn pháo hoa",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa thạch hồng đến F3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu F5→G5.",
+    "change": {
+      "kind": "blocker",
+      "a": 16,
+      "b": 19,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 21.36242222613202,
+    "points": 21.234960910069752,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 54,
+      "A": 17,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 8,
+      "special": 8,
+      "normal": 8,
+      "extra": 8
+    },
+    "route": "F5→G5 G1→G2"
+  },
+  {
+    "level": 51,
+    "chapter": "Cổng gỗ",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thùng gỗ đến D2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D4→D5.",
+    "change": {
+      "kind": "blocker",
+      "a": 17,
+      "b": 10,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 34.22558957600483,
+    "points": 34.22558957600483,
+    "oldMoves": 8,
+    "newMoves": 8,
+    "open": {
+      "P": 58,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 2,
+      "special": 1,
+      "normal": 10,
+      "extra": 2
+    },
+    "route": "D4→D5 F2→G2 A1→A2"
+  },
+  {
+    "level": 52,
+    "chapter": "Cổng gỗ",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thùng gỗ đến G4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột C, E, G. Đường mẫu bắt đầu D4→D5.",
+    "change": {
+      "kind": "blocker",
+      "a": 18,
+      "b": 27,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 36.55966696677691,
+    "points": 36.92879185565086,
+    "oldMoves": 16,
+    "newMoves": 13,
+    "open": {
+      "P": 61,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 5,
+      "special": 6,
+      "normal": 11,
+      "extra": 4
+    },
+    "route": "D4→D5 E4→E5 D3→E3 F2→G2 C2→C3"
+  },
+  {
+    "level": 53,
+    "chapter": "Cổng gỗ",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa thùng gỗ đến E4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu E3→F3.",
+    "change": {
+      "kind": "blocker",
+      "a": 11,
+      "b": 25,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:6",
+    "target": 29.928741092636578,
+    "points": 29.928741092636578,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 54,
+      "A": 21,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 2,
+      "special": 2,
+      "normal": 11,
+      "extra": 1
+    },
+    "route": "E3→F3 D2→D3"
+  },
+  {
+    "level": 54,
+    "chapter": "Cổng gỗ",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thạch hồng đến B6 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, E. Đường mẫu bắt đầu A5→A6.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 36,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 35.141416669646375,
+    "points": 35.36714828076363,
+    "oldMoves": 17,
+    "newMoves": 17,
+    "open": {
+      "P": 52,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 1,
+      "special": 1,
+      "normal": 8,
+      "extra": 2
+    },
+    "route": "A5→A6 A5→B5 D6→E6 C5→D5 D4→D5 C1→C2"
+  },
+  {
+    "level": 55,
+    "chapter": "Cổng gỗ",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa thùng gỗ đến D5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B1→C1.",
+    "change": {
+      "kind": "blocker",
+      "a": 23,
+      "b": 31,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 31.353606323416404,
+    "points": 31.25714424690517,
+    "oldMoves": 13,
+    "newMoves": 10,
+    "open": {
+      "P": 68,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 7,
+      "fires": 10,
+      "special": 11,
+      "normal": 14,
+      "extra": 4
+    },
+    "route": "B1→C1 C2→C3 B1→C1"
+  },
+  {
+    "level": 56,
+    "chapter": "Cổng gỗ",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, F, G. Đường mẫu bắt đầu F1→F2.",
+    "change": {
+      "kind": "monkey",
+      "a": 39,
+      "b": 40
+    },
+    "kind": "placement",
+    "signature": "placement:4",
+    "target": 15.830449826989618,
+    "points": 15.856777493606137,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 62,
+      "A": 17,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 4,
+      "special": 5,
+      "normal": 6,
+      "extra": 10
+    },
+    "route": "F1→F2"
+  },
+  {
+    "level": 57,
+    "chapter": "Cổng gỗ",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa băng đến D5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột C, F. Đường mẫu bắt đầu F3→G3.",
+    "change": {
+      "kind": "blocker",
+      "a": 25,
+      "b": 31,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:6",
+    "target": 17.89748743718593,
+    "points": 17.89748743718593,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 53,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 1,
+      "special": 0,
+      "normal": 7,
+      "extra": 1
+    },
+    "route": "F3→G3 B5→C5"
+  },
+  {
+    "level": 58,
+    "chapter": "Cổng gỗ",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu E5→E6.",
+    "change": {
+      "kind": "monkey",
+      "a": 45,
+      "b": 44
+    },
+    "kind": "placement",
+    "signature": "placement:22",
+    "target": 34.476141742356404,
+    "points": 34.50704225352113,
+    "oldMoves": 15,
+    "newMoves": 15,
+    "open": {
+      "P": 56,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 4,
+      "special": 4,
+      "normal": 11,
+      "extra": 4
+    },
+    "route": "E5→E6 C4→D4 E2→E3 C1→C2 B1→C1"
+  },
+  {
+    "level": 59,
+    "chapter": "Cổng gỗ",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa thùng gỗ đến B5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D2→E2.",
+    "change": {
+      "kind": "blocker",
+      "a": 16,
+      "b": 29,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:9",
+    "target": 28.55997305662919,
+    "points": 28.51995099334566,
+    "oldMoves": 15,
+    "newMoves": 15,
+    "open": {
+      "P": 53,
+      "A": 5,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 8,
+      "special": 6,
+      "normal": 10,
+      "extra": 6
+    },
+    "route": "D2→E2 D1→D2 F1→F2 E2→F2"
+  },
+  {
+    "level": 60,
+    "chapter": "Cổng gỗ",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột F để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, F, G. Đường mẫu bắt đầu E5→E6.",
+    "change": {
+      "kind": "monkey",
+      "a": 45,
+      "b": 47
+    },
+    "kind": "placement",
+    "signature": "placement:13",
+    "target": 21.289294035890936,
+    "points": 21.18268666275284,
+    "oldMoves": 21,
+    "newMoves": 16,
+    "open": {
+      "P": 63,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 2,
+      "special": 3,
+      "normal": 5,
+      "extra": 10
+    },
+    "route": "E5→E6 E3→D3 E1→E2"
+  },
+  {
+    "level": 61,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa cam thảo đến F4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu C4→D4.",
+    "change": {
+      "kind": "blocker",
+      "a": 19,
+      "b": 26,
+      "code": 17
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 41.66054371785452,
+    "points": 41.660543717854516,
+    "oldMoves": 6,
+    "newMoves": 4,
+    "open": {
+      "P": 54,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 16,
+      "special": 14,
+      "normal": 7,
+      "extra": 5
+    },
+    "route": "C4→D4 B1→B2"
+  },
+  {
+    "level": 62,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thùng gỗ đến E5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, E, F. Đường mẫu bắt đầu E4→F4.",
+    "change": {
+      "kind": "blocker",
+      "a": 17,
+      "b": 32,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 32.64373071208138,
+    "points": 32.47583643122676,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 52,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 6,
+      "special": 4,
+      "normal": 12,
+      "extra": 4
+    },
+    "route": "E4→F4 C2→D2 A4→B4 C1→C2"
+  },
+  {
+    "level": 63,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, F. Đường mẫu bắt đầu E6→F6.",
+    "change": {
+      "kind": "monkey",
+      "a": 45,
+      "b": 46
+    },
+    "kind": "placement",
+    "signature": "placement:13",
+    "target": 31.500327276127543,
+    "points": 31.533222502279184,
+    "oldMoves": 17,
+    "newMoves": 17,
+    "open": {
+      "P": 56,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 2,
+      "special": 3,
+      "normal": 13,
+      "extra": 2
+    },
+    "route": "E6→F6 D5→E5 E3→E4 D3→E3 C2→D2"
+  },
+  {
+    "level": 64,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa cam thảo đến B5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu B1→C1.",
+    "change": {
+      "kind": "blocker",
+      "a": 8,
+      "b": 29,
+      "code": 17
+    },
+    "kind": "placement",
+    "signature": "placement:9",
+    "target": 38.75541551792045,
+    "points": 38.79907621247113,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 42,
+      "A": 6,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 6,
+      "special": 7,
+      "normal": 8,
+      "extra": 4
+    },
+    "route": "B1→C1 A2→A3 E3→F3 B1→C1"
+  },
+  {
+    "level": 65,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa thùng gỗ đến A4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, D, F. Đường mẫu bắt đầu B2→B3.",
+    "change": {
+      "kind": "blocker",
+      "a": 16,
+      "b": 21,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:18",
+    "target": 22.71844660194175,
+    "points": 22.71844660194175,
+    "oldMoves": 14,
+    "newMoves": 14,
+    "open": {
+      "P": 78,
+      "A": 22,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 3,
+      "special": 2,
+      "normal": 16,
+      "extra": 2
+    },
+    "route": "B2→B3 B1→B2 D1→D2"
+  },
+  {
+    "level": 66,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa thạch hồng đến A3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, C, D, F. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 14,
+      "code": 15
+    },
+    "kind": "placement",
+    "signature": "placement:3",
+    "target": 20.131756038818445,
+    "points": 19.891745602165088,
+    "oldMoves": 18,
+    "newMoves": 18,
+    "open": {
+      "P": 60,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 1,
+      "special": 2,
+      "normal": 18,
+      "extra": 2
+    },
+    "route": "D2→D3 B1→B2 F3→F4"
+  },
+  {
+    "level": 67,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến C2 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu E4→E5.",
+    "change": {
+      "kind": "blocker",
+      "a": 7,
+      "b": 9,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:15",
+    "target": 40.81702117670534,
+    "points": 41.14532685035116,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 68,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 4,
+      "special": 3,
+      "normal": 18,
+      "extra": 6
+    },
+    "route": "E4→E5 F5→G5 A2→B2 B1→B2 E3→F3 E1→F1"
+  },
+  {
+    "level": 68,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Đưa cam thảo đến B5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu D3→E3.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 29,
+      "code": 17
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 18.226290042606912,
+    "points": 18.226290042606912,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 55,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 1,
+      "normal": 9,
+      "extra": 3
+    },
+    "route": "D3→E3"
+  },
+  {
+    "level": 69,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa thùng gỗ đến D3 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu E3→F3.",
+    "change": {
+      "kind": "blocker",
+      "a": 10,
+      "b": 17,
+      "code": 10
+    },
+    "kind": "placement",
+    "signature": "placement:15",
+    "target": 38.17873303167421,
+    "points": 37.95333145909474,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 50,
+      "A": 17,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 2,
+      "special": 0,
+      "normal": 6,
+      "extra": 6
+    },
+    "route": "E3→F3 B4→C4 A1→A2"
+  },
+  {
+    "level": 70,
+    "chapter": "Lễ hội rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, D, E, G. Đường mẫu bắt đầu E2→E3.",
+    "change": {
+      "kind": "monkey",
+      "a": 47,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:19",
+    "target": 36.03385350218035,
+    "points": 36.36520680326645,
+    "oldMoves": 16,
+    "newMoves": 13,
+    "open": {
+      "P": 59,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 4,
+      "special": 2,
+      "normal": 9,
+      "extra": 16
+    },
+    "route": "E2→E3 D3→E3 D1→D2 F1→G1 D1→E1"
+  },
+  {
+    "level": 71,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến D2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, F. Đường mẫu bắt đầu C3→D3.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 10,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:15",
+    "target": 28.38174273858921,
+    "points": 28.41589548176374,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 58,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 5,
+      "special": 5,
+      "normal": 1,
+      "extra": 7
+    },
+    "route": "C3→D3 A1→A2"
+  },
+  {
+    "level": 72,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, F. Đường mẫu bắt đầu D1→D2.",
+    "change": {
+      "kind": "monkey",
+      "a": 35,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 28.76931273308471,
+    "points": 28.76931273308471,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 45,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 7,
+      "special": 8,
+      "normal": 8,
+      "extra": 4
+    },
+    "route": "D1→D2 C1→D1"
+  },
+  {
+    "level": 73,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến B3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, D, G. Đường mẫu bắt đầu C1→C2.",
+    "change": {
+      "kind": "blocker",
+      "a": 9,
+      "b": 15,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 26.280885656219915,
+    "points": 26.280885656219915,
+    "oldMoves": 16,
+    "newMoves": 16,
+    "open": {
+      "P": 52,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 2,
+      "special": 4,
+      "normal": 9,
+      "extra": 3
+    },
+    "route": "C1→C2 G2→G3 F4→G4 E1→E2"
+  },
+  {
+    "level": 74,
+    "chapter": "Hai bờ suối",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E. Đường mẫu bắt đầu B6→C6.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 15.30054644808743,
+    "points": 15.334256578119101,
+    "oldMoves": 15,
+    "newMoves": 15,
+    "open": {
+      "P": 58,
+      "A": 19,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 5,
+      "special": 4,
+      "normal": 4,
+      "extra": 6
+    },
+    "route": "B6→C6 C1→C2"
+  },
+  {
+    "level": 75,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột D để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột D, E, G. Đường mẫu bắt đầu B5→B6.",
+    "change": {
+      "kind": "monkey",
+      "a": 43,
+      "b": 45
+    },
+    "kind": "placement",
+    "signature": "placement:22",
+    "target": 29.84289923271527,
+    "points": 29.426751592356688,
+    "oldMoves": 17,
+    "newMoves": 14,
+    "open": {
+      "P": 66,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 7,
+      "special": 6,
+      "normal": 10,
+      "extra": 5
+    },
+    "route": "B5→B6 F1→F2 E1→F1 E3→E4"
+  },
+  {
+    "level": 76,
+    "chapter": "Hai bờ suối",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, F. Đường mẫu bắt đầu E3→F3.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:16",
+    "target": 33.14045239347712,
+    "points": 32.96906264429737,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 51,
+      "A": 10,
+      "B": 1
+    },
+    "impact": {
+      "total": 3,
+      "fires": 3,
+      "special": 2,
+      "normal": 8,
+      "extra": 4
+    },
+    "route": "E3→F3 D1→D2"
+  },
+  {
+    "level": 77,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến F3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, B, E, G. Đường mẫu bắt đầu C1→D1.",
+    "change": {
+      "kind": "blocker",
+      "a": 18,
+      "b": 19,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 23.47491946022176,
+    "points": 23.432979749276758,
+    "oldMoves": 19,
+    "newMoves": 14,
+    "open": {
+      "P": 54,
+      "A": 8,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 5,
+      "special": 3,
+      "normal": 8,
+      "extra": 8
+    },
+    "route": "C1→D1 E2→F2 D1→E1"
+  },
+  {
+    "level": 78,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, E. Đường mẫu bắt đầu D4→D5.",
+    "change": {
+      "kind": "monkey",
+      "a": 54,
+      "b": 53
+    },
+    "kind": "placement",
+    "signature": "placement:13",
+    "target": 27.70448548812665,
+    "points": 27.72921703552167,
+    "oldMoves": 8,
+    "newMoves": 8,
+    "open": {
+      "P": 71,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 6,
+      "fires": 5,
+      "special": 3,
+      "normal": 10,
+      "extra": 8
+    },
+    "route": "D4→D5 D1→E1"
+  },
+  {
+    "level": 79,
+    "chapter": "Hai bờ suối",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, B, E, F. Đường mẫu bắt đầu A5→B5.",
+    "change": {
+      "kind": "monkey",
+      "a": 45,
+      "b": 46
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 36.481282191854994,
+    "points": 36.526276556093926,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 56,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 6,
+      "fires": 3,
+      "special": 4,
+      "normal": 15,
+      "extra": 5
+    },
+    "route": "A5→B5 D1→D2 B2→B3 F2→G2 D1→E1"
+  },
+  {
+    "level": 80,
+    "chapter": "Hai bờ suối",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến B4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E5→F5.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 22,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 26.280885656219915,
+    "points": 26.239281339322172,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 51,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 2,
+      "special": 2,
+      "normal": 9,
+      "extra": 3
+    },
+    "route": "E5→F5 F1→G1 B1→B2"
+  },
+  {
+    "level": 81,
+    "chapter": "Thác liên hoàn",
+    "role": "Thử thách",
+    "aim": "Thử thách. Đưa băng đến B5 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu C4→D4.",
+    "change": {
+      "kind": "blocker",
+      "a": 22,
+      "b": 29,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 33.0412587146177,
+    "points": 33.0412587146177,
+    "oldMoves": 12,
+    "newMoves": 12,
+    "open": {
+      "P": 59,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 3,
+      "special": 2,
+      "normal": 8,
+      "extra": 7
+    },
+    "route": "C4→D4 B1→B2 E3→E4 F2→G2"
+  },
+  {
+    "level": 82,
+    "chapter": "Thác liên hoàn",
+    "role": "Thử thách",
+    "aim": "Thử thách. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D4→D5.",
+    "change": {
+      "kind": "fruit",
+      "a": 23,
+      "b": 40
+    },
+    "kind": "colors",
+    "signature": "colors:8",
+    "target": 35.06320918662895,
+    "points": 34.91686460807601,
+    "oldMoves": 19,
+    "newMoves": 8,
+    "open": {
+      "P": 60,
+      "A": 15,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 6,
+      "special": 4,
+      "normal": 10,
+      "extra": 10
+    },
+    "route": "D4→D5 C3→C4 D2→D3"
+  },
+  {
+    "level": 83,
+    "chapter": "Thác liên hoàn",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến F4 để đặt một nhiệm vụ mở khóa trên đường rơi. Theo dõi cột B, D, F. Đường mẫu bắt đầu D3→D4.",
+    "change": {
+      "kind": "blocker",
+      "a": 20,
+      "b": 26,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:0",
+    "target": 30.88235294117647,
+    "points": 31.01642572617822,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 55,
+      "A": 18,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 4,
+      "special": 2,
+      "normal": 6,
+      "extra": 6
+    },
+    "route": "D3→D4 D3→E3"
+  },
+  {
+    "level": 84,
+    "chapter": "Thác liên hoàn",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến F5 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, E. Đường mẫu bắt đầu E3→E4.",
+    "change": {
+      "kind": "blocker",
+      "a": 12,
+      "b": 33,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 29.604193023676125,
+    "points": 29.604193023676125,
+    "oldMoves": 10,
+    "newMoves": 10,
+    "open": {
+      "P": 52,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 4,
+      "special": 4,
+      "normal": 10,
+      "extra": 5
+    },
+    "route": "E3→E4 D2→D3 A2→B2"
+  },
+  {
+    "level": 85,
+    "chapter": "Thác liên hoàn",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến C4 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, B, D, F, G. Đường mẫu bắt đầu F5→G5.",
+    "change": {
+      "kind": "blocker",
+      "a": 15,
+      "b": 23,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 28.965517241379306,
+    "points": 28.541557762676423,
+    "oldMoves": 21,
+    "newMoves": 14,
+    "open": {
+      "P": 65,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 4,
+      "special": 1,
+      "normal": 19,
+      "extra": 6
+    },
+    "route": "F5→G5 F2→F3 D2→E2 B2→C2"
+  },
+  {
+    "level": 86,
+    "chapter": "Thác liên hoàn",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa dây leo gai đến C2 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột B, E. Đường mẫu bắt đầu B3→C3.",
+    "change": {
+      "kind": "blocker",
+      "a": 16,
+      "b": 9,
+      "code": 14
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 27.280055892943516,
+    "points": 27.215952667908404,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 46,
+      "A": 16,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 2,
+      "special": 1,
+      "normal": 3,
+      "extra": 5
+    },
+    "route": "B3→C3 A1→B1"
+  },
+  {
+    "level": 87,
+    "chapter": "Thác liên hoàn",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Đưa băng đến D3 để tách vật cản khỏi đường rơi chính và cho phép người chơi ưu tiên cột khỉ. Theo dõi cột A, C, G. Đường mẫu bắt đầu G2→G3.",
+    "change": {
+      "kind": "blocker",
+      "a": 22,
+      "b": 17,
+      "code": 13
+    },
+    "kind": "placement",
+    "signature": "placement:12",
+    "target": 28.235294117647058,
+    "points": 28.104286345558993,
+    "oldMoves": 7,
+    "newMoves": 7,
+    "open": {
+      "P": 53,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 4,
+      "special": 5,
+      "normal": 9,
+      "extra": 3
+    },
+    "route": "G2→G3 E3→E4"
+  },
+  {
+    "level": 88,
+    "chapter": "Thác liên hoàn",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột G để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, D, G. Đường mẫu bắt đầu E3→E4.",
+    "change": {
+      "kind": "monkey",
+      "a": 40,
+      "b": 41
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 16.5813715455476,
+    "points": 16.489007328447702,
+    "oldMoves": 14,
+    "newMoves": 14,
+    "open": {
+      "P": 55,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 1,
+      "normal": 4,
+      "extra": 8
+    },
+    "route": "E3→E4 D4→D3"
+  },
+  {
+    "level": 89,
+    "chapter": "Thác liên hoàn",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, E. Đường mẫu bắt đầu A1→B1.",
+    "change": {
+      "kind": "monkey",
+      "a": 42,
+      "b": 43
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 19.316209649427282,
+    "points": 19.104016477857876,
+    "oldMoves": 18,
+    "newMoves": 12,
+    "open": {
+      "P": 53,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 0,
+      "fires": 3,
+      "special": 1,
+      "normal": 11,
+      "extra": 4
+    },
+    "route": "A1→B1 E1→E2"
+  },
+  {
+    "level": 90,
+    "chapter": "Thác liên hoàn",
+    "role": "Thử thách",
+    "aim": "Thử thách. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, D, F, G. Đường mẫu bắt đầu D2→E2.",
+    "change": {
+      "kind": "fruit",
+      "a": 29,
+      "b": 36
+    },
+    "kind": "colors",
+    "signature": "colors:20",
+    "target": 33.54002254791432,
+    "points": 32.3244082266201,
+    "oldMoves": 14,
+    "newMoves": 9,
+    "open": {
+      "P": 68,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 4,
+      "special": 1,
+      "normal": 15,
+      "extra": 5
+    },
+    "route": "D2→E2 C1→D1 B2→C2"
+  },
+  {
+    "level": 91,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, G. Đường mẫu bắt đầu B4→C4.",
+    "change": {
+      "kind": "monkey",
+      "a": 37,
+      "b": 36
+    },
+    "kind": "placement",
+    "signature": "placement:10",
+    "target": 24.49340245051838,
+    "points": 24.283837056504602,
+    "oldMoves": 13,
+    "newMoves": 9,
+    "open": {
+      "P": 55,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 3,
+      "special": 1,
+      "normal": 1,
+      "extra": 11
+    },
+    "route": "B4→C4 C2→D2"
+  },
+  {
+    "level": 92,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột G để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F, G. Đường mẫu bắt đầu C4→D4.",
+    "change": {
+      "kind": "monkey",
+      "a": 46,
+      "b": 48
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 29.82370225269344,
+    "points": 29.499122049938993,
+    "oldMoves": 14,
+    "newMoves": 14,
+    "open": {
+      "P": 59,
+      "A": 14,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 2,
+      "special": 0,
+      "normal": 9,
+      "extra": 11
+    },
+    "route": "C4→D4 E4→D4 B1→C1 D1→E1"
+  },
+  {
+    "level": 93,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, F. Đường mẫu bắt đầu E4→E5.",
+    "change": {
+      "kind": "monkey",
+      "a": 52,
+      "b": 51
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 29.583592293349902,
+    "points": 29.608691210026223,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 69,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 5,
+      "fires": 6,
+      "special": 3,
+      "normal": 9,
+      "extra": 9
+    },
+    "route": "E4→E5 D1→E1 D2→E2"
+  },
+  {
+    "level": 94,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột C, D, E, G. Đường mẫu bắt đầu C4→D4.",
+    "change": {
+      "kind": "monkey",
+      "a": 42,
+      "b": 44
+    },
+    "kind": "placement",
+    "signature": "placement:19",
+    "target": 24.53733395586523,
+    "points": 24.22465960665658,
+    "oldMoves": 19,
+    "newMoves": 14,
+    "open": {
+      "P": 61,
+      "A": 10,
+      "B": 0
+    },
+    "impact": {
+      "total": 4,
+      "fires": 4,
+      "special": 2,
+      "normal": 14,
+      "extra": 6
+    },
+    "route": "C4→D4 C2→D2 B4→C4"
+  },
+  {
+    "level": 95,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Thử thách",
+    "aim": "Thử thách. Chuyển một khỉ sang cột A để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, D, F. Đường mẫu bắt đầu E3→F3.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 35
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 34.95942979751892,
+    "points": 35.00635554748502,
+    "oldMoves": 8,
+    "newMoves": 8,
+    "open": {
+      "P": 51,
+      "A": 11,
+      "B": 0
+    },
+    "impact": {
+      "total": 1,
+      "fires": 3,
+      "special": 2,
+      "normal": 4,
+      "extra": 8
+    },
+    "route": "E3→F3 B4→C4 B1→B2"
+  },
+  {
+    "level": 96,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu D2→D3.",
+    "change": {
+      "kind": "monkey",
+      "a": 36,
+      "b": 37
+    },
+    "kind": "placement",
+    "signature": "placement:13",
+    "target": 31.260660567529854,
+    "points": 31.229756144274262,
+    "oldMoves": 13,
+    "newMoves": 13,
+    "open": {
+      "P": 55,
+      "A": 9,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 3,
+      "special": 1,
+      "normal": 12,
+      "extra": 4
+    },
+    "route": "D2→D3 E4→D4 F1→F2 F2→G2"
+  },
+  {
+    "level": 97,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột B để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột A, B, F, G. Đường mẫu bắt đầu F4→F5.",
+    "change": {
+      "kind": "monkey",
+      "a": 37,
+      "b": 36
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 21.524663677130043,
+    "points": 21.2900930811644,
+    "oldMoves": 21,
+    "newMoves": 16,
+    "open": {
+      "P": 57,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 3,
+      "fires": 7,
+      "special": 4,
+      "normal": 12,
+      "extra": 4
+    },
+    "route": "F4→F5 D3→E3 D2→E2"
+  },
+  {
+    "level": 98,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Luyện tập",
+    "aim": "Luyện tập. Chuyển một khỉ sang cột E để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, E, F. Đường mẫu bắt đầu D2→E2.",
+    "change": {
+      "kind": "monkey",
+      "a": 38,
+      "b": 39
+    },
+    "kind": "placement",
+    "signature": "placement:7",
+    "target": 19.22685656154629,
+    "points": 19.39763757487544,
+    "oldMoves": 6,
+    "newMoves": 6,
+    "open": {
+      "P": 55,
+      "A": 13,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 4,
+      "special": 1,
+      "normal": 5,
+      "extra": 7
+    },
+    "route": "D2→E2"
+  },
+  {
+    "level": 99,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Luyện chọn vị trí kích hoạt để các vùng quét và chuỗi rơi hỗ trợ cột khỉ. Theo dõi cột A, C, E, G. Đường mẫu bắt đầu E5→F5.",
+    "change": null,
+    "kind": "mirror",
+    "signature": "mirror:25",
+    "target": 27.963274041006052,
+    "points": 27.963274041006052,
+    "oldMoves": 15,
+    "newMoves": 15,
+    "open": {
+      "P": 62,
+      "A": 12,
+      "B": 0
+    },
+    "impact": {
+      "total": 2,
+      "fires": 4,
+      "special": 1,
+      "normal": 13,
+      "extra": 7
+    },
+    "route": "E5→F5 A5→B5 D3→D4 B1→B2"
+  },
+  {
+    "level": 100,
+    "chapter": "Đỉnh rừng xanh",
+    "role": "Vận dụng",
+    "aim": "Vận dụng. Chuyển một khỉ sang cột C để buộc người chơi đọc lại cột mục tiêu sau chuỗi rơi. Theo dõi cột B, C, D, F, G. Đường mẫu bắt đầu D3→D4.",
+    "change": {
+      "kind": "monkey",
+      "a": 49,
+      "b": 51
+    },
+    "kind": "placement",
+    "signature": "placement:1",
+    "target": 28.163767090116597,
+    "points": 28.2718988793458,
+    "oldMoves": 11,
+    "newMoves": 11,
+    "open": {
+      "P": 72,
+      "A": 15,
+      "B": 1
+    },
+    "impact": {
+      "total": 5,
+      "fires": 7,
+      "special": 8,
+      "normal": 8,
+      "extra": 22
+    },
+    "route": "D3→D4 A2→A3 E2→F2"
+  }
+]

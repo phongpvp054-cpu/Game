@@ -7,8 +7,13 @@ namespace BlockBlast
         private const string UnlockedKey = "MonkeyCrush.UnlockedLevel";
         private const string CompletedKey = "MonkeyCrush.CompletedLevel.";
 
-        public static int GetUnlockedLevel(int totalLevels) =>
-            Mathf.Clamp(PlayerPrefs.GetInt(UnlockedKey, 1), 1, Mathf.Max(1,totalLevels));
+        public static int GetUnlockedLevel(int totalLevels)
+        {
+            int unlocked = Mathf.Clamp(PlayerPrefs.GetInt(UnlockedKey, 1), 1, Mathf.Max(1, totalLevels));
+            // A save from a shorter campaign can point at its completed final level.
+            while (unlocked < totalLevels && IsCompleted(unlocked)) unlocked++;
+            return unlocked;
+        }
 
         public static bool IsCompleted(int level) => PlayerPrefs.GetInt(CompletedKey + level, 0) == 1;
 

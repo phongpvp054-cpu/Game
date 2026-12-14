@@ -27,7 +27,7 @@ namespace BlockBlast
     public class LevelDefinition
     {
         public string levelName = "Level";
-        [Range(3, LevelDatabase.GridWidth)] public int boardWidth = LevelDatabase.GridWidth;
+        [Range(1, LevelDatabase.GridWidth)] public int boardWidth = LevelDatabase.GridWidth;
         [Range(3, LevelDatabase.GridHeight)] public int boardHeight = LevelDatabase.GridHeight;
         [Min(1)] public int moves = 20;
         [Min(2)] public int targetRockets = 2;
